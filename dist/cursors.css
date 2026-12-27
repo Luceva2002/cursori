@@ -1,0 +1,174 @@
+/* cursori: what wears which cursor. Only where there is a mouse. */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors] {
+    cursor: var(--cur-arrow, auto);
+  }
+
+  [data-cursors] :is(a[href], button, summary, select, label[for], [role="button"], [role="link"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"], .cursor-pointer) {
+    cursor: var(--cur-pointer, pointer);
+  }
+
+  /* without the script the finger goes down in one step */
+  [data-cursors]:not([data-cursors-js]) :is(a[href], button, summary, select, label[for], [role="button"], [role="link"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"], .cursor-pointer):active {
+    cursor: var(--cur-press-2, pointer);
+  }
+
+  [data-cursors] :is([draggable="true"], .cursor-grab) {
+    cursor: var(--cur-grab, grab);
+  }
+
+  [data-cursors] :is([draggable="true"], .cursor-grab):active {
+    cursor: var(--cur-grabbing, grabbing);
+  }
+
+  /* with the script: the finger goes down in two steps, with its tip where it is */
+  [data-cursors][data-cursors-press='1'] {
+    --cur-pointer: var(--cur-press-1);
+  }
+
+  [data-cursors][data-cursors-press='2'] {
+    --cur-pointer: var(--cur-press-2);
+  }
+
+  /* the hand stays closed until the button comes up, also when the pointer runs ahead of what it drags */
+  [data-cursors][data-cursors-hold='grabbing'],
+  [data-cursors][data-cursors-hold='grabbing'] * {
+    cursor: var(--cur-grabbing, grabbing) !important;
+  }
+
+  /* a click that lands on nothing gets an answer */
+  [data-cursors][data-cursors-hold='rude'],
+  [data-cursors][data-cursors-hold='rude'] * {
+    cursor: var(--cur-rude, auto) !important;
+  }
+}
+
+/* cursori: chrome */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors='chrome'] {
+    --cur-arrow: url('../packs/chrome/arrow.png') 5 3, auto;
+    --cur-pointer: url('../packs/chrome/pointer.png') 11 1, pointer;
+    --cur-press-1: url('../packs/chrome/press-1.png') 11 1, pointer;
+    --cur-press-2: url('../packs/chrome/press-2.png') 11 1, pointer;
+    --cur-grab: url('../packs/chrome/grab.png') 21 24, grab;
+    --cur-grabbing: url('../packs/chrome/grabbing.png') 21 24, grabbing;
+    --cur-rude: url('../packs/chrome/rude.png') 20 1, auto;
+  }
+
+  /* sharp on dense screens, where the browser can pick the larger drawing */
+  @supports (cursor: image-set(url('../packs/chrome/arrow.png') 1x, url('../packs/chrome/arrow@2x.png') 2x) 0 0, auto) {
+    [data-cursors='chrome'] {
+    --cur-arrow: image-set(url('../packs/chrome/arrow.png') 1x, url('../packs/chrome/arrow@2x.png') 2x) 5 3, auto;
+    --cur-pointer: image-set(url('../packs/chrome/pointer.png') 1x, url('../packs/chrome/pointer@2x.png') 2x) 11 1, pointer;
+    --cur-press-1: image-set(url('../packs/chrome/press-1.png') 1x, url('../packs/chrome/press-1@2x.png') 2x) 11 1, pointer;
+    --cur-press-2: image-set(url('../packs/chrome/press-2.png') 1x, url('../packs/chrome/press-2@2x.png') 2x) 11 1, pointer;
+    --cur-grab: image-set(url('../packs/chrome/grab.png') 1x, url('../packs/chrome/grab@2x.png') 2x) 21 24, grab;
+    --cur-grabbing: image-set(url('../packs/chrome/grabbing.png') 1x, url('../packs/chrome/grabbing@2x.png') 2x) 21 24, grabbing;
+    --cur-rude: image-set(url('../packs/chrome/rude.png') 1x, url('../packs/chrome/rude@2x.png') 2x) 20 1, auto;
+    }
+  }
+}
+
+/* cursori: gold */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors='gold'] {
+    --cur-arrow: url('../packs/gold/arrow.png') 5 3, auto;
+    --cur-pointer: url('../packs/gold/pointer.png') 11 1, pointer;
+    --cur-press-1: url('../packs/gold/press-1.png') 11 1, pointer;
+    --cur-press-2: url('../packs/gold/press-2.png') 11 1, pointer;
+    --cur-grab: url('../packs/gold/grab.png') 21 24, grab;
+    --cur-grabbing: url('../packs/gold/grabbing.png') 21 24, grabbing;
+    --cur-rude: url('../packs/gold/rude.png') 20 1, auto;
+  }
+
+  /* sharp on dense screens, where the browser can pick the larger drawing */
+  @supports (cursor: image-set(url('../packs/gold/arrow.png') 1x, url('../packs/gold/arrow@2x.png') 2x) 0 0, auto) {
+    [data-cursors='gold'] {
+    --cur-arrow: image-set(url('../packs/gold/arrow.png') 1x, url('../packs/gold/arrow@2x.png') 2x) 5 3, auto;
+    --cur-pointer: image-set(url('../packs/gold/pointer.png') 1x, url('../packs/gold/pointer@2x.png') 2x) 11 1, pointer;
+    --cur-press-1: image-set(url('../packs/gold/press-1.png') 1x, url('../packs/gold/press-1@2x.png') 2x) 11 1, pointer;
+    --cur-press-2: image-set(url('../packs/gold/press-2.png') 1x, url('../packs/gold/press-2@2x.png') 2x) 11 1, pointer;
+    --cur-grab: image-set(url('../packs/gold/grab.png') 1x, url('../packs/gold/grab@2x.png') 2x) 21 24, grab;
+    --cur-grabbing: image-set(url('../packs/gold/grabbing.png') 1x, url('../packs/gold/grabbing@2x.png') 2x) 21 24, grabbing;
+    --cur-rude: image-set(url('../packs/gold/rude.png') 1x, url('../packs/gold/rude@2x.png') 2x) 20 1, auto;
+    }
+  }
+}
+
+/* cursori: black */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors='black'] {
+    --cur-arrow: url('../packs/black/arrow.png') 5 3, auto;
+    --cur-pointer: url('../packs/black/pointer.png') 11 1, pointer;
+    --cur-press-1: url('../packs/black/press-1.png') 11 1, pointer;
+    --cur-press-2: url('../packs/black/press-2.png') 11 1, pointer;
+    --cur-grab: url('../packs/black/grab.png') 21 24, grab;
+    --cur-grabbing: url('../packs/black/grabbing.png') 21 24, grabbing;
+    --cur-rude: url('../packs/black/rude.png') 20 1, auto;
+  }
+
+  /* sharp on dense screens, where the browser can pick the larger drawing */
+  @supports (cursor: image-set(url('../packs/black/arrow.png') 1x, url('../packs/black/arrow@2x.png') 2x) 0 0, auto) {
+    [data-cursors='black'] {
+    --cur-arrow: image-set(url('../packs/black/arrow.png') 1x, url('../packs/black/arrow@2x.png') 2x) 5 3, auto;
+    --cur-pointer: image-set(url('../packs/black/pointer.png') 1x, url('../packs/black/pointer@2x.png') 2x) 11 1, pointer;
+    --cur-press-1: image-set(url('../packs/black/press-1.png') 1x, url('../packs/black/press-1@2x.png') 2x) 11 1, pointer;
+    --cur-press-2: image-set(url('../packs/black/press-2.png') 1x, url('../packs/black/press-2@2x.png') 2x) 11 1, pointer;
+    --cur-grab: image-set(url('../packs/black/grab.png') 1x, url('../packs/black/grab@2x.png') 2x) 21 24, grab;
+    --cur-grabbing: image-set(url('../packs/black/grabbing.png') 1x, url('../packs/black/grabbing@2x.png') 2x) 21 24, grabbing;
+    --cur-rude: image-set(url('../packs/black/rude.png') 1x, url('../packs/black/rude@2x.png') 2x) 20 1, auto;
+    }
+  }
+}
+
+/* cursori: rose */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors='rose'] {
+    --cur-arrow: url('../packs/rose/arrow.png') 5 3, auto;
+    --cur-pointer: url('../packs/rose/pointer.png') 11 1, pointer;
+    --cur-press-1: url('../packs/rose/press-1.png') 11 1, pointer;
+    --cur-press-2: url('../packs/rose/press-2.png') 11 1, pointer;
+    --cur-grab: url('../packs/rose/grab.png') 21 24, grab;
+    --cur-grabbing: url('../packs/rose/grabbing.png') 21 24, grabbing;
+    --cur-rude: url('../packs/rose/rude.png') 20 1, auto;
+  }
+
+  /* sharp on dense screens, where the browser can pick the larger drawing */
+  @supports (cursor: image-set(url('../packs/rose/arrow.png') 1x, url('../packs/rose/arrow@2x.png') 2x) 0 0, auto) {
+    [data-cursors='rose'] {
+    --cur-arrow: image-set(url('../packs/rose/arrow.png') 1x, url('../packs/rose/arrow@2x.png') 2x) 5 3, auto;
+    --cur-pointer: image-set(url('../packs/rose/pointer.png') 1x, url('../packs/rose/pointer@2x.png') 2x) 11 1, pointer;
+    --cur-press-1: image-set(url('../packs/rose/press-1.png') 1x, url('../packs/rose/press-1@2x.png') 2x) 11 1, pointer;
+    --cur-press-2: image-set(url('../packs/rose/press-2.png') 1x, url('../packs/rose/press-2@2x.png') 2x) 11 1, pointer;
+    --cur-grab: image-set(url('../packs/rose/grab.png') 1x, url('../packs/rose/grab@2x.png') 2x) 21 24, grab;
+    --cur-grabbing: image-set(url('../packs/rose/grabbing.png') 1x, url('../packs/rose/grabbing@2x.png') 2x) 21 24, grabbing;
+    --cur-rude: image-set(url('../packs/rose/rude.png') 1x, url('../packs/rose/rude@2x.png') 2x) 20 1, auto;
+    }
+  }
+}
+
+/* cursori: holo */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors='holo'] {
+    --cur-arrow: url('../packs/holo/arrow.png') 5 3, auto;
+    --cur-pointer: url('../packs/holo/pointer.png') 11 1, pointer;
+    --cur-press-1: url('../packs/holo/press-1.png') 11 1, pointer;
+    --cur-press-2: url('../packs/holo/press-2.png') 11 1, pointer;
+    --cur-grab: url('../packs/holo/grab.png') 21 24, grab;
+    --cur-grabbing: url('../packs/holo/grabbing.png') 21 24, grabbing;
+    --cur-rude: url('../packs/holo/rude.png') 20 1, auto;
+  }
+
+  /* sharp on dense screens, where the browser can pick the larger drawing */
+  @supports (cursor: image-set(url('../packs/holo/arrow.png') 1x, url('../packs/holo/arrow@2x.png') 2x) 0 0, auto) {
+    [data-cursors='holo'] {
+    --cur-arrow: image-set(url('../packs/holo/arrow.png') 1x, url('../packs/holo/arrow@2x.png') 2x) 5 3, auto;
+    --cur-pointer: image-set(url('../packs/holo/pointer.png') 1x, url('../packs/holo/pointer@2x.png') 2x) 11 1, pointer;
+    --cur-press-1: image-set(url('../packs/holo/press-1.png') 1x, url('../packs/holo/press-1@2x.png') 2x) 11 1, pointer;
+    --cur-press-2: image-set(url('../packs/holo/press-2.png') 1x, url('../packs/holo/press-2@2x.png') 2x) 11 1, pointer;
+    --cur-grab: image-set(url('../packs/holo/grab.png') 1x, url('../packs/holo/grab@2x.png') 2x) 21 24, grab;
+    --cur-grabbing: image-set(url('../packs/holo/grabbing.png') 1x, url('../packs/holo/grabbing@2x.png') 2x) 21 24, grabbing;
+    --cur-rude: image-set(url('../packs/holo/rude.png') 1x, url('../packs/holo/rude@2x.png') 2x) 20 1, auto;
+    }
+  }
+}

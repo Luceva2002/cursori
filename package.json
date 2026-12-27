@@ -1,0 +1,37 @@
+{
+  "name": "cursori",
+  "version": "0.1.0",
+  "description": "Cursors for the web: a chrome cursor in five metals and eleven cursor effects, each a small script with no dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./cursors": {
+      "types": "./src/cursors.d.ts",
+      "default": "./src/cursors.js"
+    },
+    "./effects/*": "./src/effects/*.js",
+    "./cursors.css": "./dist/cursors.css",
+    "./*.css": "./dist/*.css"
+  },
+  "files": [
+    "src",
+    "dist",
+    "packs"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "cursor",
+    "cursors",
+    "chrome",
+    "css",
+    "ui"
+  ],
+  "author": "Luca Evangelista (https://lucaevangelista.com)"
+}
