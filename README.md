@@ -1,6 +1,6 @@
 # cursori
 
-Cursors for the web: a chrome cursor in five metals and eleven cursor effects. Each one is a small script with no dependencies.
+Cursors for the web: a chrome cursor in five metals and 22 cursor effects. Each one is a small script with no dependencies.
 
 Open `index.html` through a local server (`npm run dev`) to try every cursor, tune it and copy its code.
 
@@ -30,7 +30,9 @@ Links, buttons and anything with the class `cursor-pointer` wear the hand. What 
 
 ## The effects
 
-`trail`, `pixels`, `spotlight`, `ring`, `invert`, `target`, `label`, `sparks`, `ripple`, `magnet`, `tilt`.
+In chrome: `trail`, `pixels`, `spotlight`, `ring`, `invert`, `target`, `label`, `sparks`, `ripple`, `magnet`, `tilt`.
+
+In colour: `comet`, `stardust`, `bubbles`, `textTrail`, `flashlight`, `blob`, `jelly`, `crosshair`, `dots`, `compass`, `confetti`.
 
 Every effect takes an element (the whole page when left out) and its options, and returns the function that stops it:
 

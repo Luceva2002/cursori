@@ -43,6 +43,10 @@ export function stage(root = document.body) {
       target.addEventListener(type, handler, { passive: true });
       undo.push(() => target.removeEventListener(type, handler));
     },
+    /** Something more to take back at `stop`. */
+    undo(off) {
+      undo.push(off);
+    },
     /** Calls `step` on every frame until `stop`. */
     loop(step) {
       const tick = (now) => {
@@ -61,3 +65,24 @@ export function stage(root = document.body) {
 
 /** The look of polished metal, as a CSS background: light from above, a dark band, light again. */
 export const CHROME = 'linear-gradient(160deg, #ffffff 0%, #c9ced8 22%, #5c616d 46%, #eef1f6 60%, #8d93a1 80%, #f7f8fb 100%)';
+
+/** A canvas that fills the layer of a stage, sharp on dense screens. Returns its 2D context and its size in CSS pixels, kept up to date. */
+export function sheet(s) {
+  const canvas = s.add('canvas', 'position:absolute;inset:0;width:100%;height:100%');
+  const paint = canvas.getContext('2d');
+  const size = { w: 0, h: 0 };
+  const fit = () => {
+    const box = s.layer.getBoundingClientRect();
+    const dense = Math.min(2, devicePixelRatio || 1);
+    size.w = box.width;
+    size.h = box.height;
+    canvas.width = Math.round(box.width * dense);
+    canvas.height = Math.round(box.height * dense);
+    paint.setTransform(dense, 0, 0, dense, 0, 0);
+  };
+  fit();
+  const watcher = new ResizeObserver(fit);
+  watcher.observe(s.layer);
+  s.undo(() => watcher.disconnect());
+  return { paint, size };
+}

@@ -50,13 +50,58 @@ const LIST = [
     options: [range('size', 'Square', 12, 48, 2, 26, 'Side of one square, in pixels.'), range('fadeMs', 'Fade', 200, 1500, 50, 650, 'How long a square takes to go out, in milliseconds.')],
   },
   {
-    id: 'spotlight',
+    id: 'comet',
     group: 'Trails',
+    name: 'Comet',
+    say: 'Draw with light.',
+    blurb: 'A glowing line trails the cursor, thick and bright at the head, thin and of another colour at the tail.',
+    hint: 'Sweep the mouse in curves.',
+    options: [range('hue', 'Colour', 0, 360, 5, 185, 'Colour of the head, as a hue from 0 to 360.'), range('spread', 'Rainbow', 0, 300, 10, 150, 'How far the colour travels from head to tail.'), range('width', 'Width', 2, 16, 1, 7, 'Thickness at the head, in pixels.'), range('life', 'Tail', 150, 1200, 10, 420, 'How long the tail lasts behind the cursor, in milliseconds.')],
+  },
+  {
+    id: 'stardust',
+    group: 'Trails',
+    name: 'Stardust',
+    say: 'Leave some sparkle.',
+    blurb: 'The cursor sheds little stars that twinkle, fall and fade.',
+    hint: 'Sweep the mouse across the stage.',
+    options: [range('size', 'Size', 4, 20, 1, 11, 'Size of a star, in pixels.'), range('gravity', 'Gravity', 0, 0.4, 0.02, 0.1, 'How fast the stars fall.'), range('life', 'Life', 300, 2000, 50, 900, 'How long a star lasts, in milliseconds.')],
+  },
+  {
+    id: 'bubbles',
+    group: 'Trails',
+    name: 'Bubbles',
+    say: 'Blow some bubbles.',
+    blurb: 'Soap bubbles leave the cursor, wobble upward as they grow, and pop.',
+    hint: 'Move slowly, then fast.',
+    options: [range('size', 'Size', 8, 36, 1, 16, 'Radius of a full-grown bubble, in pixels.'), range('life', 'Life', 500, 3000, 100, 1500, 'How long a bubble lasts, in milliseconds.')],
+  },
+  {
+    id: 'textTrail',
+    group: 'Trails',
+    name: 'Text trail',
+    say: 'Words in tow.',
+    blurb: 'The letters of a phrase follow the cursor in single file, along the very path it took.',
+    hint: 'Draw a loop with the mouse.',
+    options: [range('size', 'Size', 10, 28, 1, 15, 'Size of the letters, in pixels.'), range('gap', 'Spacing', 8, 24, 1, 12, 'Distance between two letters along the path.'), range('hue', 'Colour', 0, 360, 5, 300, 'Colour of the first letter, as a hue.')],
+  },
+  {
+    id: 'spotlight',
+    group: 'Light',
     name: 'Spotlight',
     say: 'Light it up.',
     blurb: 'A pool of light follows the cursor and shows what is under it.',
     hint: 'Move slowly over the grid and the card.',
     options: [range('radius', 'Radius', 120, 400, 10, 240, 'How far the light reaches, in pixels.'), range('follow', 'Follow', 0.05, 0.5, 0.01, 0.18, 'How quickly the light catches up with the cursor.')],
+  },
+  {
+    id: 'flashlight',
+    group: 'Light',
+    name: 'Flashlight',
+    say: 'Find the button.',
+    blurb: 'The stage goes dark and the cursor is the only light: what it points at is all there is to see.',
+    hint: 'Look for the card and the square in the dark.',
+    options: [range('radius', 'Radius', 60, 320, 10, 150, 'How far the light reaches, in pixels.'), range('dark', 'Darkness', 0.4, 1, 0.02, 0.9, 'How dark the rest of the stage gets.')],
   },
   {
     id: 'ring',
@@ -95,6 +140,51 @@ const LIST = [
     options: [range('follow', 'Follow', 0.1, 0.6, 0.02, 0.3, 'How quickly the tag catches up with the cursor.')],
   },
   {
+    id: 'blob',
+    group: 'Followers',
+    name: 'Blob',
+    say: 'Lava lamp.',
+    blurb: 'Three drops chase the cursor at different paces and melt into one another, like lava in a lamp.',
+    hint: 'Move, stop, move again.',
+    options: [range('size', 'Size', 24, 90, 2, 48, 'Width of the largest drop, in pixels.'), range('follow', 'Follow', 0.08, 0.5, 0.02, 0.26, 'How quickly the first drop catches up.')],
+  },
+  {
+    id: 'jelly',
+    group: 'Followers',
+    name: 'Jelly',
+    say: 'Squash and stretch.',
+    blurb: 'A soft dot chases the cursor and stretches in the direction it runs, the faster the longer.',
+    hint: 'Flick the mouse from side to side.',
+    options: [range('size', 'Size', 12, 60, 2, 28, 'Width of the dot, in pixels.'), range('follow', 'Follow', 0.08, 0.5, 0.02, 0.2, 'How quickly it catches up with the cursor.'), range('stretch', 'Stretch', 0, 0.08, 0.005, 0.035, 'How much speed lengthens it.')],
+  },
+  {
+    id: 'crosshair',
+    group: 'Followers',
+    name: 'Crosshair',
+    say: 'Measure everything.',
+    blurb: 'Two hairlines cross the whole stage at the cursor, with its coordinates beside it, like a drawing tool.',
+    hint: 'Move to a corner of the card.',
+    options: [range('gap', 'Gap', 0, 40, 2, 16, 'Clear space around the cursor, in pixels.')],
+  },
+  {
+    id: 'dots',
+    group: 'Fields',
+    name: 'Dot grid',
+    say: 'Stir the dots.',
+    blurb: 'A field of dots that swell, light up and step aside wherever the cursor passes.',
+    hint: 'Move slowly across the stage.',
+    options: [range('gap', 'Spacing', 14, 44, 2, 24, 'Distance between two dots, in pixels.'), range('radius', 'Reach', 60, 300, 10, 130, 'How far the cursor is felt.'), range('hue', 'Colour', 0, 360, 5, 265, 'Colour of the lit dots, as a hue.'), range('push', 'Push', 0, 24, 1, 9, 'How far the dots step aside.')],
+  },
+  {
+    id: 'compass',
+    group: 'Fields',
+    name: 'Compass',
+    say: 'All eyes on you.',
+    blurb: 'A field of needles that all turn to point at the cursor, brighter the nearer they are.',
+    hint: 'Circle around the stage.',
+    options: [range('gap', 'Spacing', 20, 60, 2, 34, 'Distance between two needles, in pixels.'), range('length', 'Length', 6, 30, 1, 16, 'Length of a needle.'), range('hue', 'Colour', 0, 360, 5, 160, 'Colour of the far needles, as a hue.')],
+  },
+  {
     id: 'sparks',
     group: 'Clicks',
     name: 'Sparks',
@@ -111,6 +201,15 @@ const LIST = [
     blurb: 'Chrome rings spread from every click, one after the other, and thin out as they go.',
     hint: 'Click the stage, the buttons, anything.',
     options: [range('rings', 'Rings', 1, 5, 1, 3, 'How many rings a click sends out.'), range('size', 'Size', 80, 320, 10, 170, 'Width of a ring at its widest, in pixels.'), range('ms', 'Time', 400, 1600, 50, 900, 'How long a ring lasts, in milliseconds.')],
+  },
+  {
+    id: 'confetti',
+    group: 'Clicks',
+    name: 'Confetti',
+    say: 'Click to celebrate.',
+    blurb: 'Every click throws a handful of paper that flutters down and fades.',
+    hint: 'Click the stage, the buttons, anything.',
+    options: [range('count', 'Pieces', 8, 80, 2, 30, 'How many pieces a click throws.'), range('power', 'Power', 3, 18, 1, 9, 'How hard they are thrown.'), range('gravity', 'Gravity', 0.05, 0.8, 0.05, 0.3, 'How fast they fall.')],
   },
   {
     id: 'magnet',
@@ -221,7 +320,7 @@ const mini = () =>
 const HAND = 'a[href], button, .cursor-pointer, [role="button"]';
 const HOTSPOT = { arrow: [5, 3], pointer: [11, 1], 'press-2': [11, 1] };
 /** The cursors that answer a click: on their stage the cursor that moves by itself also clicks. */
-const CLICKERS = ['chrome', 'sparks', 'ripple', 'ring'];
+const CLICKERS = ['chrome', 'sparks', 'ripple', 'ring', 'confetti'];
 const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH = matchMedia('(hover: none)').matches;
 
@@ -314,8 +413,8 @@ const gallery = () => {
   main.innerHTML = `
     <div class="head">
       <p class="crumb">All cursors</p>
-      <h1>One chrome cursor, <em>eleven effects</em>.</h1>
-      <p class="lede">The cursor moves that good sites keep reinventing, collected in one place and rebuilt in chrome. Each one is a small script with no dependencies. Take the cursor from any card to try it yourself, open it to tune it and copy the code.</p>
+      <h1>One chrome cursor, <em>${LIST.length - 1} effects</em>.</h1>
+      <p class="lede">The cursor moves that good sites keep reinventing, collected in one place and rebuilt our way, some in chrome and some in colour. Each one is a small script with no dependencies. Take the cursor from any card to try it yourself, open it to tune it and copy the code.</p>
     </div>
     <div class="grid">
       ${LIST.map(
