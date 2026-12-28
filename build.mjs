@@ -79,3 +79,11 @@ await mkdir('dist', { recursive: true });
 await Promise.all(packs.map((p) => writeFile(`dist/${p.name}.css`, `${base}\n${pack(p, '../packs')}`)));
 await writeFile('dist/cursors.css', `${base}\n${packs.map((p) => pack(p, '../packs')).join('\n')}`);
 console.log(`dist/: cursors.css, ${packs.map((p) => `${p.name}.css`).join(', ')}`);
+
+// A link preview needs the full address of its picture, and that is known only where the site is built to go online.
+const home = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+if (home) {
+  const page = await readFile('index.html', 'utf8');
+  await writeFile('index.html', page.replaceAll('content="og.jpg"', `content="https://${home}/og.jpg"`));
+  console.log(`index.html: link preview picture at https://${home}/og.jpg`);
+}
