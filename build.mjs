@@ -73,12 +73,16 @@ ${lines(two)}
 `;
 };
 
-const names = (await readdir('packs')).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+// the metals first, in their order, then the other skins by name
+const rank = (name) => (ORDER.includes(name) ? ORDER.indexOf(name) : ORDER.length);
+const names = (await readdir('packs')).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 const packs = await Promise.all(names.map(async (name) => JSON.parse(await readFile(`packs/${name}/pack.json`, 'utf8'))));
 await mkdir('dist', { recursive: true });
 await Promise.all(packs.map((p) => writeFile(`dist/${p.name}.css`, `${base}\n${pack(p, '../packs')}`)));
 await writeFile('dist/cursors.css', `${base}\n${packs.map((p) => pack(p, '../packs')).join('\n')}`);
-console.log(`dist/: cursors.css, ${packs.map((p) => `${p.name}.css`).join(', ')}`);
+// where each cursor of each pack points, for a page that draws them itself
+await writeFile('dist/packs.js', `export default ${JSON.stringify(Object.fromEntries(packs.map((p) => [p.name, p.hotspots])))};\n`);
+console.log(`dist/: cursors.css, packs.js, ${packs.map((p) => `${p.name}.css`).join(', ')}`);
 
 // A link preview needs the full address of its picture, and that is known only where the site is built to go online.
 const home = process.env.VERCEL_PROJECT_PRODUCTION_URL;

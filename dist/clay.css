@@ -1,0 +1,70 @@
+/* cursori: what wears which cursor. Only where there is a mouse. */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors] {
+    cursor: var(--cur-arrow, auto);
+  }
+
+  [data-cursors] :is(a[href], button, summary, select, label[for], [role="button"], [role="link"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"], .cursor-pointer) {
+    cursor: var(--cur-pointer, pointer);
+  }
+
+  /* without the script the finger goes down in one step */
+  [data-cursors]:not([data-cursors-js]) :is(a[href], button, summary, select, label[for], [role="button"], [role="link"], [role="tab"], input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"], .cursor-pointer):active {
+    cursor: var(--cur-press-2, pointer);
+  }
+
+  [data-cursors] :is([draggable="true"], .cursor-grab) {
+    cursor: var(--cur-grab, grab);
+  }
+
+  [data-cursors] :is([draggable="true"], .cursor-grab):active {
+    cursor: var(--cur-grabbing, grabbing);
+  }
+
+  /* with the script: the finger goes down in two steps, with its tip where it is */
+  [data-cursors][data-cursors-press='1'] {
+    --cur-pointer: var(--cur-press-1);
+  }
+
+  [data-cursors][data-cursors-press='2'] {
+    --cur-pointer: var(--cur-press-2);
+  }
+
+  /* the hand stays closed until the button comes up, also when the pointer runs ahead of what it drags */
+  [data-cursors][data-cursors-hold='grabbing'],
+  [data-cursors][data-cursors-hold='grabbing'] * {
+    cursor: var(--cur-grabbing, grabbing) !important;
+  }
+
+  /* a click that lands on nothing gets an answer */
+  [data-cursors][data-cursors-hold='rude'],
+  [data-cursors][data-cursors-hold='rude'] * {
+    cursor: var(--cur-rude, auto) !important;
+  }
+}
+
+/* cursori: clay */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursors='clay'] {
+    --cur-arrow: url('../packs/clay/arrow.png') 4 3, auto;
+    --cur-pointer: url('../packs/clay/pointer.png') 12 1, pointer;
+    --cur-press-1: url('../packs/clay/press-1.png') 13 1, pointer;
+    --cur-press-2: url('../packs/clay/press-2.png') 12 1, pointer;
+    --cur-grab: url('../packs/clay/grab.png') 19 23, grab;
+    --cur-grabbing: url('../packs/clay/grabbing.png') 19 19, grabbing;
+    --cur-rude: url('../packs/clay/rude.png') 20 1, auto;
+  }
+
+  /* sharp on dense screens, where the browser can pick the larger drawing */
+  @supports (cursor: image-set(url('../packs/clay/arrow.png') 1x, url('../packs/clay/arrow@2x.png') 2x) 0 0, auto) {
+    [data-cursors='clay'] {
+    --cur-arrow: image-set(url('../packs/clay/arrow.png') 1x, url('../packs/clay/arrow@2x.png') 2x) 4 3, auto;
+    --cur-pointer: image-set(url('../packs/clay/pointer.png') 1x, url('../packs/clay/pointer@2x.png') 2x) 12 1, pointer;
+    --cur-press-1: image-set(url('../packs/clay/press-1.png') 1x, url('../packs/clay/press-1@2x.png') 2x) 13 1, pointer;
+    --cur-press-2: image-set(url('../packs/clay/press-2.png') 1x, url('../packs/clay/press-2@2x.png') 2x) 12 1, pointer;
+    --cur-grab: image-set(url('../packs/clay/grab.png') 1x, url('../packs/clay/grab@2x.png') 2x) 19 23, grab;
+    --cur-grabbing: image-set(url('../packs/clay/grabbing.png') 1x, url('../packs/clay/grabbing@2x.png') 2x) 19 19, grabbing;
+    --cur-rude: image-set(url('../packs/clay/rude.png') 1x, url('../packs/clay/rude@2x.png') 2x) 20 1, auto;
+    }
+  }
+}

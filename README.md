@@ -1,12 +1,17 @@
 # cursori
 
-Cursors for the web: a chrome cursor in five metals and 22 cursor effects. Each one is a small script with no dependencies.
+Cursors for the web: 25 custom cursors, from chrome to clay, slime and pixels, and 22 cursor effects. Each one is a small script with no dependencies.
 
 Open `index.html` through a local server (`npm run dev`) to try every cursor, tune it and copy its code.
 
-## The chrome cursor
+## The cursors
 
-Seven states: `arrow`, `pointer`, `press-1`, `press-2`, `grab`, `grabbing`, `rude`. Five metals: `chrome`, `gold`, `black`, `rose`, `holo`.
+Every cursor is a set of seven states: `arrow`, `pointer`, `press-1`, `press-2`, `grab`, `grabbing`, `rude`.
+
+- Chrome, in five metals: `chrome`, `gold`, `black`, `rose`, `holo`.
+- Twenty-four more: `clay`, `glass`, `pixel`, `neon`, `comic`, `balloon`, `fur`, `slime`, `bones`, `doodle`, `lava`, `robot`, `gummy`, `wood`, `ice`, `wool`, `origami`, `tar`, `plastic`, `cardboard`, `patch`, `marble`, `circuit`, `gem`.
+
+Each has its own stylesheet in `dist/`, named after it. The examples use chrome.
 
 Stylesheet only:
 
@@ -49,6 +54,7 @@ In React: `useEffect(() => ring(ref.current), [])`.
 
 - `npm run build` writes the stylesheets in `dist/` from `packs/`.
 - `python3 tools/make_packs.py <folder with the chrome drawings>` builds the other metals from the chrome one.
+- `python3 tools/make_skins.py <name> <sheet.png>` cuts a sheet of six cursors (arrow, pointer, pressed / open hand, closed hand, rude) into a new cursor, and measures where each one points.
 - `node tools/film.mjs <frames folder>` films the site frame by frame; `ffmpeg -framerate 30 -i %04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p out.mp4` puts the frames together.
 
-Everything here is written from scratch. The effects are common ideas of the web, rebuilt; no code or drawing comes from another library.
+The code is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The twenty-four cursors after chrome were drawn with an image generator, from the poses of the chrome set.

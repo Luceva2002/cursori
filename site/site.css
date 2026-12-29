@@ -475,7 +475,101 @@ h3 {
   line-height: 1.45;
 }
 
-/* ---- states of the chrome cursor ---- */
+/* ---- the shelves of the gallery, and the cards of the cursors ---- */
+
+.shelf {
+  margin: 34px 0 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font: 800 24px/1.1 var(--display);
+  font-stretch: 112%;
+}
+
+.shelf span {
+  font: 400 12px/1 var(--mono);
+  color: var(--muted);
+}
+
+.grid-skins {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.card .skin-stage {
+  min-height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.skin-stage img {
+  width: 46px;
+  height: 46px;
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.skin-stage:hover img:nth-child(odd) {
+  translate: 0 -5px;
+}
+
+.skin-stage:hover img:nth-child(even) {
+  translate: 0 5px;
+}
+
+.card-skin .card-foot {
+  align-items: center;
+}
+
+.wear {
+  margin-left: auto;
+  font: 600 12px/1 var(--mono);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 11px;
+}
+
+.wear:hover {
+  border-color: var(--text);
+}
+
+.wear[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--metal);
+  border-color: transparent;
+}
+
+.control .wear {
+  margin-left: 0;
+}
+
+.wearing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 6px;
+  padding: 2px 10px 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 600 12px/1 var(--mono);
+  text-decoration: none;
+}
+
+.wearing img {
+  width: 22px;
+  height: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-stage img {
+    transition: none;
+  }
+}
+
+/* ---- states of a cursor ---- */
 
 .states {
   display: grid;

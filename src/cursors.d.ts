@@ -1,4 +1,8 @@
-export type CursorPack = 'chrome' | 'gold' | 'black' | 'rose' | 'holo' | (string & {});
+export type CursorPack =
+  | 'chrome' | 'gold' | 'black' | 'rose' | 'holo'
+  | 'clay' | 'glass' | 'pixel' | 'neon' | 'comic' | 'balloon' | 'fur' | 'slime' | 'bones' | 'doodle' | 'lava' | 'robot'
+  | 'gummy' | 'wood' | 'ice' | 'wool' | 'origami' | 'tar' | 'plastic' | 'cardboard' | 'patch' | 'marble' | 'circuit' | 'gem'
+  | (string & {});
 
 export interface CursorOptions {
   /** The element the cursors apply to. Default: the whole page. */

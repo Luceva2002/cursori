@@ -1,4 +1,5 @@
 import * as library from '../src/index.js';
+import SPOTS from '../dist/packs.js';
 
 const PACKS = [
   { id: 'chrome', name: 'Chrome', swatch: 'linear-gradient(160deg, #fff, #c9ced8 30%, #5c616d 55%, #eef1f6 75%, #8d93a1)' },
@@ -6,6 +7,34 @@ const PACKS = [
   { id: 'black', name: 'Black', swatch: 'linear-gradient(160deg, #aab0bd, #3a3e49 30%, #08080a 55%, #7b8190 75%, #1c1e24)' },
   { id: 'rose', name: 'Rose', swatch: 'linear-gradient(160deg, #fff0ec, #f0a9a4 30%, #7d3a44 55%, #ffd0c9 75%, #d88a8f)' },
   { id: 'holo', name: 'Holo', swatch: 'linear-gradient(160deg, #b8fff0, #8fa8ff 30%, #d77bff 55%, #ffb3d1 75%, #8cf5c8)' },
+];
+
+/** The other skins: the same seven states, each in a material of its own. */
+const SKINS = [
+  ['clay', 'Clay', 'Hand-made plasticine, thumbprints included.'],
+  ['glass', 'Glass', 'Thick frosted glass with an aqua tint.'],
+  ['pixel', 'Pixel', 'The cursor of an old computer, square by square.'],
+  ['neon', 'Neon', 'Pink and cyan tubes off a sign.'],
+  ['comic', 'Comic', 'A yellow sticker with ink outlines and halftone dots.'],
+  ['balloon', 'Balloon', 'Pink foil balloons, creases and all.'],
+  ['fur', 'Fur', 'A purple monster, soft to the click.'],
+  ['slime', 'Slime', 'Green goo that drips.'],
+  ['bones', 'Bones', 'A skeleton hand and an arrowhead of bone.'],
+  ['doodle', 'Doodle', 'Drawn with a thick marker, in a hurry.'],
+  ['lava', 'Lava', 'Cracked basalt with magma underneath.'],
+  ['robot', 'Robot', 'Steel plates, joints and bolts.'],
+  ['gummy', 'Gummy', 'Red jelly candy, lit from behind.'],
+  ['wood', 'Wood', 'Carved oak with the grain showing.'],
+  ['ice', 'Ice', 'Carved ice with cracks inside.'],
+  ['wool', 'Wool', 'Crocheted in cream yarn with a red stripe.'],
+  ['origami', 'Origami', 'Folded paper with sharp creases.'],
+  ['tar', 'Tar', 'Glossy black goo that stretches.'],
+  ['plastic', 'Plastic', 'A see-through purple shell with the circuits inside.'],
+  ['cardboard', 'Cardboard', 'Cut from a box, outlined in marker, held by tape.'],
+  ['patch', 'Patch', 'An embroidered patch in blue thread.'],
+  ['marble', 'Marble', 'White marble, like a statue.'],
+  ['circuit', 'Circuit', 'A printed circuit board with a red light.'],
+  ['gem', 'Gem', 'A cut ruby with large facets.'],
 ];
 
 const STATES = [
@@ -24,13 +53,24 @@ const range = (key, label, min, max, step, value, about) => ({ key, label, min, 
 const LIST = [
   {
     id: 'chrome',
-    group: 'Skins',
-    name: 'Chrome cursor',
+    pack: 'chrome',
+    group: 'Cursors',
+    name: 'Chrome',
     say: 'Polished metal, seven states.',
     blurb: 'The system cursor, recast in chrome. An arrow, a pointing hand whose finger goes down in two steps, an open hand that closes on a drag, and an answer for clicks on nothing. Comes in five metals.',
     hint: 'Hover the buttons, press one, drag the square.',
     source: 'src/cursors.js',
   },
+  ...SKINS.map(([id, name, say]) => ({
+    id,
+    pack: id,
+    group: 'Cursors',
+    name,
+    say,
+    blurb: `${say} The whole set of seven: an arrow, a pointing hand whose finger goes down in two steps, an open hand that closes on a drag, and an answer for clicks on nothing.`,
+    hint: 'Hover the buttons, press one, drag the square.',
+    source: 'src/cursors.js',
+  })),
   {
     id: 'trail',
     group: 'Trails',
@@ -241,12 +281,19 @@ const skin = library.cursors(chosen.pack, { press: chosen.press, rude: chosen.ru
 let stops = [];
 
 const valuesOf = (spec) => (chosen.values[spec.id] ??= Object.fromEntries((spec.options ?? []).map((option) => [option.key, option.value])));
-const picture = (state) => `packs/${chosen.pack}/${state}@2x.png`;
+const picture = (state, pack = chosen.pack) => `packs/${pack}/${state}@2x.png`;
+const isMetal = (pack) => PACKS.some((metal) => metal.id === pack);
+/** The skin a page shows: its own, or for the chrome page the metal that was picked. */
+const packOf = (spec) => (spec.pack === 'chrome' && isMetal(chosen.pack) ? chosen.pack : spec.pack);
 const escape = (text) => text.replace(/[&<>]/g, (sign) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[sign]);
 
 /** Starts an effect on a stage with the values chosen for it. The trail wears the arrow of the chosen metal. */
 const start = (spec, stage) => {
-  if (spec.id === 'chrome') return () => {};
+  if (spec.pack) {
+    // the stage wears the skin of its page, whatever the rest of the site wears
+    const worn = library.cursors(packOf(spec), { root: stage, press: chosen.press, rude: chosen.rude });
+    return () => worn.destroy();
+  }
   const extra = spec.id === 'trail' ? { image: picture('arrow') } : {};
   return library[spec.id](stage, { ...valuesOf(spec), ...extra });
 };
@@ -265,18 +312,19 @@ const changed = (spec) =>
     .join(', ');
 
 const usage = (spec) => {
-  if (spec.id === 'chrome') {
+  if (spec.pack) {
+    const pack = packOf(spec);
     const options = [!chosen.press && 'press: false', chosen.rude && 'rude: true'].filter(Boolean).join(', ');
-    return `import 'cursori/${chosen.pack}.css';
+    return `import 'cursori/${pack}.css';
 import { cursors } from 'cursori';
 
-const skin = cursors('${chosen.pack}'${options ? `, { ${options} }` : ''});
+const skin = cursors('${pack}'${options ? `, { ${options} }` : ''});
 
 // later
-skin.set('gold'); // another metal: its stylesheet must be on the page
+skin.set('${pack === 'gold' ? 'clay' : 'gold'}'); // another skin: its stylesheet must be on the page
 skin.destroy(); // the system cursors come back
 
-// no script at all: add the stylesheet and <html data-cursors="${chosen.pack}">`;
+// no script at all: add the stylesheet and <html data-cursors="${pack}">`;
   }
   const set = changed(spec);
   return `import { ${spec.id} } from 'cursori';
@@ -318,9 +366,8 @@ const mini = () =>
   `<div class="mini"><button class="btn btn-metal" type="button" data-cursor-label="Press">Button</button><div class="tile cursor-pointer" data-tilt data-cursor-label="Open"><i></i></div></div>`;
 
 const HAND = 'a[href], button, .cursor-pointer, [role="button"]';
-const HOTSPOT = { arrow: [5, 3], pointer: [11, 1], 'press-2': [11, 1] };
 /** The cursors that answer a click: on their stage the cursor that moves by itself also clicks. */
-const CLICKERS = ['chrome', 'sparks', 'ripple', 'ring', 'confetti'];
+const CLICKERS = ['sparks', 'ripple', 'ring', 'confetti'];
 const QUIET = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TOUCH = matchMedia('(hover: none)').matches;
 
@@ -333,6 +380,7 @@ const autoplay = (stage, spec, phase = 0) => {
   const ghost = document.createElement('img');
   ghost.alt = '';
   ghost.style.cssText = 'position:absolute;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:2147483001;will-change:transform';
+  ghost.src = picture('arrow', spec.pack ? packOf(spec) : chosen.pack);
   stage.append(ghost);
   let frame = 0;
   let away = true; // the real cursor is somewhere else
@@ -361,18 +409,20 @@ const autoplay = (stage, spec, phase = 0) => {
     const target = under && stage.contains(under) ? under : stage;
     const where = { bubbles: true, clientX: box.left + x, clientY: box.top + y, pointerType: 'mouse', button: 0 };
     target.dispatchEvent(new PointerEvent('pointermove', where));
-    if (CLICKERS.includes(spec.id) && t > nextClick) {
+    if ((spec.pack || CLICKERS.includes(spec.id)) && t > nextClick) {
       nextClick = t + 1.3;
       downUntil = t + 0.16;
       target.dispatchEvent(new PointerEvent('pointerdown', where));
       setTimeout(() => window.dispatchEvent(new PointerEvent('pointerup', where)), 160);
     }
     const state = target.closest(HAND) ? (t < downUntil ? 'press-2' : 'pointer') : 'arrow';
-    if (wearing !== state + chosen.pack) {
-      wearing = state + chosen.pack;
-      ghost.src = picture(state);
+    const pack = spec.pack ? packOf(spec) : chosen.pack;
+    if (wearing !== state + pack) {
+      wearing = state + pack;
+      ghost.src = picture(state, pack);
     }
-    ghost.style.transform = `translate(${x - HOTSPOT[state][0]}px, ${y - HOTSPOT[state][1]}px)`;
+    const [hotX, hotY] = SPOTS[pack][state];
+    ghost.style.transform = `translate(${x - hotX}px, ${y - hotY}px)`;
   };
   frame = requestAnimationFrame(tick);
   return () => {
@@ -409,25 +459,42 @@ const draggable = (puck, stage) => {
 
 /* ---- pages ---- */
 
-const gallery = () => {
-  main.innerHTML = `
-    <div class="head">
-      <p class="crumb">All cursors</p>
-      <h1>One chrome cursor, <em>${LIST.length - 1} effects</em>.</h1>
-      <p class="lede">The cursor moves that good sites keep reinventing, collected in one place and rebuilt our way, some in chrome and some in colour. Each one is a small script with no dependencies. Take the cursor from any card to try it yourself, open it to tune it and copy the code.</p>
-    </div>
-    <div class="grid">
-      ${LIST.map(
-        (spec) => `
+const SHOWN = ['arrow', 'pointer', 'grab', 'grabbing'];
+
+const skinCard = (spec) => `
+        <article class="card card-skin">
+          <a class="stage skin-stage" href="#${spec.id}" data-cursors="${spec.pack}" aria-label="${spec.name} cursor">
+            ${SHOWN.map((state) => `<img src="${picture(state, spec.pack)}" alt="" loading="lazy" />`).join('')}
+          </a>
+          <div class="card-foot">
+            <a href="#${spec.id}">${spec.name}</a>
+            <button class="wear" type="button" data-wear="${spec.pack}" aria-pressed="${chosen.pack === spec.pack}">${chosen.pack === spec.pack ? 'Wearing' : 'Wear it'}</button>
+            <p>${spec.say}</p>
+          </div>
+        </article>`;
+
+const effectCard = (spec) => `
         <article class="card">
           <div class="stage" data-try="${spec.id}">${mini(spec)}</div>
           <div class="card-foot">
             <a href="#${spec.id}">${spec.name}</a><span>${spec.group}</span>
             <p>${spec.blurb.split('. ')[0].replace(/\.$/, '')}.</p>
           </div>
-        </article>`,
-      ).join('')}
-    </div>`;
+        </article>`;
+
+const gallery = () => {
+  const skins = LIST.filter((spec) => spec.pack);
+  const effects = LIST.filter((spec) => !spec.pack);
+  main.innerHTML = `
+    <div class="head">
+      <p class="crumb">All cursors</p>
+      <h1>${skins.length} cursors, <em>${effects.length} effects</em>.</h1>
+      <p class="lede">Custom cursors in ${skins.length} materials, from chrome to clay, slime and pixels, and the cursor moves that good sites keep reinventing, rebuilt our way. Every cursor is a full set of seven states, every effect a small script with no dependencies. Hover a card to try its cursor, wear it on the whole site, open it to copy the code.</p>
+    </div>
+    <h2 class="shelf" id="shelf-cursors">Cursors <span>${skins.length} sets, seven states each</span></h2>
+    <div class="grid grid-skins">${skins.map(skinCard).join('')}</div>
+    <h2 class="shelf" id="shelf-effects">Effects <span>${effects.length}, they work with any cursor</span></h2>
+    <div class="grid">${effects.map(effectCard).join('')}</div>`;
   main.querySelectorAll('[data-try]').forEach((stage, index) => {
     const spec = LIST.find((item) => item.id === stage.dataset.try);
     stops.push(start(spec, stage), autoplay(stage, spec, index * 0.8));
@@ -440,18 +507,23 @@ const control = (spec, option) => `
     <input type="range" id="opt-${option.key}" data-key="${option.key}" min="${option.min}" max="${option.max}" step="${option.step}" value="${valuesOf(spec)[option.key]}" />
   </label>`;
 
-const chromeControls = () => `
-  <label class="control" for="opt-pack"><span>Metal</span>
-    <select id="opt-pack">${PACKS.map((pack) => `<option value="${pack.id}"${pack.id === chosen.pack ? ' selected' : ''}>${pack.name}</option>`).join('')}</select>
-  </label>
+const skinControls = (spec) => `
+  ${
+    spec.pack === 'chrome'
+      ? `<label class="control" for="opt-pack"><span>Metal</span>
+    <select id="opt-pack">${PACKS.map((pack) => `<option value="${pack.id}"${pack.id === packOf(spec) ? ' selected' : ''}>${pack.name}</option>`).join('')}</select>
+  </label>`
+      : ''
+  }
+  <div class="control"><span>On the whole site</span><button class="wear" type="button" data-wear="${packOf(spec)}" aria-pressed="${chosen.pack === packOf(spec)}">${chosen.pack === packOf(spec) ? 'Wearing' : 'Wear it'}</button></div>
   <label class="control" for="opt-press"><span>Finger goes down in two steps</span><input type="checkbox" id="opt-press"${chosen.press ? ' checked' : ''} /></label>
   <label class="control" for="opt-rude"><span>Answer a click on nothing</span><input type="checkbox" id="opt-rude"${chosen.rude ? ' checked' : ''} /></label>`;
 
 const optionsTable = (spec) => {
   const rows =
-    spec.id === 'chrome'
+    spec.pack
       ? [
-          ['pack', "'chrome'", 'The metal: chrome, gold, black, rose or holo.'],
+          ['pack', "'chrome'", `The skin: ${LIST.filter((item) => item.pack).map((item) => item.id).join(', ')}, and the metals gold, black, rose and holo.`],
           ['root', 'the page', 'The element the cursors apply to.'],
           ['press', 'true', 'The finger of the hand goes down in two steps on a click.'],
           ['rude', 'false', 'A click on nothing changes the cursor for a moment.'],
@@ -476,19 +548,19 @@ const detail = (spec) => {
     <div class="block" id="pane-preview" role="tabpanel" aria-labelledby="tab-preview">
       ${scene(spec)}
       ${
-        spec.id === 'chrome'
-          ? `<div class="states">${STATES.map((state) => `<div class="state"><img src="${picture(state.id)}" alt="" /><b>${state.id}</b><span>${state.when}</span></div>`).join('')}</div>`
+        spec.pack
+          ? `<div class="states">${STATES.map((state) => `<div class="state"><img src="${picture(state.id, packOf(spec))}" alt="" /><b>${state.id}</b><span>${state.when}</span></div>`).join('')}</div>`
           : ''
       }
       <h3>Customize</h3>
-      <div class="controls" id="controls">${spec.id === 'chrome' ? chromeControls() : spec.options.map((option) => control(spec, option)).join('')}</div>
+      <div class="controls" id="controls">${spec.pack ? skinControls(spec) : spec.options.map((option) => control(spec, option)).join('')}</div>
       <h3>Usage</h3>
       ${codeBlock('usage', usage(spec))}
       <h3>Options</h3>
       ${optionsTable(spec)}
     </div>
     <div class="block" id="pane-code" role="tabpanel" aria-labelledby="tab-code" hidden>
-      <p class="note">The package is not on npm yet. Until it is, copy this file into your project${spec.id === 'chrome' ? ', with the stylesheet and the drawings of the metal you want' : ' together with shared.js, the small helper it imports'}.</p>
+      <p class="note">The package is not on npm yet. Until it is, copy this file into your project${spec.pack ? ', with the stylesheet and the drawings of the skin you want' : ' together with shared.js, the small helper it imports'}.</p>
       ${codeBlock('source', 'Loading the source…')}
     </div>`;
 
@@ -515,6 +587,8 @@ const detail = (spec) => {
       // the two-step press is decided when the cursors start, so they start again
       skin.destroy();
       Object.assign(skin, library.cursors(chosen.pack, { press: chosen.press, rude: chosen.rude }));
+      stop();
+      stop = start(spec, stage);
       return refresh();
     }
     valuesOf(spec)[input.dataset.key] = Number(input.value);
@@ -560,6 +634,11 @@ const drawMetals = () => {
   metals.innerHTML = PACKS.map(
     (pack) => `<button class="metal" type="button" style="--swatch:${pack.swatch}" aria-pressed="${pack.id === chosen.pack}" aria-label="${pack.name}" title="${pack.name}" data-pack="${pack.id}"></button>`,
   ).join('');
+  // a skin that is not a metal shows next to them, with the way back to its page
+  if (!isMetal(chosen.pack)) {
+    const worn = LIST.find((spec) => spec.pack === chosen.pack);
+    metals.insertAdjacentHTML('afterbegin', `<a class="wearing" href="#${worn.id}"><img src="${picture('arrow')}" alt="" />${worn.name}</a>`);
+  }
 };
 
 const draw = () => {
@@ -572,7 +651,8 @@ const draw = () => {
 
 function setPack(pack) {
   chosen.pack = pack;
-  document.documentElement.dataset.metal = pack;
+  // the site keeps its metal look under a skin that is not a metal
+  document.documentElement.dataset.metal = isMetal(pack) ? pack : 'chrome';
   skin.set(pack);
   drawMetals();
   draw();
@@ -584,6 +664,8 @@ metals.addEventListener('click', (event) => {
 });
 
 main.addEventListener('click', async (event) => {
+  const wear = event.target.closest('[data-wear]');
+  if (wear) return setPack(chosen.pack === wear.dataset.wear ? 'chrome' : wear.dataset.wear);
   const button = event.target.closest('[data-copy]');
   if (!button) return;
   try {

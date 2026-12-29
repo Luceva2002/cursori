@@ -1,7 +1,7 @@
 {
   "name": "cursori",
   "version": "0.1.0",
-  "description": "Cursors for the web: a chrome cursor in five metals and 22 cursor effects, each a small script with no dependencies.",
+  "description": "Cursors for the web: 25 custom cursors and 22 cursor effects, each a small script with no dependencies.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
