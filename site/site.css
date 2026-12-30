@@ -297,6 +297,40 @@ kbd {
   height: 24px;
 }
 
+/* the effect that is running on the whole site: one press turns it off */
+.trying {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px 8px 12px;
+  border: 0;
+  border-radius: var(--pill);
+  font: 600 12px/1 var(--mono);
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.trying i {
+  font-style: normal;
+  opacity: 0.75;
+}
+
+.trying span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trying b {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+  font: 700 13px/1 var(--body);
+}
+
 .menu {
   display: none;
   appearance: none;
@@ -779,6 +813,12 @@ h3 {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 8px 24px var(--drop);
 }
 
+.btn-accent {
+  border-color: transparent;
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+
 .btn:active {
   scale: 0.97;
 }
@@ -841,6 +881,35 @@ h3 {
   font: 700 13px/1 var(--mono);
   touch-action: none;
   z-index: 2;
+}
+
+/* the same things without the metal, for the effects: flat, in the ink and the accent of the library */
+.plain .plate i {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.plain .puck {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: 0 10px 24px var(--drop);
+}
+
+/* The stage of an effect answers for its own cursor, whatever the page around it does.
+   An effect that is its own pointer hides the cursor: on its stage, and on the whole site while it is tried there. */
+.stage-fx {
+  cursor: var(--cur-arrow, auto);
+}
+
+.stage-fx[data-cursor='none'],
+.stage-fx[data-cursor='none'] * {
+  cursor: none !important;
+}
+
+:root[data-fx-cursor='none'] body,
+:root[data-fx-cursor='none'] body *:not(.stage-fx, .stage-fx *) {
+  cursor: none !important;
 }
 
 /* ---- galleries ---- */
@@ -985,6 +1054,10 @@ h3 {
   height: 34px;
   border-radius: 50%;
   background: var(--metal);
+}
+
+.card .mini.plain .tile i {
+  background: var(--accent);
 }
 
 .card-foot {
@@ -1621,6 +1694,7 @@ td:nth-child(2) {
   .themes button span,
   .find kbd,
   .find i,
+  .trying i,
   .bar .wearing {
     display: none;
   }
@@ -1628,6 +1702,10 @@ td:nth-child(2) {
   .find {
     flex: 1 1 auto;
     margin-left: 4px;
+  }
+
+  .trying span {
+    max-width: 7ch;
   }
 
   .shell {

@@ -167,7 +167,7 @@ export const EFFECTS = [
     name: 'Invert',
     say: 'Black turns white.',
     blurb: 'A disc under the cursor turns every colour it passes over into its opposite, and swells over what can be clicked.',
-    hint: 'Pass over the words and the chrome button.',
+    hint: 'Pass over the words and the orange button.',
     options: [range('size', 'Size', 40, 160, 4, 84, 'Width of the disc, in pixels.'), range('grow', 'Grow', 1, 2.5, 0.1, 1.7, 'How much it swells over what can be clicked.')],
   },
   {
@@ -335,6 +335,38 @@ export const FAMILIES = [
 ];
 
 export const EFFECT_GROUPS = [...new Set(EFFECTS.map((spec) => spec.group))];
+
+/**
+ * What becomes of the cursor on the stage of an effect.
+ * 'none': the effect is the pointer (a ring, a light, a crosshair), so the cursor is hidden.
+ * 'rest': the cursor steps aside while it moves and comes back when it stops, because the effect leaves no mark where the pointer rests.
+ * Left out: the cursor stays, because the effect answers to it (copies of it, a label hung on it, a click, a thing that leans toward it).
+ */
+const EFFECT_CURSOR = {
+  pixels: 'rest',
+  comet: 'rest',
+  stardust: 'rest',
+  bubbles: 'rest',
+  textTrail: 'none',
+  spotlight: 'none',
+  flashlight: 'none',
+  ring: 'none',
+  invert: 'none',
+  target: 'none',
+  blob: 'none',
+  jelly: 'none',
+  crosshair: 'none',
+  dots: 'none',
+  compass: 'none',
+};
+
+/** The effects that need a thing of their own on the page (words to show, a card that leans, a field to stir): they stay on their stage. The others can be tried on the whole site. */
+const EFFECT_NEEDS_A_THING = ['label', 'tilt', 'dots', 'compass'];
+
+EFFECTS.forEach((spec) => {
+  spec.cursor = EFFECT_CURSOR[spec.id];
+  spec.sitewide = !EFFECT_NEEDS_A_THING.includes(spec.id);
+});
 
 const entry = (family, spec, group) => ({
   family,

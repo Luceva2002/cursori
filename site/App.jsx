@@ -3,7 +3,7 @@ import { Cursors } from '../src/cursors/index.js';
 import { comet, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, EFFECT_GROUPS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
 import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
-import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf } from './cursors.jsx';
+import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
 
@@ -269,13 +269,26 @@ export function App() {
   const [pack, setPack] = useState('gummy'); // the cursor the site opens with
   const [press, setPress] = useState(true);
   const [rude, setRude] = useState(true); // a click on nothing gets its answer from the first visit
+  const [effect, setEffect] = useState(null); // the effect tried on the whole site, or null
   const [theme, setTheme] = useState(firstTheme);
   const [finding, setFinding] = useState(null); // what the search opens with, or null while it is closed
   const [menu, setMenu] = useState(false);
   const find = useCallback((query = '') => setFinding(query), []);
   const site = useMemo(
-    () => ({ pack, press, rude, theme, setPack, setPress, setRude, find, wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)) }),
-    [pack, press, rude, theme, find],
+    () => ({
+      pack,
+      press,
+      rude,
+      theme,
+      effect,
+      setPack,
+      setPress,
+      setRude,
+      find,
+      wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)),
+      tryOn: (id) => setEffect((running) => (running === id ? null : id)),
+    }),
+    [pack, press, rude, theme, effect, find],
   );
 
   // the site keeps its metal look under a cursor that is not a metal
@@ -310,17 +323,24 @@ export function App() {
         event.preventDefault();
         setFinding((now) => (now == null ? '' : null));
       }
-      if (event.key === 'Escape') setMenu(false);
+      if (event.key === 'Escape') {
+        setMenu(false);
+        // Esc turns off the effect tried on the whole site, unless it is closing the search
+        if (!document.querySelector('.search')) setEffect(null);
+      }
     };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
+    // heard on the way down, before the search closes itself on the same Esc
+    window.addEventListener('keydown', key, true);
+    return () => window.removeEventListener('keydown', key, true);
   }, []);
 
   const worn = !isMetal(pack) && CURSORS.find((spec) => spec.pack === pack);
+  const tried = EFFECTS.find((spec) => spec.id === effect);
   const Page = route.spec ? DETAILS[route.family] : PAGES[route.family] ?? Home;
   return (
     <Site.Provider value={site}>
       <Cursors pack={pack} press={press} rude={rude} />
+      {effect && <SiteEffect key={effect} id={effect} />}
       <header className="bar">
         <button className="menu" type="button" aria-label="Index of the library" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -334,6 +354,14 @@ export function App() {
         <Find />
         <div className="bar-end">
           {/* a cursor worn on the whole site shows here, with the way back to its page */}
+          {/* an effect tried on the whole site shows here, with the way to turn it off */}
+          {tried && (
+            <button className="trying" type="button" title="Turn the effect off (Esc)" aria-label={`${tried.name} is running on the whole site: turn it off`} onClick={() => setEffect(null)}>
+              <i>Effect</i>
+              <span>{tried.name}</span>
+              <b aria-hidden="true">×</b>
+            </button>
+          )}
           {worn && (
             <a className="wearing" href={`#cursors/${worn.id}`} title="The cursor this site is wearing">
               <img src={picture('arrow', pack)} alt="" />

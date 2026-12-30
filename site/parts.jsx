@@ -354,8 +354,8 @@ function useDraggable(puck, stage) {
   }, [puck, stage]);
 }
 
-/** The things every cursor and effect is tried on: two buttons, a card that leans and a square to drag. */
-export function Scene({ stage, say, hint }) {
+/** The things every cursor and effect is tried on: two buttons, a card that leans and a square to drag. `plain` leaves the metal out of them. */
+export function Scene({ stage, say, hint, plain = false }) {
   const puck = useRef(null);
   const [presses, setPresses] = useState(0);
   useDraggable(puck, stage);
@@ -364,7 +364,7 @@ export function Scene({ stage, say, hint }) {
       <div className="stage-copy">
         <p>{say}</p>
         <div className="row">
-          <button className="btn btn-metal" type="button" id="press" data-cursor-label="Press" onClick={() => setPresses(presses + 1)}>
+          <button className={plain ? 'btn btn-accent' : 'btn btn-metal'} type="button" id="press" data-cursor-label="Press" onClick={() => setPresses(presses + 1)}>
             {presses ? `Pressed ${presses}×` : 'Press me'}
           </button>
           <button className="btn" type="button" data-cursor-label="Hover">
@@ -373,7 +373,7 @@ export function Scene({ stage, say, hint }) {
         </div>
         <p className="stage-hint">{hint}</p>
       </div>
-      <div className="stage-things">
+      <div className={plain ? 'stage-things plain' : 'stage-things'}>
         <div className="plate cursor-pointer" data-tilt="" data-cursor-label="Open" role="button" tabIndex={0}>
           <div>
             <b>A card</b>
@@ -390,10 +390,10 @@ export function Scene({ stage, say, hint }) {
   );
 }
 
-export function Mini() {
+export function Mini({ plain = false }) {
   return (
-    <div className="mini">
-      <button className="btn btn-metal" type="button" data-cursor-label="Press">
+    <div className={plain ? 'mini plain' : 'mini'}>
+      <button className={plain ? 'btn btn-accent' : 'btn btn-metal'} type="button" data-cursor-label="Press">
         Button
       </button>
       <div className="tile cursor-pointer" data-tilt="" data-cursor-label="Open">
@@ -409,7 +409,7 @@ const HAND = 'a[href], button, .cursor-pointer, [role="button"]';
  * A cursor that moves by itself over a stage, so the effect is seen before anyone touches it, and on a phone too.
  * It gives way to the real one as soon as that comes in.
  */
-export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true }) {
+export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true, drawn = true }) {
   useEffect(() => {
     const room = stage.current;
     if (!on || QUIET || !room) return;
@@ -417,6 +417,8 @@ export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true 
     ghost.alt = '';
     ghost.style.cssText = 'position:absolute;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:2147483001;will-change:transform';
     ghost.src = picture('arrow', pack);
+    // an effect that is its own pointer moves by itself with no cursor drawn over it
+    if (!drawn) ghost.style.display = 'none';
     room.append(ghost);
     let frame = 0;
     let away = true; // the real cursor is somewhere else
@@ -427,11 +429,12 @@ export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true 
     const born = performance.now();
     const watcher = new IntersectionObserver(([entry]) => (seen = entry.isIntersecting));
     watcher.observe(room);
-    // what the page does with real clicks, the cursors of the site included, must not hear these
+    // what the page does with real moves and clicks, the cursors and an effect tried on the whole site included, must not hear these
     const hush = (event) => !event.isTrusted && event.stopPropagation();
     const enter = (event) => event.isTrusted && ((away = false), (ghost.style.opacity = 0));
     const leave = (event) => event.isTrusted && ((away = true), (ghost.style.opacity = 1));
     room.addEventListener('pointerdown', hush);
+    room.addEventListener('pointermove', hush);
     room.addEventListener('pointerenter', enter);
     room.addEventListener('pointerleave', leave);
     const tick = (now) => {
@@ -464,9 +467,10 @@ export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true 
       cancelAnimationFrame(frame);
       watcher.disconnect();
       room.removeEventListener('pointerdown', hush);
+      room.removeEventListener('pointermove', hush);
       room.removeEventListener('pointerenter', enter);
       room.removeEventListener('pointerleave', leave);
       ghost.remove();
     };
-  }, [stage, pack, clicks, phase, on]);
+  }, [stage, pack, clicks, phase, on, drawn]);
 }

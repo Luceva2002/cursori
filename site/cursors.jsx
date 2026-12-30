@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCursors } from '../src/cursors/index.js';
 import * as library from '../src/effects/index.js';
 
@@ -23,6 +23,64 @@ const usePaper = (id) => {
   const { theme } = useSite();
   return theme === 'light' ? ON_PAPER[id] : undefined;
 };
+
+/**
+ * Does what an effect asks of the cursor over an element: 'none' hides it, 'rest' hides it while it moves and gives it back when it stops.
+ * `where` is a ref of the element, `attribute` the one the stylesheet reads.
+ */
+function useCursorManner(where, attribute, manner) {
+  useEffect(() => {
+    const element = where.current;
+    if (!element || !manner) return undefined;
+    if (manner === 'none') {
+      element.setAttribute(attribute, 'none');
+      return () => element.removeAttribute(attribute);
+    }
+    let timer = 0;
+    const move = (event) => {
+      if (!event.isTrusted) return;
+      element.setAttribute(attribute, 'none');
+      clearTimeout(timer);
+      timer = setTimeout(() => element.removeAttribute(attribute), 450);
+    };
+    element.addEventListener('pointermove', move, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      element.removeEventListener('pointermove', move);
+      element.removeAttribute(attribute);
+    };
+  }, [where, attribute, manner]);
+}
+
+/** While an effect is tried on the whole site, a stage keeps to its own: the one of the site lets go of the pointer at its edge. */
+function useOwnStage(stage, on) {
+  useEffect(() => {
+    const room = stage.current;
+    if (!on || !room) return undefined;
+    const keep = (event) => event.isTrusted && event.stopPropagation();
+    const enter = (event) => event.isTrusted && document.body.dispatchEvent(new PointerEvent('pointerleave'));
+    room.addEventListener('pointermove', keep);
+    room.addEventListener('pointerenter', enter);
+    return () => {
+      room.removeEventListener('pointermove', keep);
+      room.removeEventListener('pointerenter', enter);
+    };
+  }, [stage, on]);
+}
+
+const PAGE = { current: document.documentElement };
+
+/** What can be tried on the whole site: on a touch screen only what answers a tap, because nothing there follows a finger that scrolls. */
+const canTry = (spec) => spec.sitewide && (!TOUCH || spec.group === 'Clicks');
+
+/** An effect tried on the whole site, the way a cursor is worn: it runs on every page until it is turned off. */
+export function SiteEffect({ id }) {
+  const { pack } = useSite();
+  const paper = usePaper(id);
+  useCursorEffect(library[id], id === 'trail' ? { image: picture('arrow', pack) } : { ...paper });
+  useCursorManner(PAGE, 'data-fx-cursor', EFFECTS.find((spec) => spec.id === id).cursor);
+  return null;
+}
 
 /** The pack a page shows: its own, or for the chrome page the metal that was picked. */
 const usePackOf = (spec) => {
@@ -55,20 +113,28 @@ export function CursorCard({ spec }) {
 }
 
 export function EffectCard({ spec, index = 0 }) {
-  const { pack } = useSite();
+  const { pack, effect, tryOn } = useSite();
   const stage = useRef(null);
+  const running = effect === spec.id;
   // the trail wears the arrow of the chosen cursor
   const paper = usePaper(spec.id);
   useCursorEffect(library[spec.id], spec.id === 'trail' ? { image: picture('arrow', pack) } : { ...paper }, stage);
-  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), phase: index * 0.8 });
+  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), phase: index * 0.8, drawn: !spec.cursor });
+  useCursorManner(stage, 'data-cursor', spec.cursor);
+  useOwnStage(stage, Boolean(effect));
   return (
     <article className="card card-fx">
-      <div className="stage case" ref={stage}>
-        <Mini />
+      <div className="stage stage-fx case" ref={stage}>
+        <Mini plain />
       </div>
       <div className="card-foot">
         <a href={`#effects/${spec.id}`}>{spec.name}</a>
         <span>{spec.group}</span>
+        {canTry(spec) && (
+          <button className="wear" type="button" aria-pressed={running} title={running ? 'Running on the whole site: turn it off' : 'Run it on the whole site'} onClick={() => tryOn(spec.id)}>
+            {running ? 'Running' : 'Try on site'}
+          </button>
+        )}
         <p>{spec.blurb.split('. ')[0].replace(/\.$/, '')}.</p>
       </div>
     </article>
@@ -278,23 +344,34 @@ stop();`;
 };
 
 export function EffectDetail({ spec }) {
-  const { pack } = useSite();
+  const { pack, effect, tryOn } = useSite();
   const stage = useRef(null);
+  const running = effect === spec.id;
   const [values, setValues] = useState(() => Object.fromEntries(spec.options.map((option) => [option.key, option.value])));
   const paper = usePaper(spec.id);
   useCursorEffect(library[spec.id], spec.id === 'trail' ? { ...values, image: picture('arrow', pack) } : { ...paper, ...values }, stage);
-  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), on: TOUCH });
+  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), on: TOUCH, drawn: !spec.cursor });
+  useCursorManner(stage, 'data-cursor', spec.cursor);
+  useOwnStage(stage, Boolean(effect));
   return (
     <>
       <Head family={EFFECTS_FAMILY} name={`${spec.group} · ${spec.name}`} title={spec.name} lede={spec.blurb} aside={<Pager family="effects" list={EFFECTS} spec={spec} />} />
       <Tabs
         preview={
           <>
-            <div className="stage case" id="stage" ref={stage}>
-              <Scene stage={stage} say={spec.say} hint={spec.hint} />
+            <div className="stage stage-fx case" id="stage" ref={stage}>
+              <Scene stage={stage} say={spec.say} hint={spec.hint} plain />
             </div>
             <h3>Customize</h3>
             <div className="controls">
+              {canTry(spec) && (
+                <div className="control">
+                  <span>On the whole site</span>
+                  <button className="wear" type="button" aria-pressed={running} onClick={() => tryOn(spec.id)}>
+                    {running ? 'Running' : 'Try on site'}
+                  </button>
+                </div>
+              )}
               {spec.options.map((option) => (
                 <Range key={option.key} option={option} value={values[option.key]} onChange={(value) => setValues({ ...values, [option.key]: value })} />
               ))}
