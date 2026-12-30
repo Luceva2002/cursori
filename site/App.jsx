@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Cursors } from '../src/cursors/index.js';
 import { comet, useCursorEffect } from '../src/effects/index.js';
-import { CURSORS, EFFECTS, EFFECT_GROUPS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
-import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
+import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
+import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
@@ -89,84 +89,33 @@ function Find({ big }) {
   );
 }
 
-const Chevron = () => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4.5 2.5 8 6l-3.5 3.5" />
-  </svg>
-);
-
 function Side({ route, open, onClose }) {
   const here = route.spec ? `${route.family}/${route.spec.id}` : route.family ?? '';
-  // a family shows its components when you are in it, or when you unfold it
-  const [unfolded, setUnfolded] = useState(() => new Set(route.family ? [route.family] : []));
-  useEffect(() => {
-    // moving to another family folds the one you left, so the index never grows into one long list
-    if (route.family) setUnfolded((before) => (before.has(route.family) ? before : new Set([route.family])));
-  }, [route.family]);
-  const fold = (family) =>
-    setUnfolded((before) => {
-      const after = new Set(before);
-      after.has(family) ? after.delete(family) : after.add(family);
-      return after;
-    });
-  // the place you are at stays in sight in the long list
-  useEffect(() => {
-    document.querySelector('.side .items [aria-current]')?.scrollIntoView({ block: 'nearest' });
-  }, [here]);
-
-  const item = (family, spec) => (
-    <li key={spec.id}>
-      <a href={`#${family}/${spec.id}`} aria-current={`${family}/${spec.id}` === here ? 'page' : undefined}>
-        {family === 'cursors' && <img src={picture('arrow', spec.id)} alt="" loading="lazy" />}
-        {family === 'orbs' && (
-          <span className="thumb" data-family="orbs" data-id={spec.id}>
-            <img src={orbPicture(spec.id)} alt="" loading="lazy" />
-          </span>
-        )}
-        {spec.name}
-      </a>
-    </li>
-  );
+  // a click with the mouse does not leave the link holding the focus: the ring is for who moves with the keyboard
+  const leave = (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (event.detail > 0) link.blur();
+    onClose();
+  };
   return (
-    <nav className="side" aria-label="The library" data-open={open} onClick={(event) => event.target.closest('a') && onClose()}>
+    <nav className="side" aria-label="The library" data-open={open} onClick={leave}>
       <ul>
         <li>
           <a href="#" aria-current={here === '' ? 'page' : undefined}>
             Overview
           </a>
         </li>
+        {/* a family is one line that goes straight to its page: the components are found there, and in the search */}
+        {FAMILIES.map((family) => (
+          <li key={family.id} className="family">
+            <a href={`#${family.id}`} aria-current={here === family.id ? 'page' : route.family === family.id ? 'true' : undefined}>
+              {family.name}
+              <span>{family.count}</span>
+            </a>
+          </li>
+        ))}
       </ul>
-      {FAMILIES.map((family) => {
-        const shown = unfolded.has(family.id);
-        return (
-          <section key={family.id}>
-            <div className="family">
-              {/* the name opens the page of the family and, always, its list here: only the arrow folds it */}
-              <a href={`#${family.id}`} aria-current={here === family.id ? 'page' : undefined} onClick={() => setUnfolded((before) => new Set(before).add(family.id))}>
-                {family.name}
-                <span>{family.count}</span>
-              </a>
-              <button className="fold" type="button" aria-expanded={shown} aria-label={`${shown ? 'Hide' : 'Show'} the ${family.name.toLowerCase()}`} onClick={() => fold(family.id)}>
-                <Chevron />
-              </button>
-            </div>
-            {shown && (
-              <div className="items">
-                {family.id === 'effects' ? (
-                  EFFECT_GROUPS.map((group) => (
-                    <div key={group}>
-                      <h3>{group}</h3>
-                      <ul>{EFFECTS.filter((spec) => spec.group === group).map((spec) => item('effects', spec))}</ul>
-                    </div>
-                  ))
-                ) : (
-                  <ul>{LISTS[family.id].map((spec) => item(family.id, spec))}</ul>
-                )}
-              </div>
-            )}
-          </section>
-        );
-      })}
     </nav>
   );
 }
