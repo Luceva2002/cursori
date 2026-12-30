@@ -1,16 +1,39 @@
 # cursori
 
+A React component library that grows one family at a time. Today it holds three: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece runs live in the gallery, has controls to tune it and shows the code to copy. Under each component there is a plain script, for the sites that have no React.
+
+![The gallery: a door to each family, then the cursors, the effects and the voice orbs](docs/site.jpg)
+
+```jsx
+import 'cursori/chrome.css';
+import { Cursors } from 'cursori/cursors';
+import { RingCursor } from 'cursori/effects';
+import { VoiceOrb } from 'cursori/orbs';
+
+export default function App() {
+  return (
+    <>
+      <Cursors pack="chrome" />
+      <RingCursor />
+      <VoiceOrb design="glass" state="listening" size={160} />
+    </>
+  );
+}
+```
+
+`npm run dev` opens the gallery. The package is not on npm yet: until it is, each page of the gallery lists the files to copy.
+
+| Family | What it holds | Import from | Needs |
+| --- | --- | --- | --- |
+| Cursors | 25 packs, seven states each | `cursori/cursors` | React |
+| Cursor effects | 22 effects | `cursori/effects` | React |
+| Voice orbs | 24 designs, four states each | `cursori/orbs` | React, three |
+
+## Cursors
+
 [![cursori in 15 seconds: every cursor and effect, one after the other](docs/cursori.gif)](docs/cursori.mp4)
 
 Click the animation for the full video, with sound.
-
-Cursors for the web: 25 custom cursors, from chrome to clay, slime and pixels, and 22 cursor effects. Each one is a small script with no dependencies.
-
-Open `index.html` through a local server (`npm run dev`) to try every cursor, tune it and copy its code.
-
-![The gallery: 25 cursors, 22 effects](docs/site.jpg)
-
-## The cursors
 
 ![The twenty-four cursors after chrome, four states each](docs/cursors.jpg)
 
@@ -19,52 +42,79 @@ Every cursor is a set of seven states: `arrow`, `pointer`, `press-1`, `press-2`,
 - Chrome, in five metals: `chrome`, `gold`, `black`, `rose`, `holo`.
 - Twenty-four more: `clay`, `glass`, `pixel`, `neon`, `comic`, `balloon`, `fur`, `slime`, `bones`, `doodle`, `lava`, `robot`, `gummy`, `wood`, `ice`, `wool`, `origami`, `tar`, `plastic`, `cardboard`, `patch`, `marble`, `circuit`, `gem`.
 
-Each has its own stylesheet in `dist/`, named after it. The examples use chrome.
+Each has its own stylesheet in `dist/`, named after it.
 
-Stylesheet only:
+```jsx
+import 'cursori/clay.css';
+import { Cursors } from 'cursori/cursors';
 
-```html
-<link rel="stylesheet" href="dist/chrome.css" />
-<html data-cursors="chrome">
+<Cursors pack="clay" rude />          // the whole page wears it
+
+<Cursors pack="clay">                 // only what it wraps
+  <Card />
+</Cursors>
 ```
 
-With the script, the finger goes down in two steps, the hand stays closed for the whole drag and, if asked, a click on nothing gets an answer:
+With the component the finger goes down in two steps, the hand stays closed for the whole drag and, with `rude`, a click on nothing gets an answer. Links, buttons and anything with the class `cursor-pointer` wear the hand. What has `draggable="true"` or the class `cursor-grab` wears the open hand.
 
-```js
-import 'cursori/chrome.css';
-import { cursors } from 'cursori';
+Without React, `cursors('clay', { rude: true })` does the same and returns `set(pack)` and `destroy()`. With no script at all, add the stylesheet and `<html data-cursors="clay">`.
 
-const skin = cursors('chrome', { rude: true });
-skin.set('gold');
-skin.destroy();
-```
-
-Links, buttons and anything with the class `cursor-pointer` wear the hand. What has `draggable="true"` or the class `cursor-grab` wears the open hand.
-
-## The effects
+## Cursor effects
 
 ![Effect cards from the gallery: ghost trail, pixel trail, comet, stardust, bubbles, text trail](docs/effects.jpg)
 
-In chrome: `trail`, `pixels`, `spotlight`, `ring`, `invert`, `target`, `label`, `sparks`, `ripple`, `magnet`, `tilt`.
+- Trails: `GhostTrail`, `PixelTrail`, `CometTrail`, `StardustTrail`, `BubbleTrail`, `TextTrail`.
+- Light: `Spotlight`, `Flashlight`.
+- Followers: `RingCursor`, `InvertCursor`, `TargetCursor`, `LabelCursor`, `BlobCursor`, `JellyCursor`, `CrosshairCursor`.
+- Fields: `DotGrid`, `CompassField`.
+- Clicks: `ClickSparks`, `ClickRipple`, `ClickConfetti`.
+- Hover: `Magnet`, `Tilt`.
 
-In colour: `comet`, `stardust`, `bubbles`, `textTrail`, `flashlight`, `blob`, `jelly`, `crosshair`, `dots`, `compass`, `confetti`.
+```jsx
+import { RingCursor } from 'cursori/effects';
 
-Every effect takes an element (the whole page when left out) and its options, and returns the function that stops it:
+<RingCursor size={44} />              // on the whole page
 
-```js
-import { ring } from 'cursori';
-
-const stop = ring(document.body, { size: 44 });
-stop();
+<RingCursor size={44}>                // only inside what it wraps
+  <section>…</section>
+</RingCursor>
 ```
 
-In React: `useEffect(() => ring(ref.current), [])`.
+The options of an effect are the props of its component. Under each one is a plain script that takes an element (the whole page when left out) and its options, and returns the function that stops it: `const stop = ring(document.body, { size: 44 })`. The hook `useCursorEffect(ring, { size: 44 }, ref)` runs one on an element of yours.
+
+## Voice orbs
+
+![The twenty-four voice orbs while they speak](docs/orbs.jpg)
+
+Balls of real stuff for voice assistants. Each one shows when it is `idle`, `listening`, `thinking` or `speaking`, and moves with the voice it hears.
+
+`glass`, `lacquer`, `chrome`, `foil`, `mochi`, `holo`, `aurora`, `frost`, `jelly`, `bubble`, `candy`, `lava`, `stardust`, `rings`, `disco`, `spikes`, `ferro`, `beads`, `cloud`, `fur`, `urchin`, `buddy`, `saturn`, `voxel`.
+
+```jsx
+import { VoiceOrb } from 'cursori/orbs';
+
+<VoiceOrb design="fur" state="listening" size={160} />
+
+<VoiceOrb design="fur" state="speaking" level={loudness} />   // your own audio, 0 to 1
+<VoiceOrb design="fur" state="listening" mic={stream} />      // or the microphone itself
+```
+
+With neither `level` nor `mic` the orb makes up a voice. It works at any size, down to a line of text. Without React, `voiceOrb(element, { design: 'fur' })` returns `state()`, `level()`, `design()`, `size()`, `poke()` and `stop()`. The orbs are drawn with three.js, which the other two families never load.
+
+![The page of the voice orbs in the gallery](docs/orbs-page.jpg)
+
+## How it is laid out
+
+- `src/cursors`, `src/effects`, `src/orbs`: one folder per family, each with its React components, the plain scripts under them and an `index.js`. A new family is one more folder.
+- `packs/` holds the drawings of the cursors, `dist/` their stylesheets.
+- `site/` is the gallery, in React: `catalog.js` lists what the library holds and the pages are drawn from it.
 
 ## Working on it
 
-- `npm run build` writes the stylesheets in `dist/` from `packs/`.
+- `npm run dev` runs the gallery, `npm run build` writes it to `build/`.
+- `npm run packs` writes the stylesheets in `dist/` from `packs/`.
 - `python3 tools/make_packs.py <folder with the chrome drawings>` builds the other metals from the chrome one.
 - `python3 tools/make_skins.py <name> <sheet.png>` cuts a sheet of six cursors (arrow, pointer, pressed / open hand, closed hand, rude) into a new cursor, and measures where each one points.
-- `node tools/film.mjs <frames folder>` films the site frame by frame; `ffmpeg -framerate 30 -i %04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p out.mp4` puts the frames together.
+- `node tools/film.mjs <frames folder>` films the built site frame by frame; `ffmpeg -framerate 30 -i %04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p out.mp4` puts the frames together.
 
-The code is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The twenty-four cursors after chrome were drawn with an image generator, from the poses of the chrome set.
+The code is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The twenty-four cursors after chrome were drawn with an image generator, from the poses of the chrome set. The voice orbs are code alone.
