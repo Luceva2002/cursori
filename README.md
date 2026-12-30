@@ -1,6 +1,8 @@
 # cursori
 
-![The cursori site: the cursor changes on every card](docs/cursors.gif)
+[![cursori in 15 seconds: every cursor and effect, one after the other](docs/cursori.gif)](docs/cursori.mp4)
+
+Click the animation for the full video, with sound.
 
 Cursors for the web: 25 custom cursors, from chrome to clay, slime and pixels, and 22 cursor effects. Each one is a small script with no dependencies.
 
