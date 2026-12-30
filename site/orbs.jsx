@@ -18,24 +18,27 @@ export function Orb({ size, ...props }) {
   );
 }
 
-const CYCLE = [
-  ['idle', 2.4],
-  ['listening', 3.2],
-  ['thinking', 2.8],
-  ['speaking', 4.4],
+const TURN = [
+  ['listening', 4.5],
+  ['thinking', 4.5],
+  ['speaking', 6],
 ];
-const ROUND = CYCLE.reduce((sum, [, seconds]) => sum + seconds, 0);
 
-/** With no one driving, an orb goes through its four states by itself. `offset` keeps a shelf of them from changing all at once. */
-function useAutoState(on, offset = 0) {
+/**
+ * With no one driving, an orb goes through its four states by itself, unhurried: it rests idle for `rest` seconds, then listens, thinks and speaks.
+ * On a shelf the rest is long and `offset` spreads the turns, so most orbs are quietly idle and only a few are busy at a time.
+ */
+function useAutoState(on, offset = 0, rest = 5) {
   const [state, setState] = useState('idle');
   useEffect(() => {
     if (!on) return;
     let timer = 0;
+    const cycle = [['idle', rest], ...TURN];
+    const round = cycle.reduce((sum, [, seconds]) => sum + seconds, 0);
     const tick = () => {
-      const now = (performance.now() / 1000 + offset) % ROUND;
+      const now = (performance.now() / 1000 + offset * round) % round;
       let passed = 0;
-      for (const [name, seconds] of CYCLE) {
+      for (const [name, seconds] of cycle) {
         passed += seconds;
         if (now < passed) {
           setState(name);
@@ -46,7 +49,7 @@ function useAutoState(on, offset = 0) {
     };
     tick();
     return () => clearTimeout(timer);
-  }, [on, offset]);
+  }, [on, offset, rest]);
   return state;
 }
 
@@ -69,14 +72,15 @@ function Modes({ mode, onChange }) {
 export function OrbCard({ spec, mode = 'auto', index = 0 }) {
   const [over, setOver] = useState(false);
   const orb = useRef(null);
-  const auto = useAutoState(mode === 'auto', index * 2.9);
+  // each card takes its turn at a different moment of a long round: the golden ratio keeps neighbours apart
+  const auto = useAutoState(mode === 'auto', (index * 0.618) % 1, 30);
   const state = over ? 'speaking' : mode === 'auto' ? auto : mode;
   return (
     <article
       className="card card-orb"
       onPointerEnter={() => {
         setOver(true);
-        orb.current?.poke(1);
+        orb.current?.poke(0.6);
       }}
       onPointerLeave={() => setOver(false)}
     >

@@ -4,7 +4,7 @@ import * as library from '../src/effects/index.js';
 
 const { useCursorEffect } = library;
 import { CURSORS, CURSOR_STATES, EFFECTS, EFFECT_GROUPS, FAMILIES, PACKS } from './catalog.js';
-import { Check, Code, Empty, Head, Mini, More, PKG, Pager, Range, Scene, Shelf, Sources, TOUCH, TRAIL_PACE, Table, Tabs, Toolbar, isMetal, matches, picture, useAutoplay, useSite } from './parts.jsx';
+import { Check, Code, Empty, Head, Mini, More, PKG, Pager, Range, Scene, Shelf, Sources, TOUCH, Table, Tabs, Toolbar, isMetal, matches, picture, useAutoplay, useSite } from './parts.jsx';
 
 const [CURSORS_FAMILY, EFFECTS_FAMILY] = FAMILIES;
 
@@ -70,8 +70,6 @@ function useOwnStage(stage, on) {
 
 const PAGE = { current: document.documentElement };
 
-const paceOf = (spec) => (spec.group === 'Trails' ? TRAIL_PACE : undefined);
-
 /** What can be tried on the whole site: on a touch screen only what answers a tap, because nothing there follows a finger that scrolls. */
 const canTry = (spec) => spec.sitewide && (!TOUCH || spec.group === 'Clicks');
 
@@ -121,7 +119,7 @@ export function EffectCard({ spec, index = 0 }) {
   // the trail wears the arrow of the chosen cursor
   const paper = usePaper(spec.id);
   useCursorEffect(library[spec.id], spec.id === 'trail' ? { image: picture('arrow', pack) } : { ...paper }, stage);
-  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), phase: index * 0.8, drawn: !spec.cursor, pace: paceOf(spec) });
+  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), phase: index * 0.8, drawn: !spec.cursor });
   useCursorManner(stage, 'data-cursor', spec.cursor);
   useOwnStage(stage, Boolean(effect));
   return (
@@ -352,7 +350,7 @@ export function EffectDetail({ spec }) {
   const [values, setValues] = useState(() => Object.fromEntries(spec.options.map((option) => [option.key, option.value])));
   const paper = usePaper(spec.id);
   useCursorEffect(library[spec.id], spec.id === 'trail' ? { ...values, image: picture('arrow', pack) } : { ...paper, ...values }, stage);
-  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), on: TOUCH, drawn: !spec.cursor, pace: paceOf(spec) });
+  useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), on: TOUCH, drawn: !spec.cursor });
   useCursorManner(stage, 'data-cursor', spec.cursor);
   useOwnStage(stage, Boolean(effect));
   return (

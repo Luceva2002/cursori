@@ -39,10 +39,11 @@ function noise(x, y = 0) {
 
 // A stand-in for a voice when no real level is given: phrases, syllables, pauses.
 export function fakeVoice(t, seed = 0) {
-  const phrase = clamp((noise(t * 0.8 + seed * 10, 3.1) - 0.12) * 6);
-  const syllable = 0.15 + 0.85 * Math.pow(Math.abs(Math.sin(t * 13.5 + seed + 2 * noise(t * 1.7, seed))), 1.5);
-  const grit = 0.6 + 0.4 * noise(t * 11, seed + 7);
-  return clamp(phrase * syllable * grit * 1.15);
+  // an unhurried speaker: long phrases, under three syllables a second, a steady tone
+  const phrase = clamp((noise(t * 0.5 + seed * 10, 3.1) - 0.12) * 5);
+  const syllable = 0.38 + 0.62 * Math.pow(Math.abs(Math.sin(t * 8.4 + seed + 1.4 * noise(t * 1.1, seed))), 1.3);
+  const grit = 0.75 + 0.25 * noise(t * 5, seed + 7);
+  return clamp(phrase * syllable * grit * 0.95);
 }
 
 // Points spread evenly on a sphere, in a shuffled order so that any first part is still even.
@@ -1367,8 +1368,9 @@ const BODY = {
   saturn: { tint: 0xe6c8ff },
   voxel: { foot: 1.0, tint: 0xbfe6e0 },
 };
-const KICK = [-0.8, -1.6, 0.7, 1.8]; // the spring's push on arriving in each state
-const RATE = [4, 12, 7, 12];         // how fast each state takes over
+const KICK = [-0.3, -0.6, 0.3, 0.7]; // the spring's push on arriving in each state: a nod, not a jump
+const RATE = [2.5, 5, 4, 5.5];       // how fast each state takes over
+const CALM = 0.68;                   // the pace of everything an orb does by itself. At 1 a page of them was restless.
 
 // The floor under an orb, seen from slightly above: a pool of its light with the contact shadow in the middle.
 function floor() {
@@ -1474,28 +1476,29 @@ export function voiceOrb(target, options = {}) {
       let want = 0;
       if (shown === 1 || shown === 3) want = level === null ? (still ? 0.5 : fakeVoice(t, seed * 1.37 + shown)) : level;
       const before = lv;
-      lv += (want - lv) * (still ? 1 : 1 - Math.exp(-dt * (want > lv ? 22 : 14)));
-      avg += (want - avg) * (still ? 1 : 1 - Math.exp(-dt * 2));
+      lv += (want - lv) * (still ? 1 : 1 - Math.exp(-dt * (want > lv ? 12 : 6)));
+      avg += (want - avg) * (still ? 1 : 1 - Math.exp(-dt * 1.4));
       const rise = still ? 0 : Math.max(0, lv - before);
-      hit = Math.min(1, hit * Math.exp(-dt * 11) + rise * 1.6);
+      hit = Math.min(1, hit * Math.exp(-dt * 7) + rise * 1.1);
 
-      const tt = t * opt.speed, ph = seed * 1.7;
+      const tt = t * opt.speed * CALM, ph = seed * 1.7;
       const f = 0.85 + 0.3 * hash(seed * 3.3); // nobody keeps the same time
       // thinking turns in surges, and starts with a twirl
-      const surge = 0.3 + 1.4 * Math.pow(0.5 + 0.5 * Math.sin(tt * 2.1 + ph), 2);
-      spin += dt * opt.speed * (0.6 * w[0] + 0.7 * w[1] + 2.6 * surge * w[2] + 1.0 * w[3] + 0.8 * lv * w[3] + (shown === 2 && since < 0.35 ? 4 : 0));
+      const surge = 0.5 + 1.0 * Math.pow(0.5 + 0.5 * Math.sin(tt * 2.1 + ph), 2);
+      spin += dt * opt.speed * CALM * (0.6 * w[0] + 0.7 * w[1] + 2.2 * surge * w[2] + 1.0 * w[3] + 0.6 * lv * w[3] + (shown === 2 && since < 0.5 ? 1.6 : 0));
 
       // springs: one kicked by a change of state, one by every syllable (stretch on the attack, squash on landing)
       if (still) { pop = popV = sq = sqV = 0; } else {
-        const om = 9.5, c2 = 2 * (body.damp || 0.4) * om, h = dt / 2;
-        sqV += rise * 2.4 * (w[3] + 0.5 * w[1]);
+        // both settle in one soft swing: they give, they do not wobble
+        const om = 6.5, c2 = 2 * Math.max(body.damp || 0, 0.62) * om, h = dt / 2;
+        sqV += rise * 1.0 * (w[3] + 0.5 * w[1]);
         for (let n = 0; n < 2; n++) {
           popV += (-om * om * pop - c2 * popV) * h; pop += popV * h;
-          sqV += (-220 * sq - 9 * sqV) * h; sq += sqV * h;
+          sqV += (-110 * sq - 13 * sqV) * h; sq += sqV * h;
         }
       }
 
-      frame.t = tt; frame.dt = dt * opt.speed;
+      frame.t = tt; frame.dt = dt * opt.speed * CALM;
       frame.i = w[0]; frame.l = w[1]; frame.k = w[2]; frame.s = w[3];
       frame.lv = lv; frame.env = avg; frame.hit = hit; frame.pop = pop; frame.since = since; frame.from = from;
       frame.spin = spin; frame.px = px; frame.side = side;
@@ -1507,28 +1510,28 @@ export function voiceOrb(target, options = {}) {
       lastX = stage.position.x; lastY = stage.position.y;
       rig.update(frame);
 
-      // idle is never still: every few seconds a sigh, a glance or a little hop
-      const per = 2.5 + 3.5 * hash(seed * 7.1 + 3), at = tt / per + hash(seed * 1.9);
+      // idle is never still, and never busy: now and then a slow sigh, a glance, a small lift
+      const per = 4.5 + 4.5 * hash(seed * 7.1 + 3), at = tt / per + hash(seed * 1.9);
       const nth = Math.floor(at), into = (at - nth) * per, kind = Math.floor(hash(nth * 3.7 + seed * 5.3) * 3);
-      const bell = into < 0.9 ? Math.pow(Math.sin(Math.PI * into / 0.9), 2) : 0;
+      const bell = into < 1.5 ? Math.pow(Math.sin(Math.PI * into / 1.5), 2) : 0;
       const sigh = kind === 0 ? bell * w[0] : 0;
       const glance = kind === 1 ? bell * w[0] * (hash(nth + seed) < 0.5 ? -1 : 1) : 0;
-      const hop = kind === 2 && into < 0.5 ? Math.sin(Math.PI * into / 0.5) * w[0] : 0;
+      const hop = kind === 2 ? 0.45 * bell * w[0] : 0;
 
       // the whole orb on its stage
-      const beat = Math.sin(tt * 6.4 + ph);
-      const stretch = sq * (w[3] + 0.6 * w[1]) + 0.03 * lv * w[3] - 0.04 * lv * w[1] + 0.02 * beat * w[2]
-        + 0.012 * Math.sin(tt * 1.7 * f + ph) * w[0] + 0.05 * sigh + 0.05 * hop + pop * 0.6 - 0.07 * ant;
+      const beat = Math.sin(tt * 4.2 + ph);
+      const stretch = sq * (w[3] + 0.6 * w[1]) + 0.025 * lv * w[3] - 0.035 * lv * w[1] + 0.012 * beat * w[2]
+        + 0.012 * Math.sin(tt * 1.7 * f + ph) * w[0] + 0.04 * sigh + 0.03 * hop + pop * 0.6 - 0.04 * ant;
       stage.position.set(
-        farV * (0.09 * Math.sin(tt * 1.6 * f + ph) * w[2] + 0.02 * Math.sin(tt * 0.9 * f + ph) * w[0] + 0.03 * Math.sin(tt * 2.3 * f + ph) * w[3]),
-        farV * (0.05 * Math.sin(tt * 1.7 * f + ph) * (w[0] + 0.4 * w[1]) + 0.04 * Math.sin(tt * 3.2 * f + 2 * ph) * w[2]
-          + (0.05 * lv + 0.02 * Math.sin(tt * 3.1 * f + ph)) * w[3] + 0.1 * hop),
+        farV * (0.055 * Math.sin(tt * 1.3 * f + ph) * w[2] + 0.02 * Math.sin(tt * 0.9 * f + ph) * w[0] + 0.02 * Math.sin(tt * 1.6 * f + ph) * w[3]),
+        farV * (0.045 * Math.sin(tt * 1.5 * f + ph) * (w[0] + 0.4 * w[1]) + 0.025 * Math.sin(tt * 2.4 * f + 2 * ph) * w[2]
+          + (0.04 * lv + 0.015 * Math.sin(tt * 2.2 * f + ph)) * w[3] + 0.08 * hop),
         0);
       stage.rotation.set(
         0.14 * w[1], // leans toward whoever is talking
-        0.35 * glance,
-        0.05 * Math.sin(tt * 1.1 * f + ph) * w[0] + 0.07 * Math.sin(tt * 1.6 * f + ph) * w[2] + 0.04 * Math.sin(tt * 5 + ph) * lv * w[3]);
-      const m = 0.93 * (1 + pop) * (1 + 0.04 * sigh + 0.02 * Math.sin(tt * 2.2 + ph) * w[1]) * (1 - 0.03 * ant);
+        0.24 * glance,
+        0.04 * Math.sin(tt * 1.1 * f + ph) * w[0] + 0.05 * Math.sin(tt * 1.4 * f + ph) * w[2] + 0.025 * Math.sin(tt * 3 + ph) * lv * w[3]);
+      const m = 0.93 * (1 + pop) * (1 + 0.04 * sigh + 0.02 * Math.sin(tt * 2.2 + ph) * w[1]) * (1 - 0.02 * ant);
       stage.scale.set(m * (1 - stretch * 0.5), m * (1 + stretch), m * (1 - stretch * 0.5));
 
       // the floor stays put; the shadow follows and loosens as the orb lifts
@@ -1590,7 +1593,7 @@ export function voiceOrb(target, options = {}) {
     // The pool of light and the shadow under it, on or off.
     floor(on) { opt.floor = on !== false; redraw(); return this; },
     // A little jump, for a tap or a hover.
-    poke(force = 1) { popV += 2 * force; redraw(); return this; },
+    poke(force = 1) { popV += 0.9 * force; redraw(); return this; },
     stop() {
       orbs.delete(o);
       watcher?.unobserve(canvas);

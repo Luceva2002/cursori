@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Cursors } from '../src/cursors/index.js';
 import { comet, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, EFFECT_GROUPS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
-import { Code, Lens, PKG, Shelf, Site, TRAIL_PACE, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
+import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
@@ -195,7 +195,7 @@ function Trail() {
   const { pack } = useSite();
   const stage = useRef(null);
   useCursorEffect(comet, {}, stage);
-  useAutoplay(stage, { pack, drawn: false, pace: TRAIL_PACE });
+  useAutoplay(stage, { pack, drawn: false });
   return <div className="case" ref={stage} />;
 }
 
