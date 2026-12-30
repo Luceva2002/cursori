@@ -12,6 +12,18 @@ const SHOWN = ['arrow', 'pointer', 'grab', 'grabbing'];
 /** The effects that answer a click: on their stage the cursor that moves by itself also clicks. */
 const CLICKERS = ['sparks', 'ripple', 'ring', 'confetti'];
 
+/** On the white of the light theme, the effects that draw in white take the ink of the page instead. In your own project it is their `color` option. */
+const ON_PAPER = {
+  spotlight: { color: 'rgba(255, 170, 40, 0.42)' },
+  sparks: { color: '#15140f' },
+  target: { color: '#15140f' },
+  pixels: { color: '#c3bdae' },
+};
+const usePaper = (id) => {
+  const { theme } = useSite();
+  return theme === 'light' ? ON_PAPER[id] : undefined;
+};
+
 /** The pack a page shows: its own, or for the chrome page the metal that was picked. */
 const usePackOf = (spec) => {
   const { pack } = useSite();
@@ -46,7 +58,8 @@ export function EffectCard({ spec, index = 0 }) {
   const { pack } = useSite();
   const stage = useRef(null);
   // the trail wears the arrow of the chosen cursor
-  useCursorEffect(library[spec.id], spec.id === 'trail' ? { image: picture('arrow', pack) } : {}, stage);
+  const paper = usePaper(spec.id);
+  useCursorEffect(library[spec.id], spec.id === 'trail' ? { image: picture('arrow', pack) } : { ...paper }, stage);
   useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), phase: index * 0.8 });
   return (
     <article className="card card-fx">
@@ -268,7 +281,8 @@ export function EffectDetail({ spec }) {
   const { pack } = useSite();
   const stage = useRef(null);
   const [values, setValues] = useState(() => Object.fromEntries(spec.options.map((option) => [option.key, option.value])));
-  useCursorEffect(library[spec.id], spec.id === 'trail' ? { ...values, image: picture('arrow', pack) } : values, stage);
+  const paper = usePaper(spec.id);
+  useCursorEffect(library[spec.id], spec.id === 'trail' ? { ...values, image: picture('arrow', pack) } : { ...paper, ...values }, stage);
   useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), on: TOUCH });
   return (
     <>

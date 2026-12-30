@@ -9,9 +9,12 @@ const VoiceOrb = lazy(() => import('../src/orbs/VoiceOrb.jsx'));
 
 export function Orb({ size, ...props }) {
   return (
-    <Suspense fallback={<span className="orb-wait" style={{ width: size, height: size }} />}>
-      <VoiceOrb size={size} {...props} />
-    </Suspense>
+    // the wrapper is not a box: it only names the design, so the page can restyle the few that are made of light alone
+    <span className="orb" data-design={props.design}>
+      <Suspense fallback={<span className="orb-wait" style={{ width: size, height: size }} />}>
+        <VoiceOrb size={size} {...props} />
+      </Suspense>
+    </span>
   );
 }
 

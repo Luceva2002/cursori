@@ -268,7 +268,7 @@ const GLYPHS = {
 /** The small picture of a component: the arrow of a cursor, the kind of an effect, the orb itself. */
 export function Thumb({ family, id, group }) {
   return (
-    <span className="thumb" data-family={family}>
+    <span className="thumb" data-family={family} data-id={id}>
       {family === 'cursors' && <img src={picture('arrow', id)} alt="" loading="lazy" />}
       {family === 'effects' && (
         <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

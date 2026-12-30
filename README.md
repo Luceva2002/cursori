@@ -2,11 +2,11 @@
 
 An open React component library that grows one family at a time. Today it holds three: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece runs live in the gallery, has controls to tune it and shows the code to copy. Under each component there is a plain script, for the sites that have no React.
 
-The gallery is made to find things fast: a search over every component (`⌘K`, `Ctrl K` or `/`), a filter on each family, the previous and the next component one arrow key away, and three themes to read it in.
+The gallery is made to find things fast: a search over every component (`⌘K`, `Ctrl K` or `/`), a filter on each family, the previous and the next component one arrow key away, and a light and a dark theme.
 
 ![The gallery: the search, a door to each family with a live preview, then the cursors, the effects and the voice orbs](docs/site.jpg)
 
-![The search over every component, and the gallery in its three themes](docs/themes.jpg)
+![The search over every component, and the gallery in its light and its dark theme](docs/themes.jpg)
 
 ```jsx
 import 'opensuite/chrome.css';

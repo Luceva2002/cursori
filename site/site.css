@@ -1,43 +1,77 @@
 /* opensuite, the gallery.
    Layout: a top bar with the search, the index of the families on the left, one component per page on the right with its stage first.
-   Everything that shows a component sits in a "case": a dark display surface, whatever the theme of the page around it.
-   A theme is a set of the variables below: see the three at the end of this first block. */
+   Everything that shows a component sits in a "case": the surface it is displayed on.
+   There are two themes, light and dark: a theme is a set of the variables below. */
 
 :root {
-  /* the page */
-  --bg: #060608;
-  --panel: #0e0f13;
-  --raised: #16181e;
-  --line: #24262e;
-  --text: #eceef2;
-  --muted: #8d919d;
+  /* the page: the light theme, a product catalogue on warm paper */
+  --bg: #efece5;
+  --panel: #f8f6f1;
+  --raised: #e6e2d8;
+  --line: #d6d1c5;
+  --text: #15140f;
+  --muted: #6d695f;
   /* the accent: what marks where you are and what matters */
-  --accent: #dfe3ea;
-  --accent-ink: #0a0b0e;
-  --accent-fill: var(--metal);
-  /* the cases */
-  --case-bg: #0e0f13;
-  --case-raised: #16181e;
-  --case-line: #24262e;
-  --case-text: #eceef2;
-  --case-muted: #8d919d;
-  --case-grid: #24262e;
+  --accent: #f0441f;
+  --accent-ink: #ffffff;
+  --accent-fill: linear-gradient(#f0441f, #f0441f);
+  /* the cases: where a component is shown. White in the light theme, a shade off the page in the dark one */
+  --case-bg: #ffffff;
+  --case-raised: #f3f0e9;
+  --case-line: #d6d1c5;
+  --case-text: #15140f;
+  --case-muted: #6d695f;
+  --case-grid: #ebe7dd;
+  /* the card and the square a cursor is tried on */
+  --plate: linear-gradient(150deg, #ffffff, #ece8de 70%);
+  --plate-line: #d6d1c5;
+  --plate-shadow: 0 24px 50px rgba(40, 30, 10, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --drop: rgba(40, 30, 10, 0.22);
   /* the code */
-  --code-bg: #0a0b0e;
-  --code-text: #d6d9e0;
+  --code-bg: #ffffff;
+  --code-text: #23211b;
+  --code-key: #e6e2d8;
   /* shape and type */
-  --radius: 14px;
-  --radius-s: 10px;
+  --radius: 20px;
+  --radius-s: 12px;
   --pill: 999px;
-  --display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
-  --display-weight: 800;
-  --display-stretch: 114%;
-  --display-track: -0.025em;
+  --display: 'Instrument Serif', 'Times New Roman', serif;
+  --display-weight: 400;
+  --display-stretch: 100%;
+  --display-track: -0.02em;
   --body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  /* the metal of the chrome cursor: buttons and plates inside the cases are made of it */
+  /* the metal of the chrome cursor: the buttons and the square on a stage are made of it */
   --metal: linear-gradient(160deg, #ffffff 0%, #c9ced8 22%, #5c616d 46%, #eef1f6 60%, #8d93a1 80%, #f7f8fb 100%);
   --metal-ink: #0a0b0e;
+  --shadow: 0 24px 60px rgba(40, 30, 10, 0.22);
+  color-scheme: light;
+}
+
+/* Dark: the same catalogue at night. Black, off-white ink, one electric blue. */
+:root[data-theme='dark'] {
+  --bg: #060607;
+  --panel: #0f1012;
+  --raised: #191a1e;
+  --line: #27282e;
+  --text: #f1efe9;
+  --muted: #9799a3;
+  --accent: #4d7bff;
+  --accent-ink: #ffffff;
+  --accent-fill: linear-gradient(#3d6eff, #3d6eff);
+  --case-bg: #0f1012;
+  --case-raised: #191a1e;
+  --case-line: #27282e;
+  --case-text: #f1efe9;
+  --case-muted: #9799a3;
+  --case-grid: #1d1e23;
+  --plate: linear-gradient(150deg, #1d2027, #0c0d11 70%);
+  --plate-line: #2c2f38;
+  --plate-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --drop: rgba(0, 0, 0, 0.5);
+  --code-bg: #0b0c0e;
+  --code-text: #d9dbe2;
+  --code-key: #1d1e23;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
@@ -59,63 +93,6 @@
   --metal: linear-gradient(160deg, #b8fff0 0%, #8fa8ff 24%, #d77bff 46%, #ffb3d1 62%, #8cf5c8 82%, #c9d4ff 100%);
 }
 
-/* Showroom: a product catalogue. Warm paper, ink, one signal orange, serif headlines; the pieces sit in dark cases. */
-:root[data-theme='showroom'] {
-  --bg: #efece5;
-  --panel: #f8f6f1;
-  --raised: #e6e2d8;
-  --line: #d6d1c5;
-  --text: #15140f;
-  --muted: #6d695f;
-  --accent: #f0441f;
-  --accent-ink: #ffffff;
-  --accent-fill: linear-gradient(#f0441f, #f0441f);
-  --case-bg: #121317;
-  --case-raised: #1b1d23;
-  --case-line: #2a2c35;
-  --case-text: #f1efe9;
-  --case-muted: #9a9ca6;
-  --case-grid: #2a2c35;
-  --code-bg: #15140f;
-  --code-text: #e9e5db;
-  --radius: 20px;
-  --radius-s: 12px;
-  --display: 'Instrument Serif', 'Times New Roman', serif;
-  --display-weight: 400;
-  --display-stretch: 100%;
-  --display-track: -0.02em;
-  --shadow: 0 24px 60px rgba(40, 30, 10, 0.25);
-  color-scheme: light;
-}
-
-/* Terminal: built by a developer for developers. Pure black, hairlines, one lime, square corners, everything in mono. */
-:root[data-theme='terminal'] {
-  --bg: #000000;
-  --panel: #070807;
-  --raised: #111311;
-  --line: #262a25;
-  --text: #f0f3ec;
-  --muted: #8a9086;
-  --accent: #c8ff3d;
-  --accent-ink: #050604;
-  --accent-fill: linear-gradient(#c8ff3d, #c8ff3d);
-  --case-bg: #070807;
-  --case-raised: #111311;
-  --case-line: #262a25;
-  --case-text: #f0f3ec;
-  --case-muted: #8a9086;
-  --case-grid: #1c201b;
-  --code-bg: #070807;
-  --code-text: #dfe6d6;
-  --radius: 0px;
-  --radius-s: 0px;
-  --pill: 0px;
-  --display: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-  --display-weight: 600;
-  --display-stretch: 100%;
-  --display-track: -0.05em;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -130,13 +107,6 @@ body {
   color: var(--text);
   font: 400 16px/1.55 var(--body);
   -webkit-font-smoothing: antialiased;
-}
-
-:root[data-theme='terminal'] body {
-  background:
-    linear-gradient(var(--case-grid) 1px, transparent 1px) 0 0 / 100% 40px,
-    linear-gradient(90deg, var(--case-grid) 1px, transparent 1px) 0 0 / 40px 100%,
-    var(--bg);
 }
 
 a {
@@ -201,7 +171,7 @@ kbd {
 }
 
 .mark {
-  font: 500 23px/1 var(--display);
+  font: 400 29px/1 var(--display);
   font-stretch: var(--display-stretch);
   letter-spacing: var(--display-track);
   text-decoration: none;
@@ -215,19 +185,7 @@ kbd {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-:root[data-theme='showroom'] .mark {
-  font-size: 29px;
-  font-weight: 400;
-}
-
-:root[data-theme='showroom'] .mark b {
   font-style: italic;
-}
-
-:root[data-theme='terminal'] .mark {
-  font-size: 20px;
 }
 
 .version {
@@ -562,32 +520,18 @@ main {
 }
 
 h1 {
-  font: var(--display-weight) clamp(34px, 5vw, 56px) / 1.02 var(--display);
+  font: var(--display-weight) clamp(42px, 6.4vw, 76px) / 0.98 var(--display);
   font-stretch: var(--display-stretch);
   letter-spacing: var(--display-track);
   text-wrap: balance;
 }
 
-:root[data-theme='showroom'] h1 {
-  font-size: clamp(42px, 6.4vw, 76px);
-  line-height: 0.98;
-}
-
-:root[data-theme='terminal'] h1 {
-  font-size: clamp(30px, 4.4vw, 50px);
-  line-height: 1.06;
-}
-
 h1 em {
-  font-style: normal;
+  font-style: italic;
   background: var(--accent-fill);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-:root[data-theme='showroom'] h1 em {
-  font-style: italic;
 }
 
 .lede {
@@ -803,7 +747,6 @@ h3 {
     linear-gradient(var(--case-grid) 1px, transparent 1px) 0 0 / 100% 32px,
     linear-gradient(90deg, var(--case-grid) 1px, transparent 1px) 0 0 / 32px 100%,
     var(--case-bg);
-  background-blend-mode: normal, soft-light, soft-light, normal;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -861,7 +804,7 @@ h3 {
   border: 0;
   background: var(--metal);
   color: var(--metal-ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 8px 24px var(--drop);
 }
 
 .btn:active {
@@ -882,9 +825,9 @@ h3 {
   position: absolute;
   inset: 0 18% 26% 0;
   border-radius: var(--radius);
-  border: 1px solid #2c2f38;
-  background: linear-gradient(150deg, #1d2027, #0c0d11 70%);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--plate-line);
+  background: var(--plate);
+  box-shadow: var(--plate-shadow);
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -920,7 +863,7 @@ h3 {
   border-radius: calc(var(--radius) * 1.5);
   background: var(--metal);
   color: var(--metal-ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 16px 34px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 16px 34px var(--drop);
   display: grid;
   place-items: center;
   font: 700 13px/1 var(--mono);
@@ -1059,8 +1002,8 @@ h3 {
   width: 84px;
   height: 84px;
   border-radius: var(--radius);
-  border: 1px solid #2c2f38;
-  background: linear-gradient(150deg, #1d2027, #0c0d11 70%);
+  border: 1px solid var(--plate-line);
+  background: var(--plate);
   display: grid;
   place-items: center;
 }
@@ -1120,13 +1063,9 @@ h3 {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  font: var(--display-weight) 26px/1.1 var(--display);
+  font: var(--display-weight) 38px/1.1 var(--display);
   font-stretch: var(--display-stretch);
   letter-spacing: var(--display-track);
-}
-
-:root[data-theme='showroom'] .shelf {
-  font-size: 38px;
 }
 
 .shelf span {
@@ -1229,7 +1168,17 @@ h3 {
 }
 
 .state canvas,
-.state .orb-wait {
+.state .orb {
+  display: contents;
+}
+
+/* an orb made of white sparkles has nothing to show on white: in the light theme its light turns to ink */
+:root:not([data-theme='dark']) .orb[data-design='stardust'] canvas,
+:root:not([data-theme='dark']) .thumb[data-id='stardust'] img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.orb-wait {
   margin: -6px 0;
 }
 
@@ -1314,9 +1263,9 @@ h3 {
   font: 600 12px/1 var(--mono);
   padding: 7px 10px;
   border-radius: min(6px, var(--radius-s));
-  border: 1px solid #2c2f38;
-  background: #1a1c22;
-  color: #eceef2;
+  border: 1px solid var(--line);
+  background: var(--code-key);
+  color: var(--text);
 }
 
 .note {
@@ -1389,7 +1338,7 @@ td:nth-child(2) {
 .orb-wait {
   display: block;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2a2d36, #101216 70%);
+  background: radial-gradient(circle at 35% 30%, var(--case-raised), var(--case-line) 70%);
   scale: 0.6;
 }
 

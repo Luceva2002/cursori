@@ -39,12 +39,11 @@ const useRoute = () => {
 /* ---- themes ---- */
 
 const THEMES = [
-  { id: 'chrome', name: 'Chrome', swatch: 'linear-gradient(160deg, #fff, #c9ced8 30%, #5c616d 55%, #eef1f6 75%, #8d93a1)' },
-  { id: 'showroom', name: 'Showroom', swatch: 'linear-gradient(135deg, #efece5 50%, #f0441f 50%)' },
-  { id: 'terminal', name: 'Terminal', swatch: 'linear-gradient(135deg, #000 50%, #c8ff3d 50%)' },
+  { id: 'light', name: 'Light', swatch: 'linear-gradient(135deg, #f8f6f1 50%, #f0441f 50%)' },
+  { id: 'dark', name: 'Dark', swatch: 'linear-gradient(135deg, #060607 50%, #3d6eff 50%)' },
 ];
 
-/** The theme of the visit: the one in the address (?theme=showroom), else the one picked last time, else chrome. */
+/** The theme of the visit: the one in the address (?theme=dark), else the one picked last time, else light. */
 const firstTheme = () => {
   const asked = new URLSearchParams(location.search).get('theme');
   let kept = null;
@@ -53,7 +52,7 @@ const firstTheme = () => {
   } catch {
     // a browser that keeps nothing: the theme lasts for the visit
   }
-  return THEMES.find((theme) => theme.id === asked || (!asked && theme.id === kept))?.id ?? 'chrome';
+  return THEMES.find((theme) => theme.id === (asked ?? kept))?.id ?? 'light';
 };
 
 function Themes({ theme, onChange }) {
@@ -117,7 +116,7 @@ function Side({ route, open, onClose }) {
       <a href={`#${family}/${spec.id}`} aria-current={`${family}/${spec.id}` === here ? 'page' : undefined}>
         {family === 'cursors' && <img src={picture('arrow', spec.id)} alt="" loading="lazy" />}
         {family === 'orbs' && (
-          <span className="thumb" data-family="orbs">
+          <span className="thumb" data-family="orbs" data-id={spec.id}>
             <img src={orbPicture(spec.id)} alt="" loading="lazy" />
           </span>
         )}
@@ -271,8 +270,8 @@ export function App() {
   const [menu, setMenu] = useState(false);
   const find = useCallback((query = '') => setFinding(query), []);
   const site = useMemo(
-    () => ({ pack, press, rude, setPack, setPress, setRude, find, wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)) }),
-    [pack, press, rude, find],
+    () => ({ pack, press, rude, theme, setPack, setPress, setRude, find, wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)) }),
+    [pack, press, rude, theme, find],
   );
 
   // the site keeps its metal look under a cursor that is not a metal
