@@ -1,16 +1,24 @@
 {
   "name": "cursori",
-  "version": "0.1.0",
-  "description": "Cursors for the web: 25 custom cursors and 22 cursor effects, each a small script with no dependencies.",
+  "version": "0.2.0",
+  "description": "A React component library, one family at a time: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece also runs as a plain script.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
     "./cursors": {
-      "types": "./src/cursors.d.ts",
-      "default": "./src/cursors.js"
+      "types": "./src/cursors/index.d.ts",
+      "default": "./src/cursors/index.js"
+    },
+    "./effects": {
+      "types": "./src/effects/index.d.ts",
+      "default": "./src/effects/index.js"
     },
     "./effects/*": "./src/effects/*.js",
+    "./orbs": {
+      "types": "./src/orbs/index.d.ts",
+      "default": "./src/orbs/index.js"
+    },
     "./cursors.css": "./dist/cursors.css",
     "./*.css": "./dist/*.css"
   },
@@ -23,15 +31,38 @@
     "*.css"
   ],
   "scripts": {
-    "build": "node build.mjs",
-    "dev": "npx serve ."
+    "packs": "node build.mjs",
+    "dev": "vite",
+    "build": "node build.mjs && vite build",
+    "preview": "vite preview"
   },
   "keywords": [
+    "react",
+    "components",
     "cursor",
     "cursors",
-    "chrome",
-    "css",
+    "cursor effects",
+    "voice assistant",
+    "orb",
+    "three",
     "ui"
   ],
-  "author": "Luca Evangelista (https://lucaevangelista.com)"
+  "author": "Luca Evangelista (https://lucaevangelista.com)",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "three": ">=0.160"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "vite": "^8.4.6"
+  }
 }

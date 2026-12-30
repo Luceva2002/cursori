@@ -1,23 +1,5 @@
-export { cursors, POINTER, GRAB } from './cursors.js';
-export { trail } from './effects/trail.js';
-export { pixels } from './effects/pixels.js';
-export { spotlight } from './effects/spotlight.js';
-export { ring } from './effects/ring.js';
-export { invert } from './effects/invert.js';
-export { target } from './effects/target.js';
-export { label } from './effects/label.js';
-export { sparks } from './effects/sparks.js';
-export { ripple } from './effects/ripple.js';
-export { magnet } from './effects/magnet.js';
-export { tilt } from './effects/tilt.js';
-export { comet } from './effects/comet.js';
-export { stardust } from './effects/stardust.js';
-export { bubbles } from './effects/bubbles.js';
-export { textTrail } from './effects/textTrail.js';
-export { flashlight } from './effects/flashlight.js';
-export { blob } from './effects/blob.js';
-export { jelly } from './effects/jelly.js';
-export { crosshair } from './effects/crosshair.js';
-export { dots } from './effects/dots.js';
-export { compass } from './effects/compass.js';
-export { confetti } from './effects/confetti.js';
+// The whole library. Each family also has its own door: 'cursori/cursors', 'cursori/effects', 'cursori/orbs'.
+// The orbs need three.js; the cursors and their effects need nothing.
+export * from './cursors/index.js';
+export * from './effects/index.js';
+export * from './orbs/index.js';

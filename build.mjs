@@ -1,6 +1,6 @@
 // Writes the stylesheets in dist/ from the packs: one per pack, and cursors.css with all of them.
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
-import { GRAB, POINTER } from './src/cursors.js';
+import { GRAB, POINTER } from './src/cursors/cursors.js';
 
 const STATES = ['arrow', 'pointer', 'press-1', 'press-2', 'grab', 'grabbing', 'rude'];
 const FALLBACK = { arrow: 'auto', pointer: 'pointer', 'press-1': 'pointer', 'press-2': 'pointer', grab: 'grab', grabbing: 'grabbing', rude: 'auto' };
@@ -83,11 +83,3 @@ await writeFile('dist/cursors.css', `${base}\n${packs.map((p) => pack(p, '../pac
 // where each cursor of each pack points, for a page that draws them itself
 await writeFile('dist/packs.js', `export default ${JSON.stringify(Object.fromEntries(packs.map((p) => [p.name, p.hotspots])))};\n`);
 console.log(`dist/: cursors.css, packs.js, ${packs.map((p) => `${p.name}.css`).join(', ')}`);
-
-// A link preview needs the full address of its picture, and that is known only where the site is built to go online.
-const home = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-if (home) {
-  const page = await readFile('index.html', 'utf8');
-  await writeFile('index.html', page.replaceAll('content="og.jpg"', `content="https://${home}/og.jpg"`));
-  console.log(`index.html: link preview picture at https://${home}/og.jpg`);
-}
