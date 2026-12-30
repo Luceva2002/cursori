@@ -2,7 +2,7 @@
 // Glass, fur, spikes, jelly, light... each one has four states:
 // idle, listening, thinking, speaking, and moves with the loudness of a voice.
 //
-//   import { voiceOrb } from 'cursori/orbs'
+//   import { voiceOrb } from 'opensuite/orbs'
 //   const orb = voiceOrb(element, { design: 'fur' })
 //   orb.state('listening')
 //   orb.level(0.6)        // 0..1, the loudness of the voice (optional)

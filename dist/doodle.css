@@ -1,4 +1,4 @@
-/* cursori: what wears which cursor. Only where there is a mouse. */
+/* opensuite: what wears which cursor. Only where there is a mouse. */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors] {
     cursor: var(--cur-arrow, auto);
@@ -43,7 +43,7 @@
   }
 }
 
-/* cursori: doodle */
+/* opensuite: doodle */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='doodle'] {
     --cur-arrow: url('../packs/doodle/arrow.png') 5 2, auto;

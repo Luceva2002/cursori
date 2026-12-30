@@ -3,7 +3,7 @@ import { cursors } from './cursors.js';
 
 /**
  * Puts a cursor pack on the page, or on one element when `target` is the ref of that element.
- * The stylesheet of the pack must be on the page: `import 'cursori/chrome.css'`.
+ * The stylesheet of the pack must be on the page: `import 'opensuite/chrome.css'`.
  */
 export function useCursors(pack = 'chrome', { press = true, rude = false } = {}, target) {
   const skin = useRef(null);

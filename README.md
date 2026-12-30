@@ -1,14 +1,18 @@
-# cursori
+# opensuite
 
-A React component library that grows one family at a time. Today it holds three: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece runs live in the gallery, has controls to tune it and shows the code to copy. Under each component there is a plain script, for the sites that have no React.
+An open React component library that grows one family at a time. Today it holds three: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece runs live in the gallery, has controls to tune it and shows the code to copy. Under each component there is a plain script, for the sites that have no React.
 
-![The gallery: a door to each family, then the cursors, the effects and the voice orbs](docs/site.jpg)
+The gallery is made to find things fast: a search over every component (`⌘K`, `Ctrl K` or `/`), a filter on each family, the previous and the next component one arrow key away, and three themes to read it in.
+
+![The gallery: the search, a door to each family with a live preview, then the cursors, the effects and the voice orbs](docs/site.jpg)
+
+![The search over every component, and the gallery in its three themes](docs/themes.jpg)
 
 ```jsx
-import 'cursori/chrome.css';
-import { Cursors } from 'cursori/cursors';
-import { RingCursor } from 'cursori/effects';
-import { VoiceOrb } from 'cursori/orbs';
+import 'opensuite/chrome.css';
+import { Cursors } from 'opensuite/cursors';
+import { RingCursor } from 'opensuite/effects';
+import { VoiceOrb } from 'opensuite/orbs';
 
 export default function App() {
   return (
@@ -25,13 +29,13 @@ export default function App() {
 
 | Family | What it holds | Import from | Needs |
 | --- | --- | --- | --- |
-| Cursors | 25 packs, seven states each | `cursori/cursors` | React |
-| Cursor effects | 22 effects | `cursori/effects` | React |
-| Voice orbs | 24 designs, four states each | `cursori/orbs` | React, three |
+| Cursors | 25 packs, seven states each | `opensuite/cursors` | React |
+| Cursor effects | 22 effects | `opensuite/effects` | React |
+| Voice orbs | 24 designs, four states each | `opensuite/orbs` | React, three |
 
 ## Cursors
 
-[![cursori in 15 seconds: every cursor and effect, one after the other](docs/cursori.gif)](docs/cursori.mp4)
+[![The cursors and their effects in 15 seconds: every cursor and effect, one after the other](docs/cursori.gif)](docs/cursori.mp4)
 
 Click the animation for the full video, with sound.
 
@@ -45,8 +49,8 @@ Every cursor is a set of seven states: `arrow`, `pointer`, `press-1`, `press-2`,
 Each has its own stylesheet in `dist/`, named after it.
 
 ```jsx
-import 'cursori/clay.css';
-import { Cursors } from 'cursori/cursors';
+import 'opensuite/clay.css';
+import { Cursors } from 'opensuite/cursors';
 
 <Cursors pack="clay" rude />          // the whole page wears it
 
@@ -71,7 +75,7 @@ Without React, `cursors('clay', { rude: true })` does the same and returns `set(
 - Hover: `Magnet`, `Tilt`.
 
 ```jsx
-import { RingCursor } from 'cursori/effects';
+import { RingCursor } from 'opensuite/effects';
 
 <RingCursor size={44} />              // on the whole page
 
@@ -91,7 +95,7 @@ Balls of real stuff for voice assistants. Each one shows when it is `idle`, `lis
 `glass`, `lacquer`, `chrome`, `foil`, `mochi`, `holo`, `aurora`, `frost`, `jelly`, `bubble`, `candy`, `lava`, `stardust`, `rings`, `disco`, `spikes`, `ferro`, `beads`, `cloud`, `fur`, `urchin`, `buddy`, `saturn`, `voxel`.
 
 ```jsx
-import { VoiceOrb } from 'cursori/orbs';
+import { VoiceOrb } from 'opensuite/orbs';
 
 <VoiceOrb design="fur" state="listening" size={160} />
 

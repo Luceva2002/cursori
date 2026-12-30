@@ -1,5 +1,5 @@
 {
-  "name": "cursori",
+  "name": "opensuite",
   "version": "0.2.0",
   "description": "A React component library, one family at a time: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece also runs as a plain script.",
   "type": "module",
@@ -32,6 +32,7 @@
   ],
   "scripts": {
     "packs": "node build.mjs",
+    "thumbs": "node tools/thumbs.mjs",
     "dev": "vite",
     "build": "node build.mjs && vite build",
     "preview": "vite preview"

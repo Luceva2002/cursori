@@ -1,4 +1,4 @@
-/* cursori: what wears which cursor. Only where there is a mouse. */
+/* opensuite: what wears which cursor. Only where there is a mouse. */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors] {
     cursor: var(--cur-arrow, auto);
@@ -43,7 +43,7 @@
   }
 }
 
-/* cursori: origami */
+/* opensuite: origami */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='origami'] {
     --cur-arrow: url('../packs/origami/arrow.png') 3 2, auto;

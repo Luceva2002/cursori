@@ -6,7 +6,7 @@ const STATES = ['arrow', 'pointer', 'press-1', 'press-2', 'grab', 'grabbing', 'r
 const FALLBACK = { arrow: 'auto', pointer: 'pointer', 'press-1': 'pointer', 'press-2': 'pointer', grab: 'grab', grabbing: 'grabbing', rude: 'auto' };
 const ORDER = ['chrome', 'gold', 'black', 'rose', 'holo'];
 
-const base = `/* cursori: what wears which cursor. Only where there is a mouse. */
+const base = `/* opensuite: what wears which cursor. Only where there is a mouse. */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors] {
     cursor: var(--cur-arrow, auto);
@@ -57,7 +57,7 @@ const pack = ({ name, hotspots }, folder) => {
     STATES.map((state) => `    --cur-${state}: ${image(state)} ${hotspots[state].join(' ')}, ${FALLBACK[state]};`).join('\n');
   const one = (state) => `url('${folder}/${name}/${state}.png')`;
   const two = (state) => `image-set(url('${folder}/${name}/${state}.png') 1x, url('${folder}/${name}/${state}@2x.png') 2x)`;
-  return `/* cursori: ${name} */
+  return `/* opensuite: ${name} */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='${name}'] {
 ${lines(one)}

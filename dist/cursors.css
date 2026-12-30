@@ -1,4 +1,4 @@
-/* cursori: what wears which cursor. Only where there is a mouse. */
+/* opensuite: what wears which cursor. Only where there is a mouse. */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors] {
     cursor: var(--cur-arrow, auto);
@@ -43,7 +43,7 @@
   }
 }
 
-/* cursori: chrome */
+/* opensuite: chrome */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='chrome'] {
     --cur-arrow: url('../packs/chrome/arrow.png') 5 3, auto;
@@ -69,7 +69,7 @@
   }
 }
 
-/* cursori: gold */
+/* opensuite: gold */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='gold'] {
     --cur-arrow: url('../packs/gold/arrow.png') 5 3, auto;
@@ -95,7 +95,7 @@
   }
 }
 
-/* cursori: black */
+/* opensuite: black */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='black'] {
     --cur-arrow: url('../packs/black/arrow.png') 5 3, auto;
@@ -121,7 +121,7 @@
   }
 }
 
-/* cursori: rose */
+/* opensuite: rose */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='rose'] {
     --cur-arrow: url('../packs/rose/arrow.png') 5 3, auto;
@@ -147,7 +147,7 @@
   }
 }
 
-/* cursori: holo */
+/* opensuite: holo */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='holo'] {
     --cur-arrow: url('../packs/holo/arrow.png') 5 3, auto;
@@ -173,7 +173,7 @@
   }
 }
 
-/* cursori: balloon */
+/* opensuite: balloon */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='balloon'] {
     --cur-arrow: url('../packs/balloon/arrow.png') 6 2, auto;
@@ -199,7 +199,7 @@
   }
 }
 
-/* cursori: bones */
+/* opensuite: bones */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='bones'] {
     --cur-arrow: url('../packs/bones/arrow.png') 5 2, auto;
@@ -225,7 +225,7 @@
   }
 }
 
-/* cursori: cardboard */
+/* opensuite: cardboard */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='cardboard'] {
     --cur-arrow: url('../packs/cardboard/arrow.png') 6 2, auto;
@@ -251,7 +251,7 @@
   }
 }
 
-/* cursori: circuit */
+/* opensuite: circuit */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='circuit'] {
     --cur-arrow: url('../packs/circuit/arrow.png') 4 3, auto;
@@ -277,7 +277,7 @@
   }
 }
 
-/* cursori: clay */
+/* opensuite: clay */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='clay'] {
     --cur-arrow: url('../packs/clay/arrow.png') 4 3, auto;
@@ -303,7 +303,7 @@
   }
 }
 
-/* cursori: comic */
+/* opensuite: comic */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='comic'] {
     --cur-arrow: url('../packs/comic/arrow.png') 6 2, auto;
@@ -329,7 +329,7 @@
   }
 }
 
-/* cursori: doodle */
+/* opensuite: doodle */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='doodle'] {
     --cur-arrow: url('../packs/doodle/arrow.png') 5 2, auto;
@@ -355,7 +355,7 @@
   }
 }
 
-/* cursori: fur */
+/* opensuite: fur */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='fur'] {
     --cur-arrow: url('../packs/fur/arrow.png') 5 3, auto;
@@ -381,7 +381,7 @@
   }
 }
 
-/* cursori: gem */
+/* opensuite: gem */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='gem'] {
     --cur-arrow: url('../packs/gem/arrow.png') 5 2, auto;
@@ -407,7 +407,7 @@
   }
 }
 
-/* cursori: glass */
+/* opensuite: glass */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='glass'] {
     --cur-arrow: url('../packs/glass/arrow.png') 4 3, auto;
@@ -433,7 +433,7 @@
   }
 }
 
-/* cursori: gummy */
+/* opensuite: gummy */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='gummy'] {
     --cur-arrow: url('../packs/gummy/arrow.png') 4 3, auto;
@@ -459,7 +459,7 @@
   }
 }
 
-/* cursori: ice */
+/* opensuite: ice */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='ice'] {
     --cur-arrow: url('../packs/ice/arrow.png') 4 3, auto;
@@ -485,7 +485,7 @@
   }
 }
 
-/* cursori: lava */
+/* opensuite: lava */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='lava'] {
     --cur-arrow: url('../packs/lava/arrow.png') 4 3, auto;
@@ -511,7 +511,7 @@
   }
 }
 
-/* cursori: marble */
+/* opensuite: marble */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='marble'] {
     --cur-arrow: url('../packs/marble/arrow.png') 4 3, auto;
@@ -537,7 +537,7 @@
   }
 }
 
-/* cursori: neon */
+/* opensuite: neon */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='neon'] {
     --cur-arrow: url('../packs/neon/arrow.png') 7 3, auto;
@@ -563,7 +563,7 @@
   }
 }
 
-/* cursori: origami */
+/* opensuite: origami */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='origami'] {
     --cur-arrow: url('../packs/origami/arrow.png') 3 2, auto;
@@ -589,7 +589,7 @@
   }
 }
 
-/* cursori: patch */
+/* opensuite: patch */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='patch'] {
     --cur-arrow: url('../packs/patch/arrow.png') 6 2, auto;
@@ -615,7 +615,7 @@
   }
 }
 
-/* cursori: pixel */
+/* opensuite: pixel */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='pixel'] {
     --cur-arrow: url('../packs/pixel/arrow.png') 2 2, auto;
@@ -641,7 +641,7 @@
   }
 }
 
-/* cursori: plastic */
+/* opensuite: plastic */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='plastic'] {
     --cur-arrow: url('../packs/plastic/arrow.png') 4 3, auto;
@@ -667,7 +667,7 @@
   }
 }
 
-/* cursori: robot */
+/* opensuite: robot */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='robot'] {
     --cur-arrow: url('../packs/robot/arrow.png') 5 2, auto;
@@ -693,7 +693,7 @@
   }
 }
 
-/* cursori: slime */
+/* opensuite: slime */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='slime'] {
     --cur-arrow: url('../packs/slime/arrow.png') 4 3, auto;
@@ -719,7 +719,7 @@
   }
 }
 
-/* cursori: tar */
+/* opensuite: tar */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='tar'] {
     --cur-arrow: url('../packs/tar/arrow.png') 4 3, auto;
@@ -745,7 +745,7 @@
   }
 }
 
-/* cursori: wood */
+/* opensuite: wood */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='wood'] {
     --cur-arrow: url('../packs/wood/arrow.png') 4 3, auto;
@@ -771,7 +771,7 @@
   }
 }
 
-/* cursori: wool */
+/* opensuite: wool */
 @media (hover: hover) and (pointer: fine) {
   [data-cursors='wool'] {
     --cur-arrow: url('../packs/wool/arrow.png') 4 3, auto;
