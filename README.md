@@ -1,10 +1,16 @@
 # cursori
 
+![The cursori site: the cursor changes on every card](docs/cursors.gif)
+
 Cursors for the web: 25 custom cursors, from chrome to clay, slime and pixels, and 22 cursor effects. Each one is a small script with no dependencies.
 
 Open `index.html` through a local server (`npm run dev`) to try every cursor, tune it and copy its code.
 
+![The gallery: 25 cursors, 22 effects](docs/site.jpg)
+
 ## The cursors
+
+![The twenty-four cursors after chrome, four states each](docs/cursors.jpg)
 
 Every cursor is a set of seven states: `arrow`, `pointer`, `press-1`, `press-2`, `grab`, `grabbing`, `rude`.
 
@@ -34,6 +40,8 @@ skin.destroy();
 Links, buttons and anything with the class `cursor-pointer` wear the hand. What has `draggable="true"` or the class `cursor-grab` wears the open hand.
 
 ## The effects
+
+![Effect cards from the gallery: ghost trail, pixel trail, comet, stardust, bubbles, text trail](docs/effects.jpg)
 
 In chrome: `trail`, `pixels`, `spotlight`, `ring`, `invert`, `target`, `label`, `sparks`, `ripple`, `magnet`, `tilt`.
 
