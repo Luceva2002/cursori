@@ -2,7 +2,7 @@
 import { drawCursor, open, serve } from './stage.mjs';
 
 const out = process.argv[2];
-const site = await serve(process.cwd());
+const site = await serve(`${process.cwd()}/build`);
 const { browser, page } = await open({ width: 1280, height: 800, scale: 1 });
 await page.goto(site.url);
 await page.waitForTimeout(800);

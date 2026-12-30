@@ -1,5 +1,5 @@
 // Shared by the tools that look at the site: opens it in Chrome and draws the cursor the page asks for,
-// since a screenshot never shows the real one.
+// since a screenshot never shows the real one. They read the built site: run `npm run build` first.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -8,7 +8,7 @@ import { extname, join, normalize } from 'node:path';
 const require = createRequire('/opt/node-tools/node_modules/');
 const { chromium } = require('playwright');
 
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
 
 export const serve = (root) =>
   new Promise((resolve) => {

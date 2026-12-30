@@ -9,7 +9,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 /** Opens the site at 1920x1080 and returns what to film it with. `finish` closes everything and returns the number of frames. */
 export async function startReel(out) {
   await mkdir(out, { recursive: true });
-  const site = await serve(process.cwd());
+  const site = await serve(`${process.cwd()}/build`);
   const { browser, page } = await open({ width: 1280, height: 720, scale: 1.5 });
   await page.clock.install();
   await page.goto(site.url);

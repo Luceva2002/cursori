@@ -1,6 +1,6 @@
 :root {
   /* One dark world, lit like a product shot: near-black panels, hairlines, and one metal that follows the chosen cursor.
-     Layout: fixed top bar, list of cursors on the left, one cursor per page on the right with its stage first. */
+     Layout: fixed top bar with the families, the whole index on the left, one component per page on the right with its stage first. */
   --bg: #060608;
   --panel: #0e0f13;
   --raised: #16181e;
@@ -99,6 +99,26 @@ p {
   border-radius: 6px;
 }
 
+.families {
+  display: flex;
+  gap: 2px;
+  margin-left: 14px;
+}
+
+.families a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font: 600 14px/1 var(--body);
+}
+
+.families a:hover,
+.families a[aria-current='page'] {
+  color: var(--text);
+  background: var(--raised);
+}
+
 .metals {
   margin-left: auto;
   display: flex;
@@ -179,6 +199,12 @@ p {
   text-decoration: none;
   font-size: 14.5px;
   border-left: 2px solid transparent;
+}
+
+.side a span {
+  float: right;
+  font: 400 11.5px/1.9 var(--mono);
+  color: var(--muted);
 }
 
 .side a:hover {
@@ -762,6 +788,227 @@ td:nth-child(2) {
   }
 }
 
+/* ---- the first page: a door to each family ---- */
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.door {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 16px 18px 18px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s, translate 0.15s;
+}
+
+.door:hover {
+  border-color: #454854;
+  translate: 0 -2px;
+}
+
+.door b {
+  font: 800 30px/1 var(--display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  background: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.door b span {
+  font: 700 17px/1 var(--display);
+  font-stretch: 108%;
+  letter-spacing: 0;
+  color: var(--text);
+  margin-left: 4px;
+}
+
+.door p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shelf .more {
+  margin-left: auto;
+  font: 600 12px/1 var(--mono);
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 11px;
+}
+
+.shelf .more:hover {
+  border-color: var(--text);
+}
+
+/* ---- voice orbs ---- */
+
+.grid-orbs {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.card .orb-cell {
+  min-height: 196px;
+  padding: 18px 12px 30px;
+  text-decoration: none;
+  background: radial-gradient(120% 90% at 50% 0%, #15171d 0%, transparent 60%), var(--panel);
+}
+
+.orb-wait {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #23262e, #101216 70%);
+  scale: 0.6;
+}
+
+.orb-state {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font: 400 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+  align-self: flex-start;
+}
+
+.seg button {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: 600 12.5px/1 var(--mono);
+  padding: 10px 13px;
+  text-transform: capitalize;
+}
+
+.seg button:last-child {
+  border-right: 0;
+}
+
+.seg button:hover {
+  color: var(--text);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--metal);
+  color: var(--metal-ink);
+}
+
+.head .seg {
+  margin-top: 8px;
+}
+
+.stage.orb-stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: radial-gradient(90% 80% at 28% 40%, #171a21 0%, transparent 62%), var(--panel);
+  user-select: auto;
+}
+
+.orb-big {
+  display: grid;
+  place-items: center;
+}
+
+.btn[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+.state canvas,
+.state .orb-wait {
+  margin: -6px 0;
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 20px 22px;
+}
+
+.sizes figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sizes figcaption {
+  font: 400 11.5px/1 var(--mono);
+  color: var(--muted);
+}
+
+.sizes .line {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.sizes .line span {
+  font: 400 12.5px/1 var(--mono);
+  color: var(--text);
+}
+
+/* ---- the files of a component ---- */
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.files button {
+  appearance: none;
+  font: 600 12px/1 var(--mono);
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.files button[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .families {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
@@ -800,6 +1047,41 @@ td:nth-child(2) {
 
   .metals::before {
     display: none;
+  }
+
+  .side a span {
+    float: none;
+    margin-left: 6px;
+  }
+
+  .stage.orb-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .sizes .line {
+    margin-left: 0;
+  }
+
+  .seg {
+    flex-wrap: nowrap;
+  }
+
+  .seg button {
+    padding: 10px 7px;
+    font-size: 11px;
+  }
+
+  .shelf span {
+    display: none;
+  }
+
+  .grid-orbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card .orb-cell {
+    padding: 12px 4px 28px;
   }
 }
 

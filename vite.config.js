@@ -1,0 +1,22 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+// A link preview needs the full address of its picture, and that is known only where the site is built to go online.
+const preview = () => ({
+  name: 'link-preview',
+  transformIndexHtml(page) {
+    const home = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    return home ? page.replaceAll('content="/og.jpg"', `content="https://${home}/og.jpg"`) : page;
+  },
+});
+
+// The gallery: `npm run dev` to work on it, `npm run build` writes it to build/. The library itself is src/, dist/ and packs/.
+export default defineConfig({
+  plugins: [react(), preview()],
+  build: {
+    outDir: 'build',
+    // the drawings of the cursors stay files of their own: a cursor cannot be read out of a stylesheet that carries them all inline
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 900,
+  },
+});
