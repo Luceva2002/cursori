@@ -1,5 +1,7 @@
 # opensuite
 
+**Live gallery: [openswite.vercel.app](https://openswite.vercel.app)**
+
 An open React component library that grows one family at a time. Today it holds three: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece runs live in the gallery, has controls to tune it and shows the code to copy. Under each component there is a plain script, for the sites that have no React.
 
 The gallery is made to find things fast: a search over every component (`⌘K`, `Ctrl K` or `/`), a filter on each family, the previous and the next component one arrow key away, and a light and a dark theme.

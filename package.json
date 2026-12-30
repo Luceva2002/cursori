@@ -49,6 +49,7 @@
     "ui"
   ],
   "author": "Luca Evangelista (https://lucaevangelista.com)",
+  "homepage": "https://openswite.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Luceva2002/opensuite.git"
