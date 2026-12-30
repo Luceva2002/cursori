@@ -138,7 +138,8 @@ function Side({ route, open, onClose }) {
         return (
           <section key={family.id}>
             <div className="family">
-              <a href={`#${family.id}`} aria-current={here === family.id ? 'page' : undefined}>
+              {/* the name opens the page of the family and, always, its list here: only the arrow folds it */}
+              <a href={`#${family.id}`} aria-current={here === family.id ? 'page' : undefined} onClick={() => setUnfolded((before) => new Set(before).add(family.id))}>
                 {family.name}
                 <span>{family.count}</span>
               </a>
@@ -262,7 +263,7 @@ const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail 
 
 export function App() {
   const route = useRoute();
-  const [pack, setPack] = useState('comic'); // the site opens wearing the yellow one
+  const [pack, setPack] = useState('gummy'); // the cursor the site opens with
   const [press, setPress] = useState(true);
   const [rude, setRude] = useState(false);
   const [theme, setTheme] = useState(firstTheme);
@@ -324,13 +325,6 @@ export function App() {
         </a>
         <span className="version">v0.2</span>
         <Find />
-        <nav className="families" aria-label="Families">
-          {FAMILIES.map((family) => (
-            <a key={family.id} href={`#${family.id}`} aria-current={route.family === family.id ? 'page' : undefined}>
-              {family.name}
-            </a>
-          ))}
-        </nav>
         <div className="bar-end">
           {/* a cursor worn on the whole site shows here, with the way back to its page */}
           {worn && (

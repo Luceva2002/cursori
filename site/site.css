@@ -198,7 +198,7 @@ kbd {
   align-items: center;
   gap: 10px;
   min-width: 0;
-  flex: 0 1 300px;
+  flex: 0 1 380px;
   margin-left: 12px;
   height: 38px;
   padding: 0 10px 0 12px;
@@ -229,27 +229,6 @@ kbd {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.families {
-  display: flex;
-  gap: 2px;
-  margin-left: 4px;
-}
-
-.families a {
-  padding: 9px 12px;
-  border-radius: var(--radius-s);
-  color: var(--muted);
-  text-decoration: none;
-  font: 600 14px/1 var(--body);
-  white-space: nowrap;
-}
-
-.families a:hover,
-.families a[aria-current='page'] {
-  color: var(--text);
-  background: var(--raised);
 }
 
 .bar-end {
@@ -1628,12 +1607,6 @@ td:nth-child(2) {
   }
 }
 
-@media (max-width: 1180px) {
-  .families {
-    display: none;
-  }
-}
-
 @media (max-width: 860px) {
   .bar {
     padding: 0 12px;
@@ -1669,7 +1642,11 @@ td:nth-child(2) {
     bottom: 0;
     left: 0;
     width: min(320px, 86vw);
+    /* as tall as the screen, whatever the list holds, so the rest of it is reached by scrolling */
+    align-self: stretch;
+    height: 100dvh;
     max-height: none;
+    overscroll-behavior: contain;
     padding: 18px 14px 40px;
     background: var(--bg);
     border-right: 1px solid var(--line);
