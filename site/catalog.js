@@ -319,6 +319,8 @@ export const ORBS = [
   { id: 'saturn', name: 'Saturn', say: "A planet with a ring of crumbs.", blurb: "A striped planet inside a ring of crumbs. The ring tilts to listen, speeds up while it thinks and jumps like a level meter when it speaks." },
   { id: 'voxel', name: 'Voxel', say: "Built from little cubes.", blurb: "A ball built from glossy plastic cubes, coloured by layer. Layers make quarter turns like a puzzle while it thinks, and columns jump like a level meter when it speaks." },
 ];
+// shown from the last made to the first: the newest designs lead
+ORBS.reverse();
 
 export const ORB_STATES = [
   { id: 'idle', when: 'Nothing is happening: it floats, sighs, looks around' },

@@ -256,7 +256,7 @@ function Home() {
       <p className="note">The package is not on npm yet. Until it is, the Code tab of every component shows the files to copy into your project. Under each component there is also a plain script, for the sites that have no React.</p>
       <CursorsShelf count={8} />
       <EffectsShelf ids={EFFECTS.slice(0, 6).map((spec) => spec.id)} />
-      <OrbsShelf ids={['glass', 'fur', 'beads', 'buddy', 'holo', 'urchin', 'cloud', 'voxel']} />
+      <OrbsShelf ids={['voxel', 'cloud', 'urchin', 'holo', 'buddy', 'beads', 'fur', 'glass']} />
     </>
   );
 }
