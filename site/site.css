@@ -48,7 +48,7 @@
   color-scheme: light;
 }
 
-/* Dark: the same catalogue at night. Black, off-white ink, one electric blue. */
+/* Dark: the same catalogue at night. Black, off-white ink, the same orange. */
 :root[data-theme='dark'] {
   --bg: #060607;
   --panel: #0f1012;
@@ -56,9 +56,6 @@
   --line: #27282e;
   --text: #f1efe9;
   --muted: #9799a3;
-  --accent: #4d7bff;
-  --accent-ink: #ffffff;
-  --accent-fill: linear-gradient(#3d6eff, #3d6eff);
   --case-bg: #0f1012;
   --case-raised: #191a1e;
   --case-line: #27282e;
@@ -179,13 +176,12 @@ kbd {
   white-space: nowrap;
 }
 
+/* plain colour, not a background clipped to the text: that cuts the part of an italic letter that leans out of its box */
 .mark b {
   font-weight: var(--display-weight);
-  background: var(--accent-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
   font-style: italic;
+  padding-right: 0.04em;
 }
 
 .version {
@@ -528,10 +524,7 @@ h1 {
 
 h1 em {
   font-style: italic;
-  background: var(--accent-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
 .lede {
@@ -1654,7 +1647,7 @@ td:nth-child(2) {
   .version,
   .themes button span,
   .find kbd,
-  .bar .find i,
+  .find i,
   .bar .wearing {
     display: none;
   }

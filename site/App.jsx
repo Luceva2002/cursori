@@ -40,7 +40,7 @@ const useRoute = () => {
 
 const THEMES = [
   { id: 'light', name: 'Light', swatch: 'linear-gradient(135deg, #f8f6f1 50%, #f0441f 50%)' },
-  { id: 'dark', name: 'Dark', swatch: 'linear-gradient(135deg, #060607 50%, #3d6eff 50%)' },
+  { id: 'dark', name: 'Dark', swatch: 'linear-gradient(135deg, #060607 50%, #f0441f 50%)' },
 ];
 
 /** The theme of the visit: the one in the address (?theme=dark), else the one picked last time, else light. */
@@ -78,8 +78,8 @@ function Find({ big }) {
     <button className={big ? 'find find-big' : 'find'} type="button" onClick={() => find('')}>
       <Lens size={big ? 18 : 16} />
       <span>
-        {big ? `Search ${ITEMS.length} components: clay, trail, glass…` : 'Search'}
-        {!big && <i> components</i>}
+        {big ? `Search ${ITEMS.length} components` : 'Search'}
+        <i>{big ? ': clay, trail, glass…' : ' components'}</i>
       </span>
       <kbd>{MAC ? '⌘K' : 'Ctrl K'}</kbd>
     </button>
@@ -262,7 +262,7 @@ const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail 
 
 export function App() {
   const route = useRoute();
-  const [pack, setPack] = useState('chrome');
+  const [pack, setPack] = useState('comic'); // the site opens wearing the yellow one
   const [press, setPress] = useState(true);
   const [rude, setRude] = useState(false);
   const [theme, setTheme] = useState(firstTheme);
