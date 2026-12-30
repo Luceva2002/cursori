@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Cursors } from '../src/cursors/index.js';
-import { CURSORS, EFFECTS, EFFECT_GROUPS, FAMILIES, ORBS, PACKS } from './catalog.js';
-import { Code, Head, PKG, Site, isMetal, picture, useSite } from './parts.jsx';
+import { comet, useCursorEffect } from '../src/effects/index.js';
+import { CURSORS, EFFECTS, EFFECT_GROUPS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
+import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf } from './cursors.jsx';
-import { OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
-
-const LISTS = { cursors: CURSORS, effects: EFFECTS, orbs: ORBS };
+import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
+import { Search } from './search.jsx';
 
 /** Where an address leads. `#cursors/clay`, `#effects/ring`, `#orbs/glass`; a family alone is its gallery. */
 const read = (hash) => {
@@ -36,58 +36,134 @@ const useRoute = () => {
   return useMemo(() => read(hash), [hash]);
 };
 
-/* ---- the frame around the pages ---- */
+/* ---- themes ---- */
 
-function Metals() {
-  const { pack, setPack } = useSite();
-  const worn = !isMetal(pack) && CURSORS.find((spec) => spec.pack === pack);
+const THEMES = [
+  { id: 'chrome', name: 'Chrome', swatch: 'linear-gradient(160deg, #fff, #c9ced8 30%, #5c616d 55%, #eef1f6 75%, #8d93a1)' },
+  { id: 'showroom', name: 'Showroom', swatch: 'linear-gradient(135deg, #efece5 50%, #f0441f 50%)' },
+  { id: 'terminal', name: 'Terminal', swatch: 'linear-gradient(135deg, #000 50%, #c8ff3d 50%)' },
+];
+
+/** The theme of the visit: the one in the address (?theme=showroom), else the one picked last time, else chrome. */
+const firstTheme = () => {
+  const asked = new URLSearchParams(location.search).get('theme');
+  let kept = null;
+  try {
+    kept = localStorage.getItem('opensuite-theme');
+  } catch {
+    // a browser that keeps nothing: the theme lasts for the visit
+  }
+  return THEMES.find((theme) => theme.id === asked || (!asked && theme.id === kept))?.id ?? 'chrome';
+};
+
+function Themes({ theme, onChange }) {
   return (
-    <div className="metals" role="group" aria-label="Metal of the cursor on this site">
-      {/* a cursor that is not a metal shows next to them, with the way back to its page */}
-      {worn && (
-        <a className="wearing" href={`#cursors/${worn.id}`}>
-          <img src={picture('arrow', pack)} alt="" />
-          {worn.name}
-        </a>
-      )}
-      {PACKS.map((metal) => (
-        <button key={metal.id} className="metal" type="button" style={{ '--swatch': metal.swatch }} aria-pressed={metal.id === pack} aria-label={metal.name} title={metal.name} onClick={() => setPack(metal.id)} />
+    <div className="themes" role="group" aria-label="Theme">
+      {THEMES.map((item) => (
+        <button key={item.id} type="button" style={{ '--swatch': item.swatch }} aria-pressed={item.id === theme} aria-label={`${item.name} theme`} title={`${item.name} theme`} onClick={() => onChange(item.id)}>
+          <i />
+          <span>{item.name}</span>
+        </button>
       ))}
     </div>
   );
 }
-function Side({ route }) {
+
+/* ---- the frame around the pages ---- */
+
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+
+function Find({ big }) {
+  const { find } = useSite();
+  return (
+    <button className={big ? 'find find-big' : 'find'} type="button" onClick={() => find('')}>
+      <Lens size={big ? 18 : 16} />
+      <span>
+        {big ? `Search ${ITEMS.length} components: clay, trail, glass…` : 'Search'}
+        {!big && <i> components</i>}
+      </span>
+      <kbd>{MAC ? '⌘K' : 'Ctrl K'}</kbd>
+    </button>
+  );
+}
+
+const Chevron = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4.5 2.5 8 6l-3.5 3.5" />
+  </svg>
+);
+
+function Side({ route, open, onClose }) {
   const here = route.spec ? `${route.family}/${route.spec.id}` : route.family ?? '';
-  const link = (to, name, count) => (
-    <li key={to}>
-      <a href={`#${to}`} aria-current={to === here ? 'page' : undefined}>
-        {name}
-        {count != null && <span>{count}</span>}
+  // a family shows its components when you are in it, or when you unfold it
+  const [unfolded, setUnfolded] = useState(() => new Set(route.family ? [route.family] : []));
+  useEffect(() => {
+    // moving to another family folds the one you left, so the index never grows into one long list
+    if (route.family) setUnfolded((before) => (before.has(route.family) ? before : new Set([route.family])));
+  }, [route.family]);
+  const fold = (family) =>
+    setUnfolded((before) => {
+      const after = new Set(before);
+      after.has(family) ? after.delete(family) : after.add(family);
+      return after;
+    });
+  // the place you are at stays in sight in the long list
+  useEffect(() => {
+    document.querySelector('.side .items [aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }, [here]);
+
+  const item = (family, spec) => (
+    <li key={spec.id}>
+      <a href={`#${family}/${spec.id}`} aria-current={`${family}/${spec.id}` === here ? 'page' : undefined}>
+        {family === 'cursors' && <img src={picture('arrow', spec.id)} alt="" loading="lazy" />}
+        {family === 'orbs' && (
+          <span className="thumb" data-family="orbs">
+            <img src={orbPicture(spec.id)} alt="" loading="lazy" />
+          </span>
+        )}
+        {spec.name}
       </a>
     </li>
   );
-  const section = (title, family, items) => (
-    <section key={title}>
-      <h2>{title}</h2>
-      <ul>{items.map((spec) => link(`${family}/${spec.id}`, spec.name))}</ul>
-    </section>
-  );
-  // the place you are at stays in sight in the long list
-  useEffect(() => {
-    document.querySelector('.side [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }, [here]);
   return (
-    <nav className="side" aria-label="The library">
-      <section>
-        <h2>Library</h2>
-        <ul>
-          {link('', 'Overview')}
-          {FAMILIES.map((family) => link(family.id, family.name, family.count))}
-        </ul>
-      </section>
-      {section('Cursors', 'cursors', CURSORS)}
-      {EFFECT_GROUPS.map((group) => section(group, 'effects', EFFECTS.filter((spec) => spec.group === group)))}
-      {section('Voice orbs', 'orbs', ORBS)}
+    <nav className="side" aria-label="The library" data-open={open} onClick={(event) => event.target.closest('a') && onClose()}>
+      <ul>
+        <li>
+          <a href="#" aria-current={here === '' ? 'page' : undefined}>
+            Overview
+          </a>
+        </li>
+      </ul>
+      {FAMILIES.map((family) => {
+        const shown = unfolded.has(family.id);
+        return (
+          <section key={family.id}>
+            <div className="family">
+              <a href={`#${family.id}`} aria-current={here === family.id ? 'page' : undefined}>
+                {family.name}
+                <span>{family.count}</span>
+              </a>
+              <button className="fold" type="button" aria-expanded={shown} aria-label={`${shown ? 'Hide' : 'Show'} the ${family.name.toLowerCase()}`} onClick={() => fold(family.id)}>
+                <Chevron />
+              </button>
+            </div>
+            {shown && (
+              <div className="items">
+                {family.id === 'effects' ? (
+                  EFFECT_GROUPS.map((group) => (
+                    <div key={group}>
+                      <h3>{group}</h3>
+                      <ul>{EFFECTS.filter((spec) => spec.group === group).map((spec) => item('effects', spec))}</ul>
+                    </div>
+                  ))
+                ) : (
+                  <ul>{LISTS[family.id].map((spec) => item(family.id, spec))}</ul>
+                )}
+              </div>
+            )}
+          </section>
+        );
+      })}
     </nav>
   );
 }
@@ -109,30 +185,72 @@ export default function App() {
   );
 }`;
 
+const TRY = ['cursors/clay', 'cursors/pixel', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur'];
+
+/** What a family looks like, alive, on its door. */
+function Trail() {
+  const { pack } = useSite();
+  const stage = useRef(null);
+  useCursorEffect(comet, {}, stage);
+  useAutoplay(stage, { pack });
+  return <div className="case" ref={stage} />;
+}
+
+function Preview({ family }) {
+  if (family === 'effects') return <Trail />;
+  return (
+    <div className="case">
+      {family === 'cursors' && ['chrome', 'clay', 'neon', 'gummy', 'pixel'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
+      {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={104} />)}
+    </div>
+  );
+}
+
 function Home() {
   return (
     <>
-      <Head
-        crumb="Library"
-        title={
-          <>
-            {CURSORS.length} cursors, {EFFECTS.length} effects, <em>{ORBS.length} voice orbs</em>.
-          </>
-        }
-        lede="A React component library that grows one family at a time. Every piece runs live on this page, has controls to tune it and shows the code to copy. Under each component there is a plain script, for the sites that have no React."
-      >
-        <div className="doors">
-          {FAMILIES.map((family) => (
-            <a key={family.id} className="door" href={`#${family.id}`}>
+      <div className="hero">
+        <p className="crumb">
+          <span>Open React components</span>
+          <i>/</i>
+          <span>{ITEMS.length} so far</span>
+        </p>
+        <h1>
+          The parts that make an interface <em>feel alive</em>.
+        </h1>
+        <p className="lede">
+          {CURSORS.length} custom cursors, {EFFECTS.length} cursor effects and {ORBS.length} voice orbs, with more families on the way. Every piece runs live on its page, has controls to tune it and the code to copy.
+        </p>
+        <Find big />
+        <div className="chips">
+          Try
+          {TRY.map((href) => {
+            const item = ITEMS.find((found) => found.href === `#${href}`);
+            return (
+              <a key={href} className="chip" href={item.href}>
+                <Thumb family={item.family} id={item.id} group={item.group} />
+                {item.name}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+      <div className="doors">
+        {FAMILIES.map((family) => (
+          <a key={family.id} className="door" href={`#${family.id}`}>
+            <Preview family={family.id} />
+            <div className="door-foot">
               <b>
-                {family.count} <span>{family.name}</span>
+                {family.name} <span>{family.count}</span> <u>Open →</u>
               </b>
               <p>{family.say}</p>
-            </a>
-          ))}
-        </div>
-      </Head>
+            </div>
+          </a>
+        ))}
+      </div>
+      <Shelf title="Start" note="one import per family" />
       <Code text={START} />
+      <p className="note">The package is not on npm yet. Until it is, the Code tab of every component shows the files to copy into your project. Under each component there is also a plain script, for the sites that have no React.</p>
       <CursorsShelf count={8} />
       <EffectsShelf ids={['trail', 'comet', 'ring', 'target', 'dots', 'confetti']} />
       <OrbsShelf ids={['glass', 'fur', 'beads', 'buddy', 'holo', 'urchin', 'cloud', 'voxel']} />
@@ -148,9 +266,13 @@ export function App() {
   const [pack, setPack] = useState('chrome');
   const [press, setPress] = useState(true);
   const [rude, setRude] = useState(false);
+  const [theme, setTheme] = useState(firstTheme);
+  const [finding, setFinding] = useState(null); // what the search opens with, or null while it is closed
+  const [menu, setMenu] = useState(false);
+  const find = useCallback((query = '') => setFinding(query), []);
   const site = useMemo(
-    () => ({ pack, press, rude, setPack, setPress, setRude, wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)) }),
-    [pack, press, rude],
+    () => ({ pack, press, rude, setPack, setPress, setRude, find, wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)) }),
+    [pack, press, rude, find],
   );
 
   // the site keeps its metal look under a cursor that is not a metal
@@ -159,19 +281,50 @@ export function App() {
   }, [pack]);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('opensuite-theme', theme);
+    } catch {
+      // nothing to keep it in
+    }
+  }, [theme]);
+
+  useEffect(() => {
     const family = FAMILIES.find((item) => item.id === route.family);
-    document.title = route.spec ? `${route.spec.name} · ${family.name} · Cursori` : family ? `${family.name} · Cursori` : 'Cursori';
+    document.title = route.spec ? `${route.spec.name} · ${family.name} · opensuite` : family ? `${family.name} · opensuite` : 'opensuite · open React components';
+    setMenu(false);
   }, [route]);
 
+  // the search is one key away from anywhere: ⌘K or Ctrl K, or a slash when nothing is being typed
+  useEffect(() => {
+    const key = (event) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName);
+      if ((event.key === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing)) {
+        event.preventDefault();
+        setFinding((now) => (now == null ? '' : null));
+      }
+      if (event.key === 'Escape') setMenu(false);
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, []);
+
+  const worn = !isMetal(pack) && CURSORS.find((spec) => spec.pack === pack);
   const Page = route.spec ? DETAILS[route.family] : PAGES[route.family] ?? Home;
   return (
     <Site.Provider value={site}>
       <Cursors pack={pack} press={press} rude={rude} />
       <header className="bar">
-        <a className="mark" href="#" aria-label="Cursori, the whole library">
-          cursori
+        <button className="menu" type="button" aria-label="Index of the library" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M3 5h12M3 9h12M3 13h12" />
+          </svg>
+        </button>
+        <a className="mark" href="#" aria-label="opensuite, the whole library">
+          open<b>suite</b>
         </a>
         <span className="version">v0.2</span>
+        <Find />
         <nav className="families" aria-label="Families">
           {FAMILIES.map((family) => (
             <a key={family.id} href={`#${family.id}`} aria-current={route.family === family.id ? 'page' : undefined}>
@@ -179,15 +332,38 @@ export function App() {
             </a>
           ))}
         </nav>
-        <Metals />
+        <div className="bar-end">
+          {/* a cursor worn on the whole site shows here, with the way back to its page */}
+          {worn && (
+            <a className="wearing" href={`#cursors/${worn.id}`} title="The cursor this site is wearing">
+              <img src={picture('arrow', pack)} alt="" />
+              {worn.name}
+            </a>
+          )}
+          <Themes theme={theme} onChange={setTheme} />
+        </div>
       </header>
       <div className="shell">
-        <Side route={route} />
+        <Side route={route} open={menu} onClose={() => setMenu(false)} />
+        <div className="veil" data-open={menu} onClick={() => setMenu(false)} />
         <main>
+          {route.family && route.family !== 'orbs' && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Here a cursor moves by itself to show them, and taps still fire the click effects.</p>}
           <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
+          <footer className="foot">
+            <span>
+              open<b>suite</b> v0.2
+            </span>
+            <span>
+              {ITEMS.length} components in {FAMILIES.length} families
+            </span>
+            <span>React, and a plain script under every piece</span>
+            <a href="#" onClick={() => window.scrollTo(0, 0)}>
+              Back to the top ↑
+            </a>
+          </footer>
         </main>
       </div>
-      {route.family !== 'orbs' && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Taps still fire the click effects.</p>}
+      {finding != null && <Search start={finding} onClose={() => setFinding(null)} />}
     </Site.Provider>
   );
 }

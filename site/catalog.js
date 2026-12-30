@@ -1,4 +1,4 @@
-// What the library holds. The pages of the gallery are drawn from these lists.
+// What opensuite holds. The pages of the gallery, its index and its search are drawn from these lists.
 
 export const PACKS = [
   { id: 'chrome', name: 'Chrome', swatch: 'linear-gradient(160deg, #fff, #c9ced8 30%, #5c616d 55%, #eef1f6 75%, #8d93a1)' },
@@ -335,3 +335,23 @@ export const FAMILIES = [
 ];
 
 export const EFFECT_GROUPS = [...new Set(EFFECTS.map((spec) => spec.group))];
+
+const entry = (family, spec, group) => ({
+  family,
+  id: spec.id,
+  name: spec.name,
+  say: spec.say,
+  group,
+  href: `#${family}/${spec.id}`,
+  // what the search reads: the name first, then everything else that is written about it
+  words: [spec.name, spec.id, spec.component, group, spec.say, spec.blurb].filter(Boolean).join(' ').toLowerCase(),
+});
+
+/** Every component of every family, in the order of the index. */
+export const ITEMS = [
+  ...CURSORS.map((spec) => entry('cursors', spec, 'Cursor')),
+  ...EFFECTS.map((spec) => entry('effects', spec, spec.group)),
+  ...ORBS.map((spec) => entry('orbs', spec, 'Voice orb')),
+];
+
+export const LISTS = { cursors: CURSORS, effects: EFFECTS, orbs: ORBS };

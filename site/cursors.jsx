@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useCursors } from '../src/cursors/index.js';
 import * as library from '../src/effects/index.js';
 
 const { useCursorEffect } = library;
-import { CURSORS, CURSOR_STATES, EFFECTS, PACKS } from './catalog.js';
-import { Check, Code, Head, Mini, PKG, Range, Scene, Shelf, Sources, TOUCH, Table, Tabs, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
+import { CURSORS, CURSOR_STATES, EFFECTS, EFFECT_GROUPS, FAMILIES, PACKS } from './catalog.js';
+import { Check, Code, Empty, Head, Mini, More, PKG, Pager, Range, Scene, Shelf, Sources, TOUCH, Table, Tabs, Toolbar, isMetal, matches, picture, useAutoplay, useSite } from './parts.jsx';
+
+const [CURSORS_FAMILY, EFFECTS_FAMILY] = FAMILIES;
 
 const SHOWN = ['arrow', 'pointer', 'grab', 'grabbing'];
 /** The effects that answer a click: on their stage the cursor that moves by itself also clicks. */
@@ -22,12 +24,13 @@ export function CursorCard({ spec }) {
   const { pack, wear } = useSite();
   const worn = pack === spec.pack;
   return (
-    <article className="card card-skin">
-      <a className="stage skin-stage" href={`#cursors/${spec.id}`} data-cursors={spec.pack} aria-label={`${spec.name} cursor`}>
+    <article className="card card-skin" data-cursors={spec.pack}>
+      {/* the whole card wears its cursor and opens its page: the link is the name below, stretched over the card */}
+      <div className="stage skin-stage case">
         {SHOWN.map((state) => (
           <img key={state} src={picture(state, spec.pack)} alt="" loading="lazy" />
         ))}
-      </a>
+      </div>
       <div className="card-foot">
         <a href={`#cursors/${spec.id}`}>{spec.name}</a>
         <button className="wear" type="button" aria-pressed={worn} onClick={() => wear(spec.pack)}>
@@ -46,8 +49,8 @@ export function EffectCard({ spec, index = 0 }) {
   useCursorEffect(library[spec.id], spec.id === 'trail' ? { image: picture('arrow', pack) } : {}, stage);
   useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), phase: index * 0.8 });
   return (
-    <article className="card">
-      <div className="stage" ref={stage}>
+    <article className="card card-fx">
+      <div className="stage case" ref={stage}>
         <Mini />
       </div>
       <div className="card-foot">
@@ -62,43 +65,74 @@ export function EffectCard({ spec, index = 0 }) {
 /* ---- the two families ---- */
 
 export function CursorsPage() {
+  const { pack, setPack } = useSite();
+  const [query, setQuery] = useState('');
+  const shown = useMemo(() => CURSORS.filter((spec) => matches(spec, query)), [query]);
   return (
     <>
       <Head
-        crumb="Cursors"
+        family={CURSORS_FAMILY}
         title={
           <>
             {CURSORS.length} cursors, <em>seven states each</em>.
           </>
         }
-        lede={`Custom cursors in ${CURSORS.length} materials, from chrome to clay, slime and pixels. Every one is a full set: an arrow, a pointing hand whose finger goes down in two steps, an open hand that closes on a drag, and an answer for clicks on nothing. Hover a card to try its cursor, wear it on the whole site, open it to copy the code.`}
+        lede="Custom cursors in real materials, from chrome to clay, slime and pixels. Move over a card and your cursor becomes that one. Wear it on the whole site, or open it for the code."
       />
-      <div className="grid grid-skins">
-        {CURSORS.map((spec) => (
-          <CursorCard key={spec.id} spec={spec} />
-        ))}
-      </div>
+      <Toolbar query={query} onQuery={setQuery} placeholder="Filter: wood, neon, paper…" shown={shown.length} total={CURSORS.length}>
+        <div className="metals" role="group" aria-label="Metal of the chrome cursor">
+          Chrome in
+          {PACKS.map((metal) => (
+            <button key={metal.id} className="metal" type="button" style={{ '--swatch': metal.swatch }} aria-pressed={metal.id === pack} aria-label={metal.name} title={metal.name} onClick={() => setPack(metal.id)} />
+          ))}
+        </div>
+      </Toolbar>
+      {shown.length ? (
+        <div className="grid grid-skins">
+          {shown.map((spec) => (
+            <CursorCard key={spec.id} spec={spec} />
+          ))}
+        </div>
+      ) : (
+        <Empty query={query} />
+      )}
     </>
   );
 }
 
 export function EffectsPage() {
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('All');
+  const shown = useMemo(() => EFFECTS.filter((spec) => (group === 'All' || spec.group === group) && matches(spec, query, spec.group)), [query, group]);
   return (
     <>
       <Head
-        crumb="Cursor effects"
+        family={EFFECTS_FAMILY}
         title={
           <>
             {EFFECTS.length} cursor effects, <em>any cursor</em>.
           </>
         }
-        lede="The cursor moves that good sites keep reinventing, rebuilt our way: trails, followers, lights, fields and clicks. Each one is a component that works on the whole page or only inside what it wraps, with a small script and no dependencies under it."
+        lede="The cursor moves that good sites keep reinventing: trails, followers, lights, fields and clicks. Every card is live: move over it, or watch the cursor that moves by itself."
       />
-      <div className="grid">
-        {EFFECTS.map((spec, index) => (
-          <EffectCard key={spec.id} spec={spec} index={index} />
-        ))}
-      </div>
+      <Toolbar query={query} onQuery={setQuery} placeholder="Filter: trail, click, light…" shown={shown.length} total={EFFECTS.length}>
+        <div className="chips" role="group" aria-label="Kind of effect">
+          {['All', ...EFFECT_GROUPS].map((name) => (
+            <button key={name} className="chip" type="button" aria-pressed={group === name} onClick={() => setGroup(name)}>
+              {name} <span>{name === 'All' ? EFFECTS.length : EFFECTS.filter((spec) => spec.group === name).length}</span>
+            </button>
+          ))}
+        </div>
+      </Toolbar>
+      {shown.length ? (
+        <div className="grid">
+          {shown.map((spec, index) => (
+            <EffectCard key={spec.id} spec={spec} index={index} />
+          ))}
+        </div>
+      ) : (
+        <Empty query={query} />
+      )}
     </>
   );
 }
@@ -140,16 +174,16 @@ export function CursorDetail({ spec }) {
   const worn = wornPack === pack;
   return (
     <>
-      <Head crumb="Cursors" title={spec.name} lede={spec.blurb} />
+      <Head family={CURSORS_FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} aside={<Pager family="cursors" list={CURSORS} spec={spec} />} />
       <Tabs
         preview={
           <>
-            <div className="stage" id="stage" ref={stage}>
+            <div className="stage case" id="stage" ref={stage}>
               <Scene stage={stage} say={spec.say} hint={spec.hint} />
             </div>
             <div className="states">
               {CURSOR_STATES.map((state) => (
-                <div className="state" key={state.id}>
+                <div className="state case" key={state.id}>
                   <img src={picture(state.id, pack)} alt="" />
                   <b>{state.id}</b>
                   <span>{state.when}</span>
@@ -201,6 +235,7 @@ export function CursorDetail({ spec }) {
           />
         }
       />
+      <More family={CURSORS_FAMILY} list={CURSORS} spec={spec} />
     </>
   );
 }
@@ -237,11 +272,11 @@ export function EffectDetail({ spec }) {
   useAutoplay(stage, { pack, clicks: CLICKERS.includes(spec.id), on: TOUCH });
   return (
     <>
-      <Head crumb={`Cursor effects · ${spec.group}`} title={spec.name} lede={spec.blurb} />
+      <Head family={EFFECTS_FAMILY} name={`${spec.group} · ${spec.name}`} title={spec.name} lede={spec.blurb} aside={<Pager family="effects" list={EFFECTS} spec={spec} />} />
       <Tabs
         preview={
           <>
-            <div className="stage" id="stage" ref={stage}>
+            <div className="stage case" id="stage" ref={stage}>
               <Scene stage={stage} say={spec.say} hint={spec.hint} />
             </div>
             <h3>Customize</h3>
@@ -269,6 +304,7 @@ export function EffectDetail({ spec }) {
           />
         }
       />
+      <More family={EFFECTS_FAMILY} list={EFFECTS} spec={spec} />
     </>
   );
 }

@@ -3,7 +3,7 @@ import SPOTS from '../dist/packs.js';
 import { PACKS } from './catalog.js';
 
 /** The name the snippets import from. One place to change it when the library gets its name. */
-export const PKG = 'cursori';
+export const PKG = 'opensuite';
 
 /** What the visitor has chosen for the whole site: the cursor it wears and how that behaves. Lives for the visit only. */
 export const Site = createContext(null);
@@ -13,6 +13,10 @@ const PICTURES = import.meta.glob('../packs/*/*@2x.png', { eager: true, query: '
 /** The drawing of one state of one pack. */
 export const picture = (state, pack) => PICTURES[`../packs/${pack}/${state}@2x.png`];
 export const isMetal = (pack) => PACKS.some((metal) => metal.id === pack);
+
+// still pictures of the orbs, made by tools/thumbs.mjs: the search and the index show these, the pages show the live ones
+const ORB_PICTURES = import.meta.glob('./thumbs/orbs/*.webp', { eager: true, query: '?url', import: 'default' });
+export const orbPicture = (id) => ORB_PICTURES[`./thumbs/orbs/${id}.webp`];
 
 const SOURCES = import.meta.glob('../src/**/*.{js,jsx}', { query: '?raw', import: 'default' });
 const source = (file) => SOURCES[`../${file}`]?.() ?? Promise.reject(new Error(file));
@@ -63,7 +67,7 @@ export function Sources({ files, note }) {
       <p className="note">{note}</p>
       <div className="files" role="group" aria-label="Files to copy">
         {files.map((name) => (
-          <button key={name} type="button" aria-pressed={name === file} onClick={() => setFile(name)}>
+          <button key={name} className="chip" type="button" aria-pressed={name === file} onClick={() => setFile(name)}>
             {name}
           </button>
         ))}
@@ -141,14 +145,160 @@ export function Check({ id, label, checked, onChange }) {
   );
 }
 
-export function Head({ crumb, title, lede, children }) {
+/** Where you are: Library / family / component, each step a way back. */
+export function Crumbs({ family, name }) {
+  return (
+    <p className="crumb">
+      <a href="#">Library</a>
+      {family && (
+        <>
+          <i>/</i>
+          {name ? <a href={`#${family.id}`}>{family.name}</a> : <span>{family.name}</span>}
+        </>
+      )}
+      {name && (
+        <>
+          <i>/</i>
+          <span>{name}</span>
+        </>
+      )}
+    </p>
+  );
+}
+
+export function Head({ family, name, title, lede, aside, children }) {
   return (
     <div className="head">
-      <p className="crumb">{crumb}</p>
-      <h1>{title}</h1>
+      <Crumbs family={family} name={name} />
+      <div className="head-row">
+        <h1>{title}</h1>
+        {aside}
+      </div>
       <p className="lede">{lede}</p>
       {children}
     </div>
+  );
+}
+
+/** The component before and the one after, in the order of the index. The arrow keys do the same. */
+export function Pager({ family, list, spec }) {
+  const at = list.indexOf(spec);
+  const before = list[(at - 1 + list.length) % list.length];
+  const after = list[(at + 1) % list.length];
+  useEffect(() => {
+    const key = (event) => {
+      if (event.target !== document.body || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === 'ArrowLeft') location.hash = `${family}/${before.id}`;
+      if (event.key === 'ArrowRight') location.hash = `${family}/${after.id}`;
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [family, before, after]);
+  return (
+    <nav className="pager" aria-label="Previous and next">
+      <a href={`#${family}/${before.id}`} title="Previous (left arrow)">
+        ← {before.name}
+      </a>
+      <a href={`#${family}/${after.id}`} title="Next (right arrow)">
+        {after.name} →
+      </a>
+    </nav>
+  );
+}
+
+export const Lens = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <circle cx="7" cy="7" r="4.6" />
+    <path d="M10.6 10.6 14 14" />
+  </svg>
+);
+
+/** The bar over a gallery: a filter that works while you type, what else narrows it down, and how many are left. */
+export function Toolbar({ query, onQuery, placeholder, shown, total, children }) {
+  return (
+    <div className="toolbar">
+      <label className="filter">
+        <Lens />
+        <input type="search" value={query} placeholder={placeholder} aria-label={placeholder} onChange={(event) => onQuery(event.target.value)} />
+      </label>
+      {children}
+      <span className="tally">{shown === total ? `${total} in all` : `${shown} of ${total}`}</span>
+    </div>
+  );
+}
+
+/** True when every word that was typed is somewhere in what is written about the component. */
+export const matches = (spec, query, extra = '') => {
+  const words = `${spec.name} ${spec.id} ${spec.say} ${spec.blurb} ${spec.component ?? ''} ${extra}`.toLowerCase();
+  return query.toLowerCase().split(/\s+/).every((word) => words.includes(word));
+};
+
+export function Empty({ query }) {
+  const { find } = useSite();
+  return (
+    <div className="empty">
+      <p>Nothing here is called “{query}”.</p>
+      <button className="chip" type="button" onClick={() => find(query)}>
+        Search the whole library
+      </button>
+    </div>
+  );
+}
+
+/** A drawing for each kind of effect, where a cursor has its arrow and an orb its own picture. */
+const GLYPHS = {
+  Trails: <path d="M3 15c2-6 5-8 8-6s4 3 7-4" />,
+  Light: (
+    <>
+      <circle cx="10" cy="10" r="3.2" />
+      <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" />
+    </>
+  ),
+  Followers: (
+    <>
+      <circle cx="10" cy="10" r="6" />
+      <circle cx="10" cy="10" r="1" fill="currentColor" />
+    </>
+  ),
+  Fields: <path d="M4 4h.01M10 4h.01M16 4h.01M4 10h.01M10 10h.01M16 10h.01M4 16h.01M10 16h.01M16 16h.01" strokeWidth="2.4" />,
+  Clicks: <path d="M10 3v3M10 14v3M3 10h3M14 10h3M5 5l2 2M13 13l2 2M5 15l2-2M13 7l2-2" />,
+  Hover: <rect x="4" y="6" width="12" height="8" rx="2" transform="rotate(-8 10 10)" />,
+};
+
+/** The small picture of a component: the arrow of a cursor, the kind of an effect, the orb itself. */
+export function Thumb({ family, id, group }) {
+  return (
+    <span className="thumb" data-family={family}>
+      {family === 'cursors' && <img src={picture('arrow', id)} alt="" loading="lazy" />}
+      {family === 'effects' && (
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {GLYPHS[group] ?? GLYPHS.Followers}
+        </svg>
+      )}
+      {family === 'orbs' && <img src={orbPicture(id)} alt="" loading="lazy" />}
+    </span>
+  );
+}
+
+/** At the foot of a component, the ones that come after it: one click to keep looking. */
+export function More({ family, list, spec }) {
+  const at = list.indexOf(spec);
+  const next = Array.from({ length: Math.min(8, list.length - 1) }, (_, step) => list[(at + 1 + step) % list.length]);
+  return (
+    <>
+      <h3>Keep looking</h3>
+      <div className="more">
+        {next.map((item) => (
+          <a key={item.id} className="chip" href={`#${family.id}/${item.id}`}>
+            <Thumb family={family.id} id={item.id} group={item.group} />
+            {item.name}
+          </a>
+        ))}
+        <a className="chip" href={`#${family.id}`}>
+          All {family.count} →
+        </a>
+      </div>
+    </>
   );
 }
 
@@ -157,8 +307,8 @@ export function Shelf({ title, note, href, more }) {
     <h2 className="shelf">
       {title} <span>{note}</span>
       {href && (
-        <a className="more" href={href}>
-          {more}
+        <a className="chip" href={href}>
+          {more} →
         </a>
       )}
     </h2>

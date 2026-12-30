@@ -1,6 +1,8 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { ORBS, ORB_STATES } from './catalog.js';
-import { Check, Code, Head, PKG, Range, Shelf, Sources, Table, Tabs } from './parts.jsx';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { FAMILIES, ORBS, ORB_STATES } from './catalog.js';
+import { Check, Code, Empty, Head, More, PKG, Pager, Range, Shelf, Sources, Table, Tabs, Toolbar, matches } from './parts.jsx';
+
+const FAMILY = FAMILIES[2];
 
 // three.js comes with the orbs and only when one is shown: the cursors and their effects never pay for it
 const VoiceOrb = lazy(() => import('../src/orbs/VoiceOrb.jsx'));
@@ -67,20 +69,18 @@ export function OrbCard({ spec, mode = 'auto', index = 0 }) {
   const auto = useAutoState(mode === 'auto', index * 2.9);
   const state = over ? 'speaking' : mode === 'auto' ? auto : mode;
   return (
-    <article className="card card-orb">
-      <a
-        className="stage orb-cell"
-        href={`#orbs/${spec.id}`}
-        aria-label={`${spec.name} voice orb`}
-        onPointerEnter={() => {
-          setOver(true);
-          orb.current?.poke(1);
-        }}
-        onPointerLeave={() => setOver(false)}
-      >
+    <article
+      className="card card-orb"
+      onPointerEnter={() => {
+        setOver(true);
+        orb.current?.poke(1);
+      }}
+      onPointerLeave={() => setOver(false)}
+    >
+      <div className="stage orb-cell case">
         <Orb ref={orb} design={spec.id} state={state} size={148} />
         <span className="orb-state">{state}</span>
-      </a>
+      </div>
       <div className="card-foot">
         <a href={`#orbs/${spec.id}`}>{spec.name}</a>
         <p>{spec.say}</p>
@@ -106,24 +106,31 @@ export function OrbsShelf({ ids }) {
 
 export function OrbsPage() {
   const [mode, setMode] = useState('auto');
+  const [query, setQuery] = useState('');
+  const shown = useMemo(() => ORBS.filter((spec) => matches(spec, query)), [query]);
   return (
     <>
       <Head
-        crumb="Voice orbs"
+        family={FAMILY}
         title={
           <>
             {ORBS.length} voice orbs, <em>made of real stuff</em>.
           </>
         }
-        lede="Glass, fur, jelly, light. Small assistants made of things you want to touch. Each one shows when it is idle, listening, thinking or speaking, and moves with the voice it hears. Point at one and it talks, open it to tune it and copy the code."
-      >
+        lede="Glass, fur, jelly, light. Small assistants made of things you want to touch. Each one shows when it is idle, listening, thinking or speaking, and moves with the voice it hears. Point at one and it talks."
+      />
+      <Toolbar query={query} onQuery={setQuery} placeholder="Filter: glass, fur, candy…" shown={shown.length} total={ORBS.length}>
         <Modes mode={mode} onChange={setMode} />
-      </Head>
-      <div className="grid grid-orbs">
-        {ORBS.map((spec, index) => (
-          <OrbCard key={spec.id} spec={spec} mode={mode} index={index} />
-        ))}
-      </div>
+      </Toolbar>
+      {shown.length ? (
+        <div className="grid grid-orbs">
+          {shown.map((spec, index) => (
+            <OrbCard key={spec.id} spec={spec} mode={mode} index={index} />
+          ))}
+        </div>
+      ) : (
+        <Empty query={query} />
+      )}
     </>
   );
 }
@@ -181,11 +188,11 @@ export function OrbDetail({ spec }) {
 
   return (
     <>
-      <Head crumb="Voice orbs" title={spec.name} lede={spec.blurb} />
+      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} aside={<Pager family="orbs" list={ORBS} spec={spec} />} />
       <Tabs
         preview={
           <>
-            <div className="stage orb-stage">
+            <div className="stage orb-stage case">
               <div className="orb-big" style={{ minHeight: Math.max(280, size + 40) }} onPointerDown={() => orb.current?.poke(1.5)}>
                 <Orb ref={orb} design={spec.id} state={state} size={size} speed={speed} floor={floor} mic={mic} />
               </div>
@@ -208,7 +215,7 @@ export function OrbDetail({ spec }) {
             </div>
             <div className="states">
               {ORB_STATES.map((item) => (
-                <div className="state" key={item.id}>
+                <div className="state case" key={item.id}>
                   <Orb design={spec.id} state={item.id} size={88} />
                   <b>{item.id}</b>
                   <span>{item.when}</span>
@@ -216,7 +223,7 @@ export function OrbDetail({ spec }) {
               ))}
             </div>
             <h3>Any size</h3>
-            <div className="sizes">
+            <div className="sizes case">
               {[96, 64, 40, 24].map((side) => (
                 <figure key={side}>
                   <Orb design={spec.id} state={state} size={side} />
@@ -258,6 +265,7 @@ export function OrbDetail({ spec }) {
           />
         }
       />
+      <More family={FAMILY} list={ORBS} spec={spec} />
     </>
   );
 }
