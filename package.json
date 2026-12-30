@@ -49,6 +49,10 @@
     "ui"
   ],
   "author": "Luca Evangelista (https://lucaevangelista.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Luceva2002/opensuite.git"
+  },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",

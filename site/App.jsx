@@ -43,16 +43,19 @@ const THEMES = [
   { id: 'dark', name: 'Dark', swatch: 'linear-gradient(135deg, #060607 50%, #f0441f 50%)' },
 ];
 
-/** The theme of the visit: the one in the address (?theme=dark), else the one picked last time, else light. */
+// only a theme picked with the switch is kept, so a visit that never touched it follows the default
+const THEME_KEY = 'opensuite-theme-picked';
+
+/** The theme of the visit: the one in the address (?theme=dark), else the one picked last time, else dark. */
 const firstTheme = () => {
   const asked = new URLSearchParams(location.search).get('theme');
   let kept = null;
   try {
-    kept = localStorage.getItem('opensuite-theme');
+    kept = localStorage.getItem(THEME_KEY);
   } catch {
     // a browser that keeps nothing: the theme lasts for the visit
   }
-  return THEMES.find((theme) => theme.id === (asked ?? kept))?.id ?? 'light';
+  return THEMES.find((theme) => theme.id === (asked ?? kept))?.id ?? 'dark';
 };
 
 function Themes({ theme, onChange }) {
@@ -265,7 +268,7 @@ export function App() {
   const route = useRoute();
   const [pack, setPack] = useState('gummy'); // the cursor the site opens with
   const [press, setPress] = useState(true);
-  const [rude, setRude] = useState(false);
+  const [rude, setRude] = useState(true); // a click on nothing gets its answer from the first visit
   const [theme, setTheme] = useState(firstTheme);
   const [finding, setFinding] = useState(null); // what the search opens with, or null while it is closed
   const [menu, setMenu] = useState(false);
@@ -282,12 +285,16 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem('opensuite-theme', theme);
-    } catch {
-      // nothing to keep it in
-    }
   }, [theme]);
+
+  const pickTheme = useCallback((picked) => {
+    setTheme(picked);
+    try {
+      localStorage.setItem(THEME_KEY, picked);
+    } catch {
+      // nothing to keep it in: the theme lasts for the visit
+    }
+  }, []);
 
   useEffect(() => {
     const family = FAMILIES.find((item) => item.id === route.family);
@@ -333,7 +340,7 @@ export function App() {
               {worn.name}
             </a>
           )}
-          <Themes theme={theme} onChange={setTheme} />
+          <Themes theme={theme} onChange={pickTheme} />
         </div>
       </header>
       <div className="shell">

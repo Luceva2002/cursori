@@ -35,7 +35,7 @@ export default function App() {
 
 ## Cursors
 
-[![The cursors and their effects in 15 seconds: every cursor and effect, one after the other](docs/cursori.gif)](docs/cursori.mp4)
+[![The cursors and their effects in 15 seconds: every cursor and effect, one after the other](docs/cursors.gif)](docs/cursors.mp4)
 
 Click the animation for the full video, with sound.
 
