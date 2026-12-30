@@ -364,7 +364,7 @@ export function Scene({ stage, say, hint, plain = false }) {
       <div className="stage-copy">
         <p>{say}</p>
         <div className="row">
-          <button className={plain ? 'btn btn-accent' : 'btn btn-metal'} type="button" id="press" data-cursor-label="Press" onClick={() => setPresses(presses + 1)}>
+          <button className={plain ? 'btn btn-ink' : 'btn btn-metal'} type="button" id="press" data-cursor-label="Press" onClick={() => setPresses(presses + 1)}>
             {presses ? `Pressed ${presses}×` : 'Press me'}
           </button>
           <button className="btn" type="button" data-cursor-label="Hover">
@@ -393,7 +393,7 @@ export function Scene({ stage, say, hint, plain = false }) {
 export function Mini({ plain = false }) {
   return (
     <div className={plain ? 'mini plain' : 'mini'}>
-      <button className={plain ? 'btn btn-accent' : 'btn btn-metal'} type="button" data-cursor-label="Press">
+      <button className={plain ? 'btn btn-ink' : 'btn btn-metal'} type="button" data-cursor-label="Press">
         Button
       </button>
       <div className="tile cursor-pointer" data-tilt="" data-cursor-label="Open">
@@ -404,12 +404,16 @@ export function Mini({ plain = false }) {
 }
 
 const HAND = 'a[href], button, .cursor-pointer, [role="button"]';
+/** How fast the cursor that moves by itself goes along its path (1 was hurried), and how often, in seconds, it comes to rest. A trail needs some speed to be seen at all. */
+const PACE = 0.42;
+export const TRAIL_PACE = 0.78;
+const REST_EVERY = 13;
 
 /**
  * A cursor that moves by itself over a stage, so the effect is seen before anyone touches it, and on a phone too.
  * It gives way to the real one as soon as that comes in.
  */
-export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true, drawn = true }) {
+export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true, drawn = true, pace: top = PACE }) {
   useEffect(() => {
     const room = stage.current;
     if (!on || QUIET || !room) return;
@@ -426,7 +430,9 @@ export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true,
     let wearing = '';
     let nextClick = 1.2;
     let downUntil = 0;
-    const born = performance.now();
+    let clock = 0; // the time of the path: it runs slower than the real one, and stands still while the cursor rests
+    let last = performance.now();
+    let placed = false;
     const watcher = new IntersectionObserver(([entry]) => (seen = entry.isIntersecting));
     watcher.observe(room);
     // what the page does with real moves and clicks, the cursors and an effect tried on the whole site included, must not hear these
@@ -439,9 +445,18 @@ export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true,
     room.addEventListener('pointerleave', leave);
     const tick = (now) => {
       frame = requestAnimationFrame(tick);
+      const passed = Math.min(0.05, (now - last) / 1000);
+      last = now;
       if (!away || !seen) return;
+      // an unhurried hand: it drifts, slows to a stop, rests a few seconds and sets off again. Each stage rests at its own time, so a page of them is never all in motion.
+      const breath = 0.5 + 0.5 * Math.sin((now / 1000) * ((2 * Math.PI) / REST_EVERY) + phase * 1.7);
+      const going = Math.min(1, Math.max(0, (breath - 0.3) / 0.3));
+      const pace = top * going * going * (3 - 2 * going);
+      if (!pace && placed) return;
+      placed = true;
+      clock += passed * pace;
       const box = room.getBoundingClientRect();
-      const t = (now - born) / 1000 + phase;
+      const t = clock + phase;
       const x = box.width / 2 + box.width * 0.34 * Math.sin(t * 0.9);
       const y = box.height / 2 + box.height * 0.24 * Math.sin(t * 1.9 + 0.6);
       const under = document.elementFromPoint(box.left + x, box.top + y);
@@ -472,5 +487,5 @@ export function useAutoplay(stage, { pack, clicks = false, phase = 0, on = true,
       room.removeEventListener('pointerleave', leave);
       ghost.remove();
     };
-  }, [stage, pack, clicks, phase, on, drawn]);
+  }, [stage, pack, clicks, phase, on, drawn, top]);
 }

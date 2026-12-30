@@ -813,10 +813,10 @@ h3 {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 8px 24px var(--drop);
 }
 
-.btn-accent {
+.btn-ink {
   border-color: transparent;
-  background: var(--accent-fill);
-  color: var(--accent-ink);
+  background: var(--case-text);
+  color: var(--case-bg);
 }
 
 .btn:active {
@@ -885,7 +885,7 @@ h3 {
 
 /* the same things without the metal, for the effects: flat, in the ink and the accent of the library */
 .plain .plate i {
-  background: var(--accent);
+  background: var(--case-line);
   box-shadow: none;
 }
 
@@ -1057,7 +1057,7 @@ h3 {
 }
 
 .card .mini.plain .tile i {
-  background: var(--accent);
+  background: var(--case-line);
 }
 
 .card-foot {

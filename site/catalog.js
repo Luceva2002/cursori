@@ -167,7 +167,7 @@ export const EFFECTS = [
     name: 'Invert',
     say: 'Black turns white.',
     blurb: 'A disc under the cursor turns every colour it passes over into its opposite, and swells over what can be clicked.',
-    hint: 'Pass over the words and the orange button.',
+    hint: 'Pass over the words and the button.',
     options: [range('size', 'Size', 40, 160, 4, 84, 'Width of the disc, in pixels.'), range('grow', 'Grow', 1, 2.5, 0.1, 1.7, 'How much it swells over what can be clicked.')],
   },
   {
@@ -335,6 +335,33 @@ export const FAMILIES = [
 ];
 
 export const EFFECT_GROUPS = [...new Set(EFFECTS.map((spec) => spec.group))];
+
+/** The order they are shown in: the ones nothing else looks like come first, the moves every site already has come last. */
+const EFFECT_ORDER = [
+  'flashlight',
+  'invert',
+  'textTrail',
+  'blob',
+  'compass',
+  'target',
+  'dots',
+  'bubbles',
+  'comet',
+  'pixels',
+  'crosshair',
+  'jelly',
+  'confetti',
+  'stardust',
+  'trail',
+  'spotlight',
+  'magnet',
+  'tilt',
+  'ring',
+  'label',
+  'sparks',
+  'ripple',
+];
+EFFECTS.sort((one, other) => EFFECT_ORDER.indexOf(one.id) - EFFECT_ORDER.indexOf(other.id));
 
 /**
  * What becomes of the cursor on the stage of an effect.

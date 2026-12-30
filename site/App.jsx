@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Cursors } from '../src/cursors/index.js';
 import { comet, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, EFFECT_GROUPS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
-import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
+import { Code, Lens, PKG, Shelf, Site, TRAIL_PACE, Thumb, isMetal, orbPicture, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
@@ -195,7 +195,7 @@ function Trail() {
   const { pack } = useSite();
   const stage = useRef(null);
   useCursorEffect(comet, {}, stage);
-  useAutoplay(stage, { pack });
+  useAutoplay(stage, { pack, drawn: false, pace: TRAIL_PACE });
   return <div className="case" ref={stage} />;
 }
 
@@ -255,7 +255,7 @@ function Home() {
       <Code text={START} />
       <p className="note">The package is not on npm yet. Until it is, the Code tab of every component shows the files to copy into your project. Under each component there is also a plain script, for the sites that have no React.</p>
       <CursorsShelf count={8} />
-      <EffectsShelf ids={['trail', 'comet', 'ring', 'target', 'dots', 'confetti']} />
+      <EffectsShelf ids={EFFECTS.slice(0, 6).map((spec) => spec.id)} />
       <OrbsShelf ids={['glass', 'fur', 'beads', 'buddy', 'holo', 'urchin', 'cloud', 'voxel']} />
     </>
   );
