@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Cursors } from '../src/cursors/index.js';
-import { comet, useCursorEffect } from '../src/effects/index.js';
+import { blob, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS, SPINNERS } from './catalog.js';
 import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
@@ -122,6 +122,19 @@ function Side({ route, open, onClose }) {
   );
 }
 
+/** The families, in the bar of a wide screen. On a phone they are in the drawer. */
+function Top({ route }) {
+  return (
+    <nav className="top" aria-label="Families">
+      {FAMILIES.map((family) => (
+        <a key={family.id} href={`#${family.id}`} aria-current={route.family === family.id ? (route.spec ? 'true' : 'page') : undefined} onClick={(event) => event.detail > 0 && event.currentTarget.blur()}>
+          {family.name}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 /* ---- the first page ---- */
 
 const START = `import '${PKG}/chrome.css';
@@ -147,7 +160,7 @@ const TRY = ['cursors/clay', 'cursors/pixel', 'effects/comet', 'effects/confetti
 function Trail() {
   const { pack } = useSite();
   const stage = useRef(null);
-  useCursorEffect(comet, {}, stage);
+  useCursorEffect(blob, {}, stage);
   useAutoplay(stage, { pack, drawn: false });
   return <div className="case" ref={stage} />;
 }
@@ -155,10 +168,10 @@ function Trail() {
 function Preview({ family }) {
   if (family === 'effects') return <Trail />;
   return (
-    <div className="case">
+    <div className="case" data-family={family}>
       {family === 'cursors' && ['chrome', 'clay', 'neon', 'gummy', 'pixel'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
-      {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={104} />)}
-      {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={72} />)}
+      {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={148} />)}
+      {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={84} />)}
     </div>
   );
 }
@@ -167,11 +180,7 @@ function Home() {
   return (
     <>
       <div className="hero">
-        <p className="crumb">
-          <span>Open React components</span>
-          <i>/</i>
-          <span>{ITEMS.length} so far</span>
-        </p>
+        <p className="crumb">Open React components</p>
         <h1>
           The parts that make an interface <em>feel alive</em>.
         </h1>
@@ -192,16 +201,18 @@ function Home() {
           })}
         </div>
       </div>
+      {/* a family is a tile: what it is called, what it is, and the thing itself, large */}
       <div className="doors">
         {FAMILIES.map((family) => (
           <a key={family.id} className="door" href={`#${family.id}`}>
-            <Preview family={family.id} />
-            <div className="door-foot">
-              <b>
-                {family.name} <span>{family.count}</span> <u>Open →</u>
-              </b>
+            <div className="door-copy">
+              <h2>{family.name}</h2>
               <p>{family.say}</p>
+              <span className="go">
+                See all {family.count} <b aria-hidden="true">›</b>
+              </span>
             </div>
+            <Preview family={family.id} />
           </a>
         ))}
       </div>
@@ -209,7 +220,7 @@ function Home() {
       <Code text={START} />
       <p className="note">The package is not on npm yet. Until it is, the Code tab of every component shows the files to copy into your project. Under each component there is also a plain script, for the sites that have no React.</p>
       <CursorsShelf count={8} />
-      <EffectsShelf ids={EFFECTS.slice(0, 6).map((spec) => spec.id)} />
+      <EffectsShelf ids={EFFECTS.slice(0, 8).map((spec) => spec.id)} />
       <OrbsShelf ids={['voxel', 'cloud', 'urchin', 'holo', 'buddy', 'beads', 'fur', 'glass']} />
       <SpinnersShelf ids={SPINNERS.slice(0, 8).map((spec) => spec.id)} />
     </>
@@ -297,16 +308,18 @@ export function App() {
       <Cursors pack={pack} press={press} rude={rude} />
       {effect && <SiteEffect key={effect} id={effect} />}
       <header className="bar">
-        <button className="menu" type="button" aria-label="Index of the library" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-            <path d="M3 5h12M3 9h12M3 13h12" />
-          </svg>
-        </button>
-        <a className="mark" href="#" aria-label="opensuite, the whole library">
-          open<b>suite</b>
-        </a>
-        <span className="version">v0.3</span>
-        <Find />
+        <div className="bar-start">
+          <button className="menu" type="button" aria-label="Index of the library" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 6h12M3 12h12" />
+            </svg>
+          </button>
+          <a className="mark" href="#" aria-label="opensuite, the whole library">
+            open<b>suite</b>
+          </a>
+          <span className="version">v0.3</span>
+        </div>
+        <Top route={route} />
         <div className="bar-end">
           {/* a cursor worn on the whole site shows here, with the way back to its page */}
           {/* an effect tried on the whole site shows here, with the way to turn it off */}
@@ -320,9 +333,10 @@ export function App() {
           {worn && (
             <a className="wearing" href={`#cursors/${worn.id}`} title="The cursor this site is wearing">
               <img src={picture('arrow', pack)} alt="" />
-              {worn.name}
+              <span>{worn.name}</span>
             </a>
           )}
+          <Find />
           <Themes theme={theme} onChange={pickTheme} />
         </div>
       </header>

@@ -153,13 +153,13 @@ export function Crumbs({ family, name }) {
       <a href="#">Library</a>
       {family && (
         <>
-          <i>/</i>
+          <i>›</i>
           {name ? <a href={`#${family.id}`}>{family.name}</a> : <span>{family.name}</span>}
         </>
       )}
       {name && (
         <>
-          <i>/</i>
+          <i>›</i>
           <span>{name}</span>
         </>
       )}
@@ -198,10 +198,10 @@ export function Pager({ family, list, spec }) {
   return (
     <nav className="pager" aria-label="Previous and next">
       <a href={`#${family}/${before.id}`} title="Previous (left arrow)">
-        ← {before.name}
+        ‹ {before.name}
       </a>
       <a href={`#${family}/${after.id}`} title="Next (right arrow)">
-        {after.name} →
+        {after.name} ›
       </a>
     </nav>
   );
@@ -307,10 +307,13 @@ export function More({ family, list, spec }) {
 export function Shelf({ title, note, href, more }) {
   return (
     <h2 className="shelf">
-      {title} <span>{note}</span>
+      {/* the title, and what to know about it in the same breath and the same size, a shade quieter */}
+      <span>
+        {title}. <i>{note[0].toUpperCase() + note.slice(1)}.</i>
+      </span>
       {href && (
-        <a className="chip" href={href}>
-          {more} →
+        <a className="go" href={href}>
+          {more} <b aria-hidden="true">›</b>
         </a>
       )}
     </h2>
