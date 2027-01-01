@@ -1,7 +1,7 @@
 {
   "name": "opensuite",
-  "version": "0.2.0",
-  "description": "A React component library, one family at a time: 25 custom cursors, 22 cursor effects and 24 voice orbs. Every piece also runs as a plain script.",
+  "version": "0.3.0",
+  "description": "A React component library, one family at a time: 25 custom cursors, 22 cursor effects, 24 voice orbs and 24 loading spinners. Every piece also runs as a plain script.",
   "type": "module",
   "main": "src/index.js",
   "exports": {

@@ -305,7 +305,7 @@ export function App() {
         <a className="mark" href="#" aria-label="opensuite, the whole library">
           open<b>suite</b>
         </a>
-        <span className="version">v0.2</span>
+        <span className="version">v0.3</span>
         <Find />
         <div className="bar-end">
           {/* a cursor worn on the whole site shows here, with the way back to its page */}
@@ -334,7 +334,7 @@ export function App() {
           <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
           <footer className="foot">
             <span>
-              open<b>suite</b> v0.2
+              open<b>suite</b> v0.3
             </span>
             <span>
               {ITEMS.length} components in {FAMILIES.length} families

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Every loading spinner on one sheet, for the pictures of the README. tools/film-spinners.mjs opens it and stops its clock frame by frame. -->
+<meta charset="utf-8" />
+<title>opensuite · the loading spinners</title>
+<style>
+  body {
+    margin: 0;
+    background: #060607;
+    color: #f1efe9;
+    font: 400 12px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  main {
+    width: 960px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+  figure {
+    margin: 0;
+    height: 150px;
+    border: 1px solid #27282e;
+    border-radius: 14px;
+    background: #0f1012;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  figcaption {
+    color: #9799a3;
+  }
+</style>
+<main></main>
+<script type="module">
+  import { setSpinnerTime, spinner } from '../src/spinners/spinners.js';
+
+  // in the order of the gallery: the ones nothing else looks like come first
+  const ORDER = ['eyes', 'sprout', 'hourglass', 'orbit', 'puzzle', 'cradle', 'plane', 'tumble', 'phases', 'cup', 'snake', 'tally', 'goo', 'metronome', 'gears', 'scribble', 'knot', 'drop', 'liquid', 'helix', 'morph', 'braille', 'wave', 'bounce'];
+  for (const design of ORDER) {
+    const cell = document.createElement('figure');
+    spinner(cell, { design, size: 84, accent: '#f0441f' });
+    cell.append(Object.assign(document.createElement('figcaption'), { textContent: design }));
+    document.querySelector('main').append(cell);
+  }
+  window.setSpinnerTime = setSpinnerTime;
+</script>
