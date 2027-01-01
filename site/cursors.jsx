@@ -125,7 +125,7 @@ export function EffectCard({ spec, index = 0 }) {
   return (
     <article className="card card-fx">
       <div className="stage stage-fx case" ref={stage}>
-        <Mini plain />
+        <Mini />
       </div>
       <div className="card-foot">
         <a href={`#effects/${spec.id}`}>{spec.name}</a>
@@ -257,8 +257,8 @@ export function CursorDetail({ spec }) {
       <Tabs
         preview={
           <>
-            <div className="stage case" id="stage" ref={stage}>
-              <Scene stage={stage} say={spec.say} hint={spec.hint} />
+            <div className="stage stage-try case" id="stage" ref={stage}>
+              <Scene stage={stage} say={spec.say} hint={spec.hint} drag />
             </div>
             <div className="states">
               {CURSOR_STATES.map((state) => (
@@ -359,8 +359,8 @@ export function EffectDetail({ spec }) {
       <Tabs
         preview={
           <>
-            <div className="stage stage-fx case" id="stage" ref={stage}>
-              <Scene stage={stage} say={spec.say} hint={spec.hint} plain />
+            <div className="stage stage-try stage-fx case" id="stage" ref={stage}>
+              <Scene stage={stage} say={spec.say} hint={spec.hint} big={spec.id === 'tilt'} />
             </div>
             <h3>Customize</h3>
             <div className="controls">

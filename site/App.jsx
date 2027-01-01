@@ -43,8 +43,8 @@ const useRoute = () => {
 /* ---- themes ---- */
 
 const THEMES = [
-  { id: 'light', name: 'Light', swatch: 'linear-gradient(135deg, #f8f6f1 50%, #f0441f 50%)' },
-  { id: 'dark', name: 'Dark', swatch: 'linear-gradient(135deg, #060607 50%, #f0441f 50%)' },
+  { id: 'light', name: 'Light', swatch: 'linear-gradient(135deg, #f5f5f7 50%, #b9777b 50%)' },
+  { id: 'dark', name: 'Dark', swatch: 'linear-gradient(135deg, #000000 50%, #d9a19c 50%)' },
 ];
 
 // only a theme picked with the switch is kept, so a visit that never touched it follows the default
@@ -78,6 +78,9 @@ function Themes({ theme, onChange }) {
 /* ---- the frame around the pages ---- */
 
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+
+// the cursor the site wears until another is picked: the chrome one, in rose
+const FIRST_PACK = 'rose';
 
 // the sidebar remembers in a cookie whether it was left folded
 const SIDEBAR_OPEN = !/(^|; )sidebar_state=false/.test(document.cookie);
@@ -121,7 +124,7 @@ const TRY = ['cursors/clay', 'cursors/pixel', 'effects/comet', 'effects/confetti
 function Trail() {
   const { pack } = useSite();
   const stage = useRef(null);
-  useCursorEffect(blob, {}, stage);
+  useCursorEffect(blob, { colors: ['#b9777b', '#d9a19c', '#f1d3cd'] }, stage);
   useAutoplay(stage, { pack, drawn: false });
   return <div className="case" ref={stage} />;
 }
@@ -130,7 +133,7 @@ function Preview({ family }) {
   if (family === 'effects') return <Trail />;
   return (
     <div className="case" data-family={family}>
-      {family === 'cursors' && ['chrome', 'clay', 'neon', 'gummy', 'pixel'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
+      {family === 'cursors' && ['rose', 'clay', 'neon', 'gummy', 'pixel'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
       {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={148} />)}
       {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={84} />)}
     </div>
@@ -193,7 +196,7 @@ const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail,
 
 export function App() {
   const route = useRoute();
-  const [pack, setPack] = useState('gummy'); // the cursor the site opens with
+  const [pack, setPack] = useState(FIRST_PACK); // the cursor the site opens with
   const [press, setPress] = useState(true);
   const [rude, setRude] = useState(true); // a click on nothing gets its answer from the first visit
   const [effect, setEffect] = useState(null); // the effect tried on the whole site, or null
@@ -211,16 +214,11 @@ export function App() {
       setPress,
       setRude,
       find,
-      wear: (name) => setPack((worn) => (worn === name ? 'chrome' : name)),
+      wear: (name) => setPack((worn) => (worn === name ? FIRST_PACK : name)),
       tryOn: (id) => setEffect((running) => (running === id ? null : id)),
     }),
     [pack, press, rude, theme, effect, find],
   );
-
-  // the site keeps its metal look under a cursor that is not a metal
-  useEffect(() => {
-    document.documentElement.dataset.metal = isMetal(pack) ? pack : 'chrome';
-  }, [pack]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -267,7 +265,7 @@ export function App() {
       {effect && <SiteEffect key={effect} id={effect} />}
       {/* the frame is the sidebar of shadcn/ui: the index on the left, folded to icons or open, and the page beside it */}
       <SidebarProvider defaultOpen={SIDEBAR_OPEN} style={{ '--sidebar-width': '15rem' }}>
-        <AppSidebar route={route} />
+        <AppSidebar route={route} pack={isMetal(pack) ? pack : FIRST_PACK} />
         <SidebarInset className="min-w-0">
           <header className="bar">
             <div className="bar-start">

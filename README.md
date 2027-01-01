@@ -125,7 +125,7 @@ import { Spinner } from 'opensuite/spinners';
   <Spinner design="eyes" size={18} /> Saving            // it takes the colour of the label
 </button>
 
-<Spinner design="orbit" size={64} accent="#f0441f" />   // a second colour on one detail: here, the moon
+<Spinner design="orbit" size={64} accent="#c08081" />   // a second colour on one detail: here, the moon
 ```
 
 A spinner takes the colour of the text around it and follows it when the theme changes; `color` sets another. `accent` colours the one detail that may differ, `speed` slows it down or hurries it, `label` is what a screen reader says. Where the system asks for less motion it goes at half speed. Without React, `spinner(element, { design: 'hourglass' })` returns `design()`, `size()`, `color()`, `accent()`, `speed()` and `stop()`. The spinners are drawn on a canvas and need nothing else.

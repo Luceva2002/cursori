@@ -322,7 +322,7 @@ export function Shelf({ title, note, href, more }) {
 
 /* ---- what is on a stage where a cursor is tried ---- */
 
-/** The square on a stage follows the mouse while it is held, and stays inside the stage. */
+/** The button to drag follows the mouse while it is held, and stays inside the stage. */
 function useDraggable(puck, stage) {
   useEffect(() => {
     const node = puck.current;
@@ -359,51 +359,40 @@ function useDraggable(puck, stage) {
   }, [puck, stage]);
 }
 
-/** The things every cursor and effect is tried on: two buttons, a card that leans and a square to drag. `plain` leaves the metal out of them. */
-export function Scene({ stage, say, hint, plain = false }) {
-  const puck = useRef(null);
+/**
+ * What a cursor or an effect is tried on: one button. A cursor page adds a second one to drag, since the open and the closed hand
+ * only show on something that can be moved. The button leans under the tilt (`big` gives it the room to show it) and carries a label
+ * for the label effect.
+ */
+export function Scene({ stage, say, hint, drag = false, big = false }) {
+  const handle = useRef(null);
   const [presses, setPresses] = useState(0);
-  useDraggable(puck, stage);
+  useDraggable(handle, stage);
   return (
-    <>
-      <div className="stage-copy">
-        <p>{say}</p>
-        <div className="row">
-          <button className={plain ? 'btn btn-ink' : 'btn btn-metal'} type="button" id="press" data-cursor-label="Press" onClick={() => setPresses(presses + 1)}>
-            {presses ? `Pressed ${presses}×` : 'Press me'}
-          </button>
-          <button className="btn" type="button" data-cursor-label="Hover">
-            Hover me
-          </button>
-        </div>
-        <p className="stage-hint">{hint}</p>
-      </div>
-      <div className={plain ? 'stage-things plain' : 'stage-things'}>
-        <div className="plate cursor-pointer" data-tilt="" data-cursor-label="Open" role="button" tabIndex={0}>
-          <div>
-            <b>A card</b>
-            <br />
-            <span>leans, locks, labels</span>
+    <div className="stage-copy">
+      <p>{say}</p>
+      <div className="row">
+        <button className={big ? 'btn btn-ink btn-big' : 'btn btn-ink'} type="button" id="press" data-tilt="" data-cursor-label="Press" onClick={() => setPresses(presses + 1)}>
+          {presses ? `Pressed ${presses}×` : 'Press me'}
+        </button>
+        {drag && (
+          <div className="btn btn-drag cursor-grab" id="puck" ref={handle} data-cursor-label="Drag">
+            Drag me
           </div>
-          <i />
-        </div>
-        <div className="puck cursor-grab" id="puck" ref={puck} data-cursor-label="Drag">
-          drag
-        </div>
+        )}
       </div>
-    </>
+      <p className="stage-hint">{hint}</p>
+    </div>
   );
 }
 
-export function Mini({ plain = false }) {
+/** The same button, small, on the card of an effect. */
+export function Mini() {
   return (
-    <div className={plain ? 'mini plain' : 'mini'}>
-      <button className={plain ? 'btn btn-ink' : 'btn btn-metal'} type="button" data-cursor-label="Press">
+    <div className="mini">
+      <button className="btn btn-ink" type="button" data-tilt="" data-cursor-label="Press">
         Button
       </button>
-      <div className="tile cursor-pointer" data-tilt="" data-cursor-label="Open">
-        <i />
-      </div>
     </div>
   );
 }

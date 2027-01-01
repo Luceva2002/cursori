@@ -25,7 +25,7 @@ const REPO = 'https://github.com/Luceva2002/opensuite';
  * It folds to a rail of icons (the button in the bar, its edge, or ⌘B / Ctrl B) and on a phone it is a sheet that slides in.
  * A family is one line that goes straight to its page: the components are found there, and in the search.
  */
-export function AppSidebar({ route }) {
+export function AppSidebar({ route, pack = 'rose' }) {
   const { setOpenMobile } = useSidebar();
   // a click with the mouse does not leave the link holding the focus: the ring is for who moves with the keyboard
   const go = (event) => {
@@ -40,7 +40,7 @@ export function AppSidebar({ route }) {
             <SidebarMenuButton size="lg" tooltip="opensuite" asChild>
               <a href="#" aria-label="opensuite, the whole library" onClick={go}>
                 <span className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-accent">
-                  <img className="size-5" src={picture('arrow', 'chrome')} alt="" />
+                  <img className="size-5" src={picture('arrow', pack)} alt="" />
                 </span>
                 <span className="mark">
                   open<b>suite</b>

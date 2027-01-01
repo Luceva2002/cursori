@@ -15,10 +15,10 @@
   --text: #1d1d1f;
   --muted: #6e6e73;
   /* the accent: what is switched on, and where a link leads. As a fill, and darker as the ink of a link */
-  --accent: #f0441f;
-  --accent-ink: #ffffff;
-  --accent-fill: linear-gradient(#f0441f, #f0441f);
-  --accent-text: #c4350f;
+  --accent: #b9777b;
+  --accent-ink: #2a1416;
+  --accent-fill: linear-gradient(#b9777b, #b9777b);
+  --accent-text: #9c5159;
   /* the cases: where a component is shown. The same surface as a tile, so a card is one piece */
   --case-bg: #ffffff;
   --case-raised: #f5f5f7;
@@ -26,9 +26,6 @@
   --case-text: #1d1d1f;
   --case-muted: #6e6e73;
   /* the card and the square a cursor is tried on */
-  --plate: linear-gradient(150deg, #ffffff, #f0f0f3 70%);
-  --plate-line: #e3e3e8;
-  --plate-shadow: 0 22px 44px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   --drop: rgba(0, 0, 0, 0.18);
   /* the chosen one of a few: a lighter key on a darker track */
   --key: #ffffff;
@@ -50,15 +47,12 @@
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   /* how things move: they leave fast and settle slowly */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  /* the metal of the chrome cursor: the buttons and the square on a stage are made of it */
-  --metal: linear-gradient(160deg, #ffffff 0%, #c9ced8 22%, #5c616d 46%, #eef1f6 60%, #8d93a1 80%, #f7f8fb 100%);
-  --metal-ink: #0a0b0e;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
   --bar: 52px;
   color-scheme: light;
 }
 
-/* Dark: the same rooms with the lights off. Black floor, tiles one step up, the same orange. */
+/* Dark: the same rooms with the lights off. Black floor, tiles one step up, the same antique rose, lighter. */
 :root[data-theme='dark'] {
   --bg: #000000;
   --panel: #141415;
@@ -67,15 +61,15 @@
   --hair: rgba(255, 255, 255, 0.1);
   --text: #f5f5f7;
   --muted: #8d8d93;
-  --accent-text: #ff6a45;
+  --accent: #d9a19c;
+  --accent-ink: #241012;
+  --accent-fill: linear-gradient(#d9a19c, #d9a19c);
+  --accent-text: #e0a8a3;
   --case-bg: #141415;
   --case-raised: #242426;
   --case-line: #2f2f32;
   --case-text: #f5f5f7;
   --case-muted: #8d8d93;
-  --plate: linear-gradient(150deg, #2a2a2d, #19191b 70%);
-  --plate-line: #343438;
-  --plate-shadow: 0 22px 44px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --drop: rgba(0, 0, 0, 0.5);
   --key: #5a5a5f;
   --key-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
@@ -84,23 +78,6 @@
   --code-key: #242426;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
-}
-
-:root[data-metal='gold'] {
-  --metal: linear-gradient(160deg, #fff6d6 0%, #f0c24b 22%, #7a4a08 46%, #ffe08a 60%, #c98f1c 80%, #fff3c4 100%);
-}
-
-:root[data-metal='black'] {
-  --metal: linear-gradient(160deg, #aab0bd 0%, #3a3e49 22%, #08080a 46%, #7b8190 60%, #1c1e24 80%, #9399a6 100%);
-  --metal-ink: #f2f3f6;
-}
-
-:root[data-metal='rose'] {
-  --metal: linear-gradient(160deg, #fff0ec 0%, #f0a9a4 22%, #7d3a44 46%, #ffd0c9 60%, #d88a8f 80%, #ffe9e4 100%);
-}
-
-:root[data-metal='holo'] {
-  --metal: linear-gradient(160deg, #b8fff0 0%, #8fa8ff 24%, #d77bff 46%, #ffb3d1 62%, #8cf5c8 82%, #c9d4ff 100%);
 }
 
 * {
@@ -706,6 +683,35 @@ h3 {
   touch-action: manipulation;
 }
 
+/* where a cursor or an effect is tried: the line, what to try it on, and room around for the cursor */
+.stage-try {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.stage-try .stage-copy {
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+}
+
+.stage-try .row {
+  justify-content: center;
+  /* what leans under the tilt leans in depth */
+  perspective: 700px;
+}
+
+.stage-try .btn.btn-big {
+  font-size: 22px;
+  padding: 34px 64px;
+  border-radius: var(--radius);
+}
+
+.stage-try .btn {
+  font-size: 16px;
+  padding: 16px 28px;
+}
+
 /* what a stage draws over itself (trails, rings, the cursor that moves by itself) stays inside it, under the bar and the search */
 .stage,
 .door .case {
@@ -753,16 +759,16 @@ h3 {
   transition: scale 0.25s var(--ease);
 }
 
-.btn-metal {
-  font-weight: 600;
-  background: var(--metal);
-  color: var(--metal-ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 8px 24px var(--drop);
-}
-
 .btn-ink {
   background: var(--case-text);
   color: var(--case-bg);
+}
+
+/* the one to drag: it follows the mouse while it is held */
+.btn-drag {
+  position: relative;
+  z-index: 2;
+  touch-action: none;
 }
 
 .btn:active {
@@ -771,74 +777,6 @@ h3 {
 
 .btn[aria-pressed='true'] {
   box-shadow: inset 0 0 0 1.5px var(--text);
-}
-
-.stage-things {
-  position: relative;
-  height: 100%;
-  min-height: 250px;
-}
-
-.plate {
-  position: absolute;
-  inset: 0 18% 26% 0;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--plate-line);
-  background: var(--plate);
-  box-shadow: var(--plate-shadow);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-decoration: none;
-}
-
-.plate b {
-  font: 600 22px/1.1 var(--display);
-  letter-spacing: -0.03em;
-}
-
-.plate span {
-  font: 400 13px/1.4 var(--body);
-  color: var(--muted);
-}
-
-.plate i {
-  align-self: flex-end;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--metal);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-}
-
-.puck {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 92px;
-  height: 92px;
-  border-radius: var(--radius);
-  background: var(--metal);
-  color: var(--metal-ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 16px 34px var(--drop);
-  display: grid;
-  place-items: center;
-  font: 600 13px/1 var(--body);
-  touch-action: none;
-  z-index: 2;
-}
-
-/* the same things without the metal, for the effects: flat, in the ink of the library */
-.plain .plate i {
-  background: var(--case-line);
-  box-shadow: none;
-}
-
-.plain .puck {
-  background: var(--raised);
-  color: var(--text);
-  box-shadow: 0 10px 24px var(--drop);
 }
 
 /* The stage of an effect answers for its own cursor, whatever the page around it does.
@@ -992,27 +930,6 @@ h3 {
 
 .card .mini .btn {
   padding: 12px 18px;
-}
-
-.card .mini .tile {
-  width: 84px;
-  height: 84px;
-  border-radius: var(--radius-m);
-  border: 1px solid var(--plate-line);
-  background: var(--plate);
-  display: grid;
-  place-items: center;
-}
-
-.card .mini .tile i {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--metal);
-}
-
-.card .mini.plain .tile i {
-  background: var(--case-line);
 }
 
 .card-foot {

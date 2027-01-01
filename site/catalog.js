@@ -56,7 +56,7 @@ export const CURSORS = [
     name: 'Chrome',
     say: 'Polished metal, seven states.',
     blurb: 'The system cursor, recast in chrome. An arrow, a pointing hand whose finger goes down in two steps, an open hand that closes on a drag, and an answer for clicks on nothing. Comes in five metals.',
-    hint: 'Hover the buttons, press one, drag the square.',
+    hint: 'Hover the first button and press it. Drag the second. Then click on nothing.',
   },
   ...SKINS.map(([id, name, say]) => ({
     id,
@@ -64,7 +64,7 @@ export const CURSORS = [
     name,
     say,
     blurb: `${say} The whole set of seven: an arrow, a pointing hand whose finger goes down in two steps, an open hand that closes on a drag, and an answer for clicks on nothing.`,
-    hint: 'Hover the buttons, press one, drag the square.',
+    hint: 'Hover the first button and press it. Drag the second. Then click on nothing.',
   })),
 ];
 
@@ -137,7 +137,7 @@ export const EFFECTS = [
     name: 'Spotlight',
     say: 'Light it up.',
     blurb: 'A pool of light follows the cursor and shows what is under it.',
-    hint: 'Move slowly over the grid and the card.',
+    hint: 'Move slowly over the words and the button.',
     options: [range('radius', 'Radius', 120, 400, 10, 240, 'How far the light reaches, in pixels.'), range('follow', 'Follow', 0.05, 0.5, 0.01, 0.18, 'How quickly the light catches up with the cursor.')],
   },
   {
@@ -147,7 +147,7 @@ export const EFFECTS = [
     name: 'Flashlight',
     say: 'Find the button.',
     blurb: 'The stage goes dark and the cursor is the only light: what it points at is all there is to see.',
-    hint: 'Look for the card and the square in the dark.',
+    hint: 'Look for the button in the dark.',
     options: [range('radius', 'Radius', 60, 320, 10, 150, 'How far the light reaches, in pixels.'), range('dark', 'Darkness', 0.4, 1, 0.02, 0.9, 'How dark the rest of the stage gets.')],
   },
   {
@@ -177,7 +177,7 @@ export const EFFECTS = [
     name: 'Target',
     say: 'Locks on.',
     blurb: 'Four corners travel with the cursor and lock onto whatever can be clicked, taking its size.',
-    hint: 'Go from one button to the other, then to the card.',
+    hint: 'Go to the button, then away from it.',
     options: [range('idle', 'Idle size', 16, 48, 2, 26, 'Side of the square around a free cursor, in pixels.'), range('gap', 'Gap', 0, 16, 1, 7, 'Space left around what it locks onto.'), range('arm', 'Corner', 6, 18, 1, 10, 'Length of each corner.')],
   },
   {
@@ -187,7 +187,7 @@ export const EFFECTS = [
     name: 'Label',
     say: 'It says what a click does.',
     blurb: 'Over anything that carries a data-cursor-label attribute, the cursor shows its words on a chrome tag.',
-    hint: 'Hover the button, the card and the square.',
+    hint: 'Hover the button.',
     options: [range('follow', 'Follow', 0.1, 0.6, 0.02, 0.3, 'How quickly the tag catches up with the cursor.')],
   },
   {
@@ -217,7 +217,7 @@ export const EFFECTS = [
     name: 'Crosshair',
     say: 'Measure everything.',
     blurb: 'Two hairlines cross the whole stage at the cursor, with its coordinates beside it, like a drawing tool.',
-    hint: 'Move to a corner of the card.',
+    hint: 'Move to a corner of the stage.',
     options: [range('gap', 'Gap', 0, 40, 2, 16, 'Clear space around the cursor, in pixels.')],
   },
   {
@@ -247,7 +247,7 @@ export const EFFECTS = [
     name: 'Sparks',
     say: 'Click anywhere.',
     blurb: 'Short strokes fly out of every click, like a pen flicked on paper.',
-    hint: 'Click the stage, the buttons, anything.',
+    hint: 'Click the stage, the button, anything.',
     options: [range('count', 'Strokes', 4, 16, 1, 8, 'How many strokes fly out.'), range('reach', 'Reach', 16, 80, 2, 36, 'How far they travel, in pixels.'), range('ms', 'Time', 250, 1000, 10, 520, 'How long the flight lasts, in milliseconds.')],
   },
   {
@@ -257,7 +257,7 @@ export const EFFECTS = [
     name: 'Ripple',
     say: 'Click anywhere.',
     blurb: 'Chrome rings spread from every click, one after the other, and thin out as they go.',
-    hint: 'Click the stage, the buttons, anything.',
+    hint: 'Click the stage, the button, anything.',
     options: [range('rings', 'Rings', 1, 5, 1, 3, 'How many rings a click sends out.'), range('size', 'Size', 80, 320, 10, 170, 'Width of a ring at its widest, in pixels.'), range('ms', 'Time', 400, 1600, 50, 900, 'How long a ring lasts, in milliseconds.')],
   },
   {
@@ -267,7 +267,7 @@ export const EFFECTS = [
     name: 'Confetti',
     say: 'Click to celebrate.',
     blurb: 'Every click throws a handful of paper that flutters down and fades.',
-    hint: 'Click the stage, the buttons, anything.',
+    hint: 'Click the stage, the button, anything.',
     options: [range('count', 'Pieces', 8, 80, 2, 30, 'How many pieces a click throws.'), range('power', 'Power', 3, 18, 1, 9, 'How hard they are thrown.'), range('gravity', 'Gravity', 0.05, 0.8, 0.05, 0.3, 'How fast they fall.')],
   },
   {
@@ -277,7 +277,7 @@ export const EFFECTS = [
     name: 'Magnet',
     say: 'Buttons come to you.',
     blurb: 'What can be clicked leans toward the cursor while it is over it, and springs back when it leaves.',
-    hint: 'Move around inside a button.',
+    hint: 'Move around inside the button.',
     options: [range('pull', 'Pull', 0.1, 0.8, 0.05, 0.35, 'Share of the distance from its middle that the button travels.'), range('max', 'Limit', 4, 40, 1, 16, 'The farthest it can go, in pixels.')],
   },
   {
@@ -285,9 +285,9 @@ export const EFFECTS = [
     component: 'Tilt',
     group: 'Hover',
     name: 'Tilt',
-    say: 'Cards lean in.',
+    say: 'It leans in.',
     blurb: 'What is marked with data-tilt leans under the cursor like a card on a fingertip: the side the cursor is on goes down.',
-    hint: 'Move around over the card.',
+    hint: 'Move around over the button.',
     options: [range('degrees', 'Degrees', 2, 24, 1, 10, 'How far it leans at its edge.'), range('lift', 'Lift', 1, 1.1, 0.01, 1.03, 'How much it grows while it leans.')],
   },
 ];

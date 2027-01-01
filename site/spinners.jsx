@@ -5,7 +5,7 @@ import { Check, Code, Empty, Head, More, PKG, Pager, Range, Shelf, Sources, Tabl
 
 const FAMILY = FAMILIES[3];
 // the accent of the site: the one detail of a spinner that may take a second colour is shown in it
-const ACCENT = '#f0441f';
+const ACCENT = '#c08081';
 
 const INKS = [
   ['ink', 'Ink'],
