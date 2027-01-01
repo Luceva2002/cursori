@@ -582,7 +582,7 @@ h3 {
 
 .doors {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -1304,6 +1304,75 @@ td:nth-child(2) {
 
 td:nth-child(2) {
   color: var(--muted);
+}
+
+/* ---- loading spinners ---- */
+
+/* a spinner is drawn in the colour of the text: on a case that is the ink of the case */
+.card .spin-cell {
+  min-height: 180px;
+  color: var(--case-text);
+  background: radial-gradient(120% 90% at 50% 0%, var(--case-raised) 0%, transparent 60%), var(--case-bg);
+}
+
+.stage.spin-stage,
+.sizes,
+.door .case {
+  color: var(--case-text);
+}
+
+.uses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.use {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  min-height: 150px;
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--case-text);
+}
+
+.use > span {
+  font: 400 11.5px/1 var(--mono);
+  color: var(--muted);
+}
+
+.use p,
+.use .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: auto 0;
+}
+
+.use .btn:disabled {
+  opacity: 1;
+}
+
+.use-card {
+  flex: 1;
+  align-self: stretch;
+  border: 1px dashed var(--case-line);
+  border-radius: var(--radius-s);
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+}
+
+.thumb canvas {
+  display: block;
+}
+
+.chip .thumb canvas {
+  scale: 0.72;
 }
 
 /* ---- voice orbs ---- */

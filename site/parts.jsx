@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import SPOTS from '../dist/packs.js';
+import { Spinner } from '../src/spinners/index.js';
 import { PACKS } from './catalog.js';
 
 /** The name the snippets import from. One place to change it when the library gets its name. */
@@ -265,7 +266,7 @@ const GLYPHS = {
   Hover: <rect x="4" y="6" width="12" height="8" rx="2" transform="rotate(-8 10 10)" />,
 };
 
-/** The small picture of a component: the arrow of a cursor, the kind of an effect, the orb itself. */
+/** The small picture of a component: the arrow of a cursor, the kind of an effect, the orb itself, the spinner as it turns. */
 export function Thumb({ family, id, group }) {
   return (
     <span className="thumb" data-family={family} data-id={id}>
@@ -276,6 +277,7 @@ export function Thumb({ family, id, group }) {
         </svg>
       )}
       {family === 'orbs' && <img src={orbPicture(id)} alt="" loading="lazy" />}
+      {family === 'spinners' && <Spinner design={id} size={24} aria-hidden="true" />}
     </span>
   );
 }

@@ -87,7 +87,7 @@ const DOTS = [[0, 0], [1, 0], [1, 1], [1, 2], [1, 3], [0, 3], [0, 2], [0, 1]];
  * The designs. Each draws one moment: `g` is a canvas context whose middle is 0,0 and whose sides are at -1 and 1,
  * `t` is the time in seconds, `c.ink` is the colour and `c.accent` the colour of the one detail that may differ.
  */
-export const designs = {
+export const spinnerDesigns = {
   /** A moon goes round its planet: behind it, then in front. */
   orbit(g, t, c) {
     const a = (t / 2.6) * TAU, rx = 0.82, ry = 0.25;
@@ -586,8 +586,8 @@ export const designs = {
   },
 };
 
-/** The names of the designs, in the order they are shown. */
-export const names = Object.keys(designs);
+/** The names of the designs. */
+export const spinnerNames = Object.keys(spinnerDesigns);
 
 // One clock for all of them.
 const live = new Set();
@@ -605,7 +605,7 @@ function wake() {
 }
 
 /** Stops the clock at `seconds` and draws every spinner there, for a picture or a film. `null` lets it run again. */
-export function setTime(seconds) {
+export function setSpinnerTime(seconds) {
   fixed = seconds;
   if (seconds === null) wake();
   else for (const one of live) one.draw(seconds);
@@ -631,7 +631,7 @@ export function spinner(target, options = {}) {
   const g = canvas.getContext('2d');
   const slow = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let design = designs[opt.design] ? opt.design : 'orbit';
+  let design = spinnerDesigns[opt.design] ? opt.design : 'orbit';
   let side = 0, ink = '', clock = 0, last = null, count = 0, seen = true;
 
   function measure() {
@@ -658,7 +658,7 @@ export function spinner(target, options = {}) {
       g.lineCap = g.lineJoin = 'round';
       g.lineWidth = W;
       g.fillStyle = g.strokeStyle = ink;
-      designs[design](g, clock, { ink, accent: opt.accent || ink });
+      spinnerDesigns[design](g, clock, { ink, accent: opt.accent || ink });
       g.restore();
     },
   };
@@ -679,7 +679,7 @@ export function spinner(target, options = {}) {
   };
   const handle = {
     canvas,
-    design: (name) => (name === undefined ? design : set('design', name, () => (design = designs[name] ? name : design))),
+    design: (name) => (name === undefined ? design : set('design', name, () => (design = spinnerDesigns[name] ? name : design))),
     size: (pixels) => set('size', pixels, measure),
     color: (value) => set('color', value || ''),
     accent: (value) => set('accent', value || ''),

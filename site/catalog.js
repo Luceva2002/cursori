@@ -329,11 +329,40 @@ export const ORB_STATES = [
   { id: 'speaking', when: 'The assistant is talking: it moves with every syllable' },
 ];
 
+/** The loading spinners: what each one draws. `accent` names the one detail that takes a second colour, where there is one. */
+export const SPINNERS = [
+  { id: 'eyes', name: 'Eyes', say: 'Someone is looking into it.', blurb: 'Two eyes look round the room while you wait, and blink once a lap.', accent: 'the pupils' },
+  { id: 'sprout', name: 'Sprout', say: 'It is growing.', blurb: 'A sprout comes out of the ground, opens two leaves, sways a little and goes back under to start again.', accent: 'the leaves' },
+  { id: 'hourglass', name: 'Hourglass', say: 'The oldest way to wait.', blurb: 'The sand runs down; when the top is empty the glass turns over.', accent: 'the sand' },
+  { id: 'orbit', name: 'Orbit', say: 'A moon on its round.', blurb: 'A moon goes round its planet, behind it and then in front, smaller when it is far.', accent: 'the moon' },
+  { id: 'puzzle', name: 'Puzzle', say: 'One tile at a time.', blurb: 'A sliding puzzle: eight tiles go round the one in the middle, which never moves.', accent: 'the tile in the middle' },
+  { id: 'cradle', name: 'Cradle', say: 'Click, clack.', blurb: "Newton's cradle: the ball at one end leaves, and the ball at the other end answers.", accent: 'the two balls that swing' },
+  { id: 'plane', name: 'Paper plane', say: 'On its way.', blurb: 'A paper plane flies a loop. The dashes it leaves behind stay where they are and fade.', accent: 'the plane' },
+  { id: 'tumble', name: 'Tumble', say: 'Rolling along.', blurb: 'A square rolls corner over corner: it tips slowly, lands, and rests before the next.' },
+  { id: 'phases', name: 'Phases', say: 'Give it a night.', blurb: 'The moon fills and empties. When it is dark, three stars come out.' },
+  { id: 'cup', name: 'Cup', say: 'Time for a sip.', blurb: 'A cup that is still hot, with puffs of steam climbing off it.' },
+  { id: 'snake', name: 'Snake', say: 'Eight bits of patience.', blurb: 'A pixel snake winds across a small board, after the one pixel it wants.', accent: 'the pixel it is after' },
+  { id: 'tally', name: 'Tally', say: 'Counting the wait.', blurb: 'Four strokes are drawn one by one, a fifth goes across them, and the count starts again.', accent: 'the fifth stroke' },
+  { id: 'goo', name: 'Goo', say: 'Sticky.', blurb: 'Three drops go round a bigger one, pulling away and never quite letting go.' },
+  { id: 'metronome', name: 'Metronome', say: 'Keeps the time.', blurb: 'A metronome swings, slow and even, with its weight on the arm.', accent: 'the weight' },
+  { id: 'gears', name: 'Gears', say: 'Something is working.', blurb: 'Two gears turn each other, teeth in teeth, the small one faster.', accent: 'the small gear' },
+  { id: 'scribble', name: 'Scribble', say: 'Thinking with a pen.', blurb: 'A pen scribbles a ring in two rounds, then rubs it out from where it began.' },
+  { id: 'knot', name: 'Knot', say: 'A line that chases itself.', blurb: 'A stroke runs along a three-leaf knot and never catches its own tail.', accent: 'the stroke' },
+  { id: 'drop', name: 'Drop', say: 'Drip.', blurb: 'A drop falls, and the water answers in three rings that widen and fade.', accent: 'the drop' },
+  { id: 'liquid', name: 'Liquid', say: 'Filling up.', blurb: 'A glass fills to the top, the water never quite still, and empties.', accent: 'the water' },
+  { id: 'helix', name: 'Helix', say: 'Two strands, turning.', blurb: 'Two strands of beads turn around each other, the near ones larger and brighter.', accent: 'one of the strands' },
+  { id: 'morph', name: 'Morph', say: 'One shape, then the next.', blurb: 'A circle becomes a square, a triangle, a pentagon and a circle again, turning all the while.' },
+  { id: 'braille', name: 'Braille', say: 'Straight from the terminal.', blurb: 'The spinner of a command line, drawn large: the eight dots of a braille letter light up in a round.' },
+  { id: 'wave', name: 'Pendulum wave', say: 'Out of step, then in.', blurb: 'Seven pendulums, each a little faster than the one before: they drift into waves and line up again every thirteen seconds.' },
+  { id: 'bounce', name: 'Bounce', say: 'Boing.', blurb: 'A ball bounces: it flattens when it lands and stretches when it is fast.', accent: 'the ball' },
+];
+
 /** The families of the library, in the order they are shown. A new family is one more entry here, a folder in src/ and a page in site/. */
 export const FAMILIES = [
   { id: 'cursors', name: 'Cursors', count: CURSORS.length, unit: 'sets, seven states each', say: 'Custom cursors in 25 materials, from chrome to clay, slime and pixels. Every one is a full set of seven states.' },
   { id: 'effects', name: 'Cursor effects', count: EFFECTS.length, unit: 'they work with any cursor', say: 'The cursor moves that good sites keep reinventing, rebuilt our way: trails, followers, lights, fields and clicks.' },
   { id: 'orbs', name: 'Voice orbs', count: ORBS.length, unit: 'designs, four states each', say: 'Balls of real stuff for voice assistants: glass, fur, jelly, light. Each one shows when it is idle, listening, thinking or speaking.' },
+  { id: 'spinners', name: 'Loading spinners', count: SPINNERS.length, unit: 'drawings, any size, any colour', say: 'Not one more ring that turns: an hourglass, a moon on its round, a pair of eyes. Small drawings that say wait, in the colour of your text.' },
 ];
 
 export const EFFECT_GROUPS = [...new Set(EFFECTS.map((spec) => spec.group))];
@@ -413,6 +442,7 @@ export const ITEMS = [
   ...CURSORS.map((spec) => entry('cursors', spec, 'Cursor')),
   ...EFFECTS.map((spec) => entry('effects', spec, spec.group)),
   ...ORBS.map((spec) => entry('orbs', spec, 'Voice orb')),
+  ...SPINNERS.map((spec) => entry('spinners', spec, 'Loading spinner')),
 ];
 
-export const LISTS = { cursors: CURSORS, effects: EFFECTS, orbs: ORBS };
+export const LISTS = { cursors: CURSORS, effects: EFFECTS, orbs: ORBS, spinners: SPINNERS };

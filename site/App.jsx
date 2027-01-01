@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Cursors } from '../src/cursors/index.js';
 import { comet, useCursorEffect } from '../src/effects/index.js';
-import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS } from './catalog.js';
+import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS, SPINNERS } from './catalog.js';
 import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
+import { SpinnerDetail, SpinnersPage, SpinnersShelf } from './spinners.jsx';
+import { Spinner } from '../src/spinners/index.js';
 
-/** Where an address leads. `#cursors/clay`, `#effects/ring`, `#orbs/glass`; a family alone is its gallery. */
+/** Where an address leads. `#cursors/clay`, `#effects/ring`, `#orbs/glass`, `#spinners/eyes`; a family alone is its gallery. */
 const read = (hash) => {
   const path = decodeURIComponent(hash.replace(/^#\/?/, ''));
   const [family, id] = path.split('/');
@@ -126,6 +128,7 @@ const START = `import '${PKG}/chrome.css';
 import { Cursors } from '${PKG}/cursors';
 import { RingCursor } from '${PKG}/effects';
 import { VoiceOrb } from '${PKG}/orbs';
+import { Spinner } from '${PKG}/spinners';
 
 export default function App() {
   return (
@@ -133,11 +136,12 @@ export default function App() {
       <Cursors pack="chrome" />
       <RingCursor />
       <VoiceOrb design="glass" state="listening" size={160} />
+      <Spinner design="hourglass" size={32} />
     </>
   );
 }`;
 
-const TRY = ['cursors/clay', 'cursors/pixel', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur'];
+const TRY = ['cursors/clay', 'cursors/pixel', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur', 'spinners/eyes', 'spinners/hourglass'];
 
 /** What a family looks like, alive, on its door. */
 function Trail() {
@@ -154,6 +158,7 @@ function Preview({ family }) {
     <div className="case">
       {family === 'cursors' && ['chrome', 'clay', 'neon', 'gummy', 'pixel'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
       {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={104} />)}
+      {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={72} />)}
     </div>
   );
 }
@@ -171,7 +176,7 @@ function Home() {
           The parts that make an interface <em>feel alive</em>.
         </h1>
         <p className="lede">
-          {CURSORS.length} custom cursors, {EFFECTS.length} cursor effects and {ORBS.length} voice orbs, with more families on the way. Every piece runs live on its page, has controls to tune it and the code to copy.
+          {CURSORS.length} custom cursors, {EFFECTS.length} cursor effects, {ORBS.length} voice orbs and {SPINNERS.length} loading spinners, with more families on the way. Every piece runs live on its page, has controls to tune it and the code to copy.
         </p>
         <Find big />
         <div className="chips">
@@ -206,12 +211,13 @@ function Home() {
       <CursorsShelf count={8} />
       <EffectsShelf ids={EFFECTS.slice(0, 6).map((spec) => spec.id)} />
       <OrbsShelf ids={['voxel', 'cloud', 'urchin', 'holo', 'buddy', 'beads', 'fur', 'glass']} />
+      <SpinnersShelf ids={SPINNERS.slice(0, 8).map((spec) => spec.id)} />
     </>
   );
 }
 
-const PAGES = { cursors: CursorsPage, effects: EffectsPage, orbs: OrbsPage };
-const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail };
+const PAGES = { cursors: CursorsPage, effects: EffectsPage, orbs: OrbsPage, spinners: SpinnersPage };
+const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail, spinners: SpinnerDetail };
 
 export function App() {
   const route = useRoute();
@@ -324,7 +330,7 @@ export function App() {
         <Side route={route} open={menu} onClose={() => setMenu(false)} />
         <div className="veil" data-open={menu} onClick={() => setMenu(false)} />
         <main>
-          {route.family && route.family !== 'orbs' && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Here a cursor moves by itself to show them, and taps still fire the click effects.</p>}
+          {(route.family === 'cursors' || route.family === 'effects') && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Here a cursor moves by itself to show them, and taps still fire the click effects.</p>}
           <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
           <footer className="foot">
             <span>

@@ -19,6 +19,10 @@
       "types": "./src/orbs/index.d.ts",
       "default": "./src/orbs/index.js"
     },
+    "./spinners": {
+      "types": "./src/spinners/index.d.ts",
+      "default": "./src/spinners/index.js"
+    },
     "./cursors.css": "./dist/cursors.css",
     "./*.css": "./dist/*.css"
   },
@@ -45,6 +49,8 @@
     "cursor effects",
     "voice assistant",
     "orb",
+    "loading spinner",
+    "loader",
     "three",
     "ui"
   ],

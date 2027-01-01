@@ -4,7 +4,7 @@ import { Lens, Thumb } from './parts.jsx';
 
 const FAMILY = Object.fromEntries(FAMILIES.map((family) => [family.id, family]));
 
-const STARTERS = ['cursors/chrome', 'cursors/clay', 'cursors/pixel', 'effects/ring', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur', 'orbs/buddy'];
+const STARTERS = ['cursors/chrome', 'cursors/clay', 'cursors/pixel', 'effects/ring', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur', 'orbs/buddy', 'spinners/eyes', 'spinners/hourglass', 'spinners/orbit'];
 
 /** What a search finds, best first: a name that begins with what was typed, then a name that holds it, then the rest. */
 const search = (typed) => {
@@ -91,7 +91,7 @@ export function Search({ start = '', onClose }) {
             ))}
           </div>
         ) : (
-          <p className="search-none">Nothing is called “{query}” yet. Try a material, such as clay or glass, or what it does, such as trail or click.</p>
+          <p className="search-none">Nothing is called “{query}” yet. Try a material, such as clay or glass, or what it does, such as trail, click or wait.</p>
         )}
         <div className="search-foot">
           <span>
