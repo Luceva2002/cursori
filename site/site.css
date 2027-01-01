@@ -238,13 +238,6 @@ a:hover > .door-copy .go b {
   font-weight: 650;
 }
 
-.version {
-  font: 400 12px/1 var(--body);
-  letter-spacing: 0;
-  color: var(--muted);
-  translate: 0 1px;
-}
-
 /* the families, in the middle of the bar */
 .top {
   display: flex;
@@ -1926,7 +1919,6 @@ td:nth-child(2) {
   }
 
   .top,
-  .version,
   .trying i,
   .bar .wearing {
     display: none;

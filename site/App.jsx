@@ -317,7 +317,6 @@ export function App() {
           <a className="mark" href="#" aria-label="opensuite, the whole library">
             open<b>suite</b>
           </a>
-          <span className="version">v0.3</span>
         </div>
         <Top route={route} />
         <div className="bar-end">
@@ -348,7 +347,7 @@ export function App() {
           <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
           <footer className="foot">
             <span>
-              open<b>suite</b> v0.3
+              open<b>suite</b>
             </span>
             <span>
               {ITEMS.length} components in {FAMILIES.length} families
