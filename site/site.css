@@ -271,38 +271,34 @@ a:hover > .door-copy .go b {
 }
 
 .themes {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  padding: 2px;
-  border-radius: var(--pill);
-  background: color-mix(in srgb, var(--text) 8%, transparent);
-}
-
-.themes button {
   appearance: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: 0;
-  background: none;
-  color: var(--muted);
-  font: 500 12px/1 var(--body);
-  padding: 8px 11px;
-  border-radius: var(--pill);
-  transition: color 0.25s;
-}
-
-/* the two words say it: no swatch beside them */
-.themes button i {
-  display: none;
-}
-
-.themes button:hover {
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
   color: var(--text);
+  transition: background 0.25s;
 }
 
-.themes button[aria-pressed='true'] {
-  color: var(--text);
-  background: var(--key);
-  box-shadow: var(--key-shadow);
+.themes:hover {
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+/* the sun or the moon turns in when the theme changes */
+.themes svg {
+  animation: turn-in 0.5s var(--ease);
+}
+
+@keyframes turn-in {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.6;
+  }
 }
 
 .wearing {

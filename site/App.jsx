@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { Cursors } from '../src/cursors/index.js';
 import { blob, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS, SPINNERS } from './catalog.js';
@@ -62,16 +63,14 @@ const firstTheme = () => {
   return THEMES.find((theme) => theme.id === (asked ?? kept))?.id ?? 'dark';
 };
 
+/** The switch between the two themes: one round key. It shows the theme the site is in, and a press goes to the other. */
 function Themes({ theme, onChange }) {
+  const other = theme === 'dark' ? 'light' : 'dark';
+  const Icon = theme === 'dark' ? Moon : Sun;
   return (
-    <div className="themes" role="group" aria-label="Theme">
-      {THEMES.map((item) => (
-        <button key={item.id} type="button" style={{ '--swatch': item.swatch }} aria-pressed={item.id === theme} aria-label={`${item.name} theme`} title={`${item.name} theme`} onClick={() => onChange(item.id)}>
-          <i />
-          <span>{item.name}</span>
-        </button>
-      ))}
-    </div>
+    <button className="themes" type="button" data-theme-now={theme} aria-label={`Switch to the ${other} theme`} title={`Switch to the ${other} theme`} onClick={() => onChange(other)}>
+      <Icon key={theme} size={16} strokeWidth={2} aria-hidden="true" />
+    </button>
   );
 }
 
@@ -118,7 +117,7 @@ export default function App() {
   );
 }`;
 
-const TRY = ['cursors/clay', 'cursors/pixel', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur', 'spinners/eyes', 'spinners/hourglass'];
+const TRY = ['cursors/gem', 'cursors/origami', 'effects/comet', 'effects/confetti', 'orbs/glass', 'orbs/fur', 'spinners/eyes', 'spinners/hourglass'];
 
 /** What a family looks like, alive, on its door. */
 function Trail() {
@@ -133,7 +132,7 @@ function Preview({ family }) {
   if (family === 'effects') return <Trail />;
   return (
     <div className="case" data-family={family}>
-      {family === 'cursors' && ['rose', 'clay', 'neon', 'gummy', 'pixel'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
+      {family === 'cursors' && ['rose', 'fur', 'gold', 'gem', 'holo'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
       {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={148} />)}
       {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={84} />)}
     </div>

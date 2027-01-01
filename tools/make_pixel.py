@@ -3,7 +3,9 @@
     python3 tools/make_pixel.py [sheet.png]
 
 Writes packs/pixel/*.png, packs/pixel/*@2x.png and packs/pixel/pack.json; with a path, also a sheet of the seven to look at.
-A map is drawn with:  # the outline   . the white   o the shade   (space) nothing.
+A map is drawn with:  # the outline   . the inside   (space) nothing.
+The inside is bevelled like a button of an old desktop: lit from the top left, in shade at the bottom right, so the cursor
+reads as a solid thing on a white page and on a black one.
 """
 import json, sys
 from pathlib import Path
@@ -11,7 +13,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 GRID = 20
-INK = {'#': (17, 17, 20, 255), '.': (255, 255, 255, 255), 'o': (201, 204, 213, 255)}
+OUTLINE, LIGHT, BODY, SHADE = (21, 21, 26, 255), (255, 255, 255, 255), (214, 217, 225, 255), (160, 166, 181, 255)
 
 # each: (map, column and row of the square that points, how far the map sits from the left and the top)
 ARROW = """
@@ -26,11 +28,11 @@ ARROW = """
 #.......#
 #........#
 #.........#
-#......o####
-#...#..o#
-#..# #..o#
-#.#  #..o#
-##    #..o#
+#.......####
+#...#...#
+#..# #...#
+#.#  #...#
+##    #...#
        #..#
         ##
 """
@@ -46,19 +48,19 @@ POINTER = """
     #..#..#..##
     #..#..#..#.#
  ## #..#..#..#.#
-#..##.........o#
-#...#.........o#
- #............o#
-  #...........o#
-  #...........o#
-   #.........oo#
-   #.........o#
-    #.......oo#
-    #ooooooooo#
+#..##..........#
+#...#..........#
+ #.............#
+  #............#
+  #............#
+   #...........#
+   #..........#
+    #.........#
+    #.........#
     ###########
 """
 
-# the finger on its way down: one step, then two
+# the finger .n its way d.wn: .ne step, then tw.
 PRESS_1 = POINTER.replace("     ##\n    #..#\n    #..#\n", "\n\n     ##\n", 1)
 PRESS_2 = POINTER.replace("     ##\n    #..#\n    #..#\n    #..#\n    #..#\n", "\n\n\n\n     ##\n", 1)
 
@@ -71,17 +73,17 @@ GRAB = """
    #..#..#..#..#
    #..#..#..#..#
  ###..#..#..#..#
-#..#..........o#
-#..#..........o#
-#.............o#
- #............o#
- #............o#
-  #...........o#
-  #..........oo#
-   #.........o#
-   #........oo#
-    #.......o#
-    #ooooooo#
+#..#...........#
+#..#...........#
+#..............#
+ #.............#
+ #.............#
+  #............#
+  #............#
+   #..........#
+   #..........#
+    #........#
+    #.......#
     #########
 """
 
@@ -95,16 +97,16 @@ GRABBING = """
     ## ## ## ##
    #..#..#..#..#
   ##..#..#..#..#
- #..#.........o#
- #..#.........o#
- #............o#
- #............o#
-  #...........o#
-  #..........oo#
-   #.........o#
-   #........oo#
-    #.......o#
-    #ooooooo#
+ #..#..........#
+ #..#..........#
+ #.............#
+ #.............#
+  #............#
+  #............#
+   #..........#
+   #..........#
+    #........#
+    #.......#
     #########
 """
 
@@ -118,16 +120,16 @@ RUDE = """
     ###..### ##
    #..#..#..#..#
   ##..#..#..#..#
- #..#.........o#
- #..#.........o#
- #............o#
- #............o#
-  #...........o#
-  #..........oo#
-   #.........o#
-   #........oo#
-    #.......o#
-    #ooooooo#
+ #..#..........#
+ #..#..........#
+ #.............#
+ #.............#
+  #............#
+  #............#
+   #..........#
+   #..........#
+    #........#
+    #.......#
     #########
 """
 
@@ -144,12 +146,22 @@ CURSORS = {
 
 def draw(text, shift):
     rows = text[1:].rstrip('\n').split('\n')
+    at = lambda x, y: rows[y][x] if 0 <= y < len(rows) and 0 <= x < len(rows[y]) else ' '
     image = Image.new('RGBA', (GRID, GRID), (0, 0, 0, 0))
     for y, row in enumerate(rows):
         for x, mark in enumerate(row):
-            if mark in INK:
-                assert x + shift[0] < GRID and y + shift[1] < GRID, 'the map does not fit the grid'
-                image.putpixel((x + shift[0], y + shift[1]), INK[mark])
+            if mark == ' ':
+                continue
+            assert x + shift[0] < GRID and y + shift[1] < GRID, 'the map does not fit the grid'
+            if mark == '#':
+                ink = OUTLINE
+            elif at(x - 1, y) != '.' or at(x, y - 1) != '.':
+                ink = LIGHT  # the edges that face the light
+            elif at(x + 1, y) != '.' or at(x, y + 1) != '.':
+                ink = SHADE  # the edges that turn away from it
+            else:
+                ink = BODY
+            image.putpixel((x + shift[0], y + shift[1]), ink)
     return image
 
 
