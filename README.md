@@ -8,9 +8,7 @@ An open React component library that grows one family at a time. Today it holds 
 
 The gallery is made to find things fast: a search over every component (`⌘K`, `Ctrl K` or `/`), a filter on each family, the previous and the next component one arrow key away, and a light and a dark theme.
 
-![The gallery: the search, a door to each of the four families with a live preview](docs/site.jpg)
-
-![The search over every component, and the gallery in its light and its dark theme](docs/themes.jpg)
+![The gallery: the index on the left, the search, and a tile for each of the four families with the thing itself on it](docs/site.jpg)
 
 ```jsx
 import 'opensuite/chrome.css';
@@ -46,8 +44,6 @@ export default function App() {
 
 Click the animation for the full video, with sound.
 
-![The twenty-four cursors after chrome, four states each](docs/cursors.jpg)
-
 Every cursor is a set of seven states: `arrow`, `pointer`, `press-1`, `press-2`, `grab`, `grabbing`, `rude`.
 
 - Chrome, in five metals: `chrome`, `gold`, `black`, `rose`, `holo`.
@@ -72,7 +68,7 @@ Without React, `cursors('clay', { rude: true })` does the same and returns `set(
 
 ## Cursor effects
 
-![Effect cards from the gallery: ghost trail, pixel trail, comet, stardust, bubbles, text trail](docs/effects.jpg)
+![The page of the cursor effects in the gallery: flashlight, invert, text trail, blob, compass, target, dot grid and bubbles, each one live on its card](docs/effects.jpg)
 
 - Trails: `GhostTrail`, `PixelTrail`, `CometTrail`, `StardustTrail`, `BubbleTrail`, `TextTrail`.
 - Light: `Spotlight`, `Flashlight`.
@@ -112,8 +108,6 @@ import { VoiceOrb } from 'opensuite/orbs';
 
 With neither `level` nor `mic` the orb makes up a voice. It works at any size, down to a line of text. Without React, `voiceOrb(element, { design: 'fur' })` returns `state()`, `level()`, `design()`, `size()`, `poke()` and `stop()`. The orbs are drawn with three.js, which the other families never load.
 
-![The page of the voice orbs in the gallery](docs/orbs-page.jpg)
-
 ## Loading spinners
 
 ![The twenty-four loading spinners, all turning at once](docs/spinners.gif)
@@ -136,13 +130,11 @@ import { Spinner } from 'opensuite/spinners';
 
 A spinner takes the colour of the text around it and follows it when the theme changes; `color` sets another. `accent` colours the one detail that may differ, `speed` slows it down or hurries it, `label` is what a screen reader says. Where the system asks for less motion it goes at half speed. Without React, `spinner(element, { design: 'hourglass' })` returns `design()`, `size()`, `color()`, `accent()`, `speed()` and `stop()`. The spinners are drawn on a canvas and need nothing else.
 
-![The page of a loading spinner in the gallery: where it goes, its sizes, its controls and the code](docs/spinners-page.jpg)
-
 ## How it is laid out
 
 - `src/cursors`, `src/effects`, `src/orbs`, `src/spinners`: one folder per family, each with its React components, the plain scripts under them and an `index.js`. A new family is one more folder.
 - `packs/` holds the drawings of the cursors, `dist/` their stylesheets.
-- `site/` is the gallery, in React: `catalog.js` lists what the library holds and the pages are drawn from it.
+- `site/` is the gallery, in React: `catalog.js` lists what the library holds and the pages are drawn from it. Its sidebar is the [shadcn/ui](https://ui.shadcn.com) Sidebar (`site/components/ui`, styled by Tailwind in `site/shadcn.css`); the library itself needs neither.
 
 ## Working on it
 
@@ -153,4 +145,4 @@ A spinner takes the colour of the text around it and follows it when the theme c
 - `node tools/film-spinners.mjs <frames folder>` films the loading spinners on one sheet, frame by frame; the command that turns the frames into `docs/spinners.gif` is at the top of the file.
 - `node tools/film.mjs <frames folder>` films the built site frame by frame; `ffmpeg -framerate 30 -i %04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p out.mp4` puts the frames together.
 
-The code is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The twenty-four cursors after chrome were drawn with an image generator, from the poses of the chrome set. The voice orbs and the loading spinners are code alone.
+The code of the library is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The twenty-four cursors after chrome were drawn with an image generator, from the poses of the chrome set. The voice orbs and the loading spinners are code alone.
