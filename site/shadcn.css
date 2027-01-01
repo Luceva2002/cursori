@@ -1,0 +1,79 @@
+/* Tailwind, for the shadcn/ui components that frame the gallery: the sidebar, and the sheet, tooltip and button it is made of.
+   The gallery itself is plain CSS (site.css), and it stays in charge: Tailwind is kept in layers, which plain rules always beat,
+   it brings no reset of its own, and it writes utilities only for the classes found in the files named below. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tw-animate-css';
+@source './components';
+@source './sidebar.jsx';
+
+/* the dark theme of the gallery is an attribute on the page, not a class */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* the colours shadcn asks for, answered with the ones of the gallery, so the sidebar changes theme with everything else */
+@theme inline {
+  --font-sans: var(--sans);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--text);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--raised);
+  --color-accent-foreground: var(--text);
+  --color-destructive: #e5484d;
+  --color-border: var(--hair);
+  --color-input: var(--line);
+  --color-ring: var(--accent);
+  --color-sidebar: var(--panel);
+  --color-sidebar-foreground: var(--text);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: var(--raised);
+  --color-sidebar-accent-foreground: var(--text);
+  --color-sidebar-border: var(--hair);
+  --color-sidebar-ring: var(--accent);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+
+/* the part of Tailwind's reset that the shadcn components count on, only inside them */
+@layer base {
+  :where([data-slot^='sidebar'], [data-slot^='sheet'], [data-slot^='tooltip']),
+  :where([data-slot^='sidebar'], [data-slot^='sheet'], [data-slot^='tooltip']) *,
+  :where([data-slot^='sidebar'], [data-slot^='sheet'], [data-slot^='tooltip']) ::before,
+  :where([data-slot^='sidebar'], [data-slot^='sheet'], [data-slot^='tooltip']) ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  :where([data-slot^='sidebar'], [data-slot^='sheet']) :where(ul, ol) {
+    list-style: none;
+  }
+
+  :where([data-slot^='sidebar'], [data-slot^='sheet']) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where([data-slot^='sidebar'], [data-slot^='sheet']) :where(button),
+  :where(button[data-slot^='sidebar']) {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  :where([data-slot^='sidebar'], [data-slot^='sheet']) :where(svg, img) {
+    display: block;
+  }
+}

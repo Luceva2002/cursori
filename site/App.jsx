@@ -6,6 +6,8 @@ import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, use
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
+import { AppSidebar } from './sidebar.jsx';
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { SpinnerDetail, SpinnersPage, SpinnersShelf } from './spinners.jsx';
 import { Spinner } from '../src/spinners/index.js';
 
@@ -77,6 +79,9 @@ function Themes({ theme, onChange }) {
 
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
 
+// the sidebar remembers in a cookie whether it was left folded
+const SIDEBAR_OPEN = !/(^|; )sidebar_state=false/.test(document.cookie);
+
 function Find({ big }) {
   const { find } = useSite();
   return (
@@ -88,50 +93,6 @@ function Find({ big }) {
       </span>
       <kbd>{MAC ? '⌘K' : 'Ctrl K'}</kbd>
     </button>
-  );
-}
-
-function Side({ route, open, onClose }) {
-  const here = route.spec ? `${route.family}/${route.spec.id}` : route.family ?? '';
-  // a click with the mouse does not leave the link holding the focus: the ring is for who moves with the keyboard
-  const leave = (event) => {
-    const link = event.target.closest('a');
-    if (!link) return;
-    if (event.detail > 0) link.blur();
-    onClose();
-  };
-  return (
-    <nav className="side" aria-label="The library" data-open={open} onClick={leave}>
-      <ul>
-        <li>
-          <a href="#" aria-current={here === '' ? 'page' : undefined}>
-            Overview
-          </a>
-        </li>
-        {/* a family is one line that goes straight to its page: the components are found there, and in the search */}
-        {FAMILIES.map((family) => (
-          <li key={family.id} className="family">
-            <a href={`#${family.id}`} aria-current={here === family.id ? 'page' : route.family === family.id ? 'true' : undefined}>
-              {family.name}
-              <span>{family.count}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-/** The families, in the bar of a wide screen. On a phone they are in the drawer. */
-function Top({ route }) {
-  return (
-    <nav className="top" aria-label="Families">
-      {FAMILIES.map((family) => (
-        <a key={family.id} href={`#${family.id}`} aria-current={route.family === family.id ? (route.spec ? 'true' : 'page') : undefined} onClick={(event) => event.detail > 0 && event.currentTarget.blur()}>
-          {family.name}
-        </a>
-      ))}
-    </nav>
   );
 }
 
@@ -238,7 +199,6 @@ export function App() {
   const [effect, setEffect] = useState(null); // the effect tried on the whole site, or null
   const [theme, setTheme] = useState(firstTheme);
   const [finding, setFinding] = useState(null); // what the search opens with, or null while it is closed
-  const [menu, setMenu] = useState(false);
   const find = useCallback((query = '') => setFinding(query), []);
   const site = useMemo(
     () => ({
@@ -278,7 +238,6 @@ export function App() {
   useEffect(() => {
     const family = FAMILIES.find((item) => item.id === route.family);
     document.title = route.spec ? `${route.spec.name} · ${family.name} · opensuite` : family ? `${family.name} · opensuite` : 'opensuite · open React components';
-    setMenu(false);
   }, [route]);
 
   // the search is one key away from anywhere: ⌘K or Ctrl K, or a slash when nothing is being typed
@@ -290,7 +249,6 @@ export function App() {
         setFinding((now) => (now == null ? '' : null));
       }
       if (event.key === 'Escape') {
-        setMenu(false);
         // Esc turns off the effect tried on the whole site, unless it is closing the search
         if (!document.querySelector('.search')) setEffect(null);
       }
@@ -307,58 +265,55 @@ export function App() {
     <Site.Provider value={site}>
       <Cursors pack={pack} press={press} rude={rude} />
       {effect && <SiteEffect key={effect} id={effect} />}
-      <header className="bar">
-        <div className="bar-start">
-          <button className="menu" type="button" aria-label="Index of the library" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-              <path d="M3 6h12M3 12h12" />
-            </svg>
-          </button>
-          <a className="mark" href="#" aria-label="opensuite, the whole library">
-            open<b>suite</b>
-          </a>
-        </div>
-        <Top route={route} />
-        <div className="bar-end">
-          {/* a cursor worn on the whole site shows here, with the way back to its page */}
-          {/* an effect tried on the whole site shows here, with the way to turn it off */}
-          {tried && (
-            <button className="trying" type="button" title="Turn the effect off (Esc)" aria-label={`${tried.name} is running on the whole site: turn it off`} onClick={() => setEffect(null)}>
-              <i>Effect</i>
-              <span>{tried.name}</span>
-              <b aria-hidden="true">×</b>
-            </button>
-          )}
-          {worn && (
-            <a className="wearing" href={`#cursors/${worn.id}`} title="The cursor this site is wearing">
-              <img src={picture('arrow', pack)} alt="" />
-              <span>{worn.name}</span>
-            </a>
-          )}
-          <Find />
-          <Themes theme={theme} onChange={pickTheme} />
-        </div>
-      </header>
-      <div className="shell">
-        <Side route={route} open={menu} onClose={() => setMenu(false)} />
-        <div className="veil" data-open={menu} onClick={() => setMenu(false)} />
-        <main>
-          {(route.family === 'cursors' || route.family === 'effects') && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Here a cursor moves by itself to show them, and taps still fire the click effects.</p>}
-          <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
-          <footer className="foot">
-            <span>
-              open<b>suite</b>
-            </span>
-            <span>
-              {ITEMS.length} components in {FAMILIES.length} families
-            </span>
-            <span>React, and a plain script under every piece</span>
-            <a href="#" onClick={() => window.scrollTo(0, 0)}>
-              Back to the top ↑
-            </a>
-          </footer>
-        </main>
-      </div>
+      {/* the frame is the sidebar of shadcn/ui: the index on the left, folded to icons or open, and the page beside it */}
+      <SidebarProvider defaultOpen={SIDEBAR_OPEN} style={{ '--sidebar-width': '15rem' }}>
+        <AppSidebar route={route} />
+        <SidebarInset className="min-w-0">
+          <header className="bar">
+            <div className="bar-start">
+              <SidebarTrigger title="Fold or open the index (⌘B, Ctrl B)" />
+              <a className="mark" href="#" aria-label="opensuite, the whole library">
+                open<b>suite</b>
+              </a>
+            </div>
+            <div className="bar-end">
+              {/* an effect tried on the whole site shows here, with the way to turn it off */}
+              {tried && (
+                <button className="trying" type="button" title="Turn the effect off (Esc)" aria-label={`${tried.name} is running on the whole site: turn it off`} onClick={() => setEffect(null)}>
+                  <i>Effect</i>
+                  <span>{tried.name}</span>
+                  <b aria-hidden="true">×</b>
+                </button>
+              )}
+              {/* a cursor worn on the whole site shows here, with the way back to its page */}
+              {worn && (
+                <a className="wearing" href={`#cursors/${worn.id}`} title="The cursor this site is wearing">
+                  <img src={picture('arrow', pack)} alt="" />
+                  <span>{worn.name}</span>
+                </a>
+              )}
+              <Find />
+              <Themes theme={theme} onChange={pickTheme} />
+            </div>
+          </header>
+          <div className="page">
+            {(route.family === 'cursors' || route.family === 'effects') && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Here a cursor moves by itself to show them, and taps still fire the click effects.</p>}
+            <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
+            <footer className="foot">
+              <span>
+                open<b>suite</b>
+              </span>
+              <span>
+                {ITEMS.length} components in {FAMILIES.length} families
+              </span>
+              <span>React, and a plain script under every piece</span>
+              <a href="#" onClick={() => window.scrollTo(0, 0)}>
+                Back to the top ↑
+              </a>
+            </footer>
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
       {finding != null && <Search start={finding} onClose={() => setFinding(null)} />}
     </Site.Provider>
   );

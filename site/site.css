@@ -207,12 +207,12 @@ a:hover > .door-copy .go b {
   position: sticky;
   top: 0;
   z-index: 20;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 20px;
   height: var(--bar);
-  padding: 0 22px;
+  padding: 0 28px 0 18px;
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--hair);
@@ -236,33 +236,6 @@ a:hover > .door-copy .go b {
 /* one word in two weights */
 .mark b {
   font-weight: 650;
-}
-
-/* the families, in the middle of the bar */
-.top {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.top a {
-  padding: 8px 14px;
-  border-radius: var(--pill);
-  font: 400 13px/1 var(--body);
-  letter-spacing: -0.005em;
-  text-decoration: none;
-  white-space: nowrap;
-  color: color-mix(in srgb, var(--text) 72%, transparent);
-  transition: color 0.25s;
-}
-
-.top a:hover,
-.top a[aria-current] {
-  color: var(--text);
-}
-
-.top a[aria-current] {
-  font-weight: 600;
 }
 
 .find {
@@ -409,75 +382,23 @@ a:hover > .door-copy .go b {
   font: 600 13px/1 var(--body);
 }
 
-.menu {
-  display: none;
-  appearance: none;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  margin-left: -8px;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--text);
-  place-items: center;
-  padding: 0;
-}
+/* ---- the page ---- */
 
-/* ---- shell and index ---- */
-
-.shell {
-  max-width: 1256px;
-  margin: 0 auto;
-}
-
-/* the index: on a wide screen the bar carries it, so this one is only the drawer of a phone */
-.side {
-  display: none;
-}
-
-.side ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.side a {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+/* The index is the sidebar of shadcn/ui (sidebar.jsx, styled by shadcn.css): the page is what is beside it. */
+.page {
   width: 100%;
-  padding: 13px 4px;
-  border-bottom: 1px solid var(--hair);
-  color: var(--text);
-  text-decoration: none;
-  font: 600 24px/1.2 var(--display);
-  letter-spacing: -0.03em;
-}
-
-.side a[aria-current] {
-  color: var(--accent-text);
-}
-
-.side .family span {
-  font: 400 13px/1 var(--body);
-  letter-spacing: 0;
-  color: var(--muted);
-  margin-left: auto;
-}
-
-.veil {
-  display: none;
-}
-
-main {
+  max-width: 1256px;
   min-width: 0;
+  margin: 0 auto;
   padding: 0 28px 72px;
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+/* on a wide screen the name is in the sidebar: the bar carries it only on a phone, where the sidebar is a sheet */
+.bar .mark {
+  display: none;
 }
 
 /* ---- page heads ---- */
@@ -726,7 +647,7 @@ h3 {
 }
 
 /* the tile is pointed at: what it shows comes a little closer */
-@media (hover: hover) and (min-width: 1081px) {
+@media (hover: hover) and (min-width: 1341px) {
   .door:hover .case {
     scale: 1.04;
   }
@@ -1871,7 +1792,7 @@ td:nth-child(2) {
   .door,
   .shelf,
   .grid > .card,
-  main > .code {
+  .page > .code {
     animation: rise linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 42%;
@@ -1880,7 +1801,7 @@ td:nth-child(2) {
 
 /* ---- narrower screens ---- */
 
-@media (max-width: 1120px) {
+@media (max-width: 900px) {
   .bar .find span,
   .bar .find kbd,
   .wearing span {
@@ -1899,7 +1820,8 @@ td:nth-child(2) {
 }
 
 /* a narrower tile: the orbs and the spinners, which have a size of their own, step back to fit in it */
-@media (max-width: 1080px) {
+@media (max-width: 1340px) {
+  .door .case[data-family='cursors'],
   .door .case[data-family='orbs'],
   .door .case[data-family='spinners'] {
     overflow: visible;
@@ -1909,16 +1831,10 @@ td:nth-child(2) {
 
 @media (max-width: 860px) {
   .bar {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: 0 16px;
+    padding: 0 16px 0 10px;
     gap: 8px;
   }
 
-  .menu {
-    display: grid;
-  }
-
-  .top,
   .trying i,
   .bar .wearing {
     display: none;
@@ -1928,40 +1844,7 @@ td:nth-child(2) {
     max-width: 7ch;
   }
 
-  /* the index becomes a drawer */
-  .side {
-    display: block;
-    position: fixed;
-    z-index: 40;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(340px, 88vw);
-    /* as tall as the screen, whatever the list holds, so the rest of it is reached by scrolling */
-    height: 100dvh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 64px 24px 40px;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: saturate(180%) blur(30px);
-    translate: -102% 0;
-    transition: translate 0.5s var(--ease);
-  }
-
-  .side[data-open='true'] {
-    translate: 0 0;
-  }
-
-  .veil[data-open='true'] {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    background: color-mix(in srgb, var(--bg) 50%, transparent);
-    animation: fade 0.3s both;
-  }
-
-  main {
+  .page {
     padding: 0 16px 48px;
     gap: 18px;
   }
@@ -2067,6 +1950,13 @@ td:nth-child(2) {
 
   .search-foot span:not(:last-child) {
     display: none;
+  }
+}
+
+/* where the sidebar is a sheet (shadcn folds it there), the bar carries the name */
+@media (max-width: 767px) {
+  .bar .mark {
+    display: block;
   }
 }
 
