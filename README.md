@@ -1,6 +1,6 @@
 # opensuite
 
-![opensuite, open React components: the name beside five voice orbs and five custom cursors](docs/cover.jpg)
+![opensuite, open React components: the name and a row of loading spinners beside five voice orbs and five custom cursors](docs/cover.jpg)
 
 **Live gallery: [openswite.vercel.app](https://openswite.vercel.app)**
 
