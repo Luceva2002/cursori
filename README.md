@@ -141,8 +141,9 @@ A spinner takes the colour of the text around it and follows it when the theme c
 - `npm run dev` runs the gallery, `npm run build` writes it to `build/`.
 - `npm run packs` writes the stylesheets in `dist/` from `packs/`.
 - `python3 tools/make_packs.py <folder with the chrome drawings>` builds the other metals from the chrome one.
+- `python3 tools/make_pixel.py` draws the pixel cursors from the maps of squares written in the file.
 - `python3 tools/make_skins.py <name> <sheet.png>` cuts a sheet of six cursors (arrow, pointer, pressed / open hand, closed hand, rude) into a new cursor, and measures where each one points.
 - `node tools/film-spinners.mjs <frames folder>` films the loading spinners on one sheet, frame by frame; the command that turns the frames into `docs/spinners.gif` is at the top of the file.
 - `node tools/film.mjs <frames folder>` films the built site frame by frame; `ffmpeg -framerate 30 -i %04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p out.mp4` puts the frames together.
 
-The code of the library is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The twenty-four cursors after chrome were drawn with an image generator, from the poses of the chrome set. The voice orbs and the loading spinners are code alone.
+The code of the library is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The cursors after chrome were drawn with an image generator, from the poses of the chrome set, except the pixel ones, which are drawn square by square in code. The voice orbs and the loading spinners are code alone.
