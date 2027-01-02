@@ -1,15 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Spinner } from '../src/spinners/index.js';
 import { FAMILIES, SPINNERS } from './catalog.js';
-import { Check, Code, Empty, Head, More, PKG, Pager, Range, Shelf, Sources, Table, Tabs, Toolbar, matches } from './parts.jsx';
+import { Check, Code, Empty, Head, More, PKG, Pager, Range, Shelf, Sources, Table, Tabs, Toolbar, matches, useRose } from './parts.jsx';
 
 const FAMILY = FAMILIES[3];
-// the accent of the site: the one detail of a spinner that may take a second colour is shown in it
-const ACCENT = '#c08081';
 
 const INKS = [
-  ['ink', 'Ink'],
   ['accent', 'Accent'],
+  ['ink', 'Ink'],
 ];
 
 function Inks({ ink, onChange }) {
@@ -26,11 +24,13 @@ function Inks({ ink, onChange }) {
 
 /* ---- cards ---- */
 
-export function SpinnerCard({ spec, ink = 'ink' }) {
+/** A spinner on its card. The one detail that may take a second colour wears the rose of the site, unless `ink` asks for one colour. */
+export function SpinnerCard({ spec, ink = 'accent' }) {
+  const rose = useRose();
   return (
     <article className="card card-spin">
       <div className="stage spin-cell case">
-        <Spinner design={spec.id} size={92} accent={ink === 'accent' ? ACCENT : ''} />
+        <Spinner design={spec.id} size={92} accent={ink === 'accent' ? rose : ''} />
       </div>
       <div className="card-foot">
         <a href={`#spinners/${spec.id}`}>{spec.name}</a>
@@ -56,7 +56,7 @@ export function SpinnersShelf({ ids }) {
 /* ---- the family ---- */
 
 export function SpinnersPage() {
-  const [ink, setInk] = useState('ink');
+  const [ink, setInk] = useState('accent');
   const [query, setQuery] = useState('');
   const shown = useMemo(() => SPINNERS.filter((spec) => matches(spec, query)), [query]);
   return (
@@ -89,7 +89,7 @@ export function SpinnersPage() {
 /* ---- one spinner ---- */
 
 const spinnerUsage = (design, size, speed, accent) => {
-  const extra = [speed !== 1 && `speed={${speed}}`, accent && `accent="${ACCENT}"`].filter(Boolean).join(' ');
+  const extra = [speed !== 1 && `speed={${speed}}`, accent && `accent="${accent}"`].filter(Boolean).join(' ');
   return `import { Spinner } from '${PKG}/spinners';
 
 <Spinner design="${design}" size={${size}}${extra ? ` ${extra}` : ''} />
@@ -112,8 +112,9 @@ const SPEED = { key: 'speed', label: 'Speed', min: 0.25, max: 2, step: 0.05 };
 export function SpinnerDetail({ spec }) {
   const [size, setSize] = useState(200);
   const [speed, setSpeed] = useState(1);
-  const [accent, setAccent] = useState(false);
-  const second = accent ? ACCENT : '';
+  const rose = useRose();
+  const [accent, setAccent] = useState(true); // the detail opens in the rose of the site
+  const second = accent ? rose : '';
   return (
     <>
       <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} aside={<Pager family="spinners" list={SPINNERS} spec={spec} />} />
@@ -167,7 +168,7 @@ export function SpinnerDetail({ spec }) {
               <Check id="opt-accent" label="A second colour on its detail" checked={accent} onChange={setAccent} />
             </div>
             <h3>Usage</h3>
-            <Code text={spinnerUsage(spec.id, size, speed, accent)} />
+            <Code text={spinnerUsage(spec.id, size, speed, second)} />
             <h3>Props</h3>
             <Table
               head={['Prop', 'Default', 'What it does']}

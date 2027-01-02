@@ -3,7 +3,7 @@ import { Moon, Sun } from 'lucide-react';
 import { Cursors } from '../src/cursors/index.js';
 import { blob, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS, SPINNERS } from './catalog.js';
-import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
+import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite, useRose } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
@@ -129,12 +129,13 @@ function Trail() {
 }
 
 function Preview({ family }) {
+  const rose = useRose();
   if (family === 'effects') return <Trail />;
   return (
     <div className="case" data-family={family}>
       {family === 'cursors' && ['rose', 'fur', 'gold', 'gem', 'holo'].map((id) => <img key={id} src={picture('arrow', id)} alt="" />)}
       {family === 'orbs' && ['glass', 'fur', 'buddy'].map((id, index) => <Orb key={id} design={id} state={['idle', 'speaking', 'listening'][index]} size={148} />)}
-      {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={84} />)}
+      {family === 'spinners' && ['eyes', 'hourglass', 'orbit', 'sprout'].map((id) => <Spinner key={id} design={id} size={84} accent={rose} />)}
     </div>
   );
 }
