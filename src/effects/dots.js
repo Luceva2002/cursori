@@ -2,7 +2,7 @@ import { sheet, stage } from './shared.js';
 
 /** Dot grid: a field of dots that swell, light up and step aside wherever the cursor passes. */
 export function dots(root, { gap = 24, radius = 130, hue = 265, spread = 90, push = 9 } = {}) {
-  const s = stage(root);
+  const s = stage(root, { under: true });
   const { paint, size } = sheet(s);
   let aim = null;
   let x = 0;

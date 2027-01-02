@@ -2,7 +2,7 @@ import { sheet, stage } from './shared.js';
 
 /** Compass: a field of needles that all turn to point at the cursor, brighter the nearer they are. */
 export function compass(root, { gap = 34, length = 16, hue = 160, radius = 260 } = {}) {
-  const s = stage(root);
+  const s = stage(root, { under: true });
   const { paint, size } = sheet(s);
   let aim = null;
   let x = 0;

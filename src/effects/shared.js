@@ -7,14 +7,17 @@ export const CLICKABLE = 'a[href], button, summary, [role="button"], .cursor-poi
 /**
  * A see-through layer over `root` where an effect draws, with the pointer measured from its corner.
  * `root` is an element, or the whole page when left out. Everything it hands out is taken back by `stop`.
+ * With `under`, the layer lies under what `root` holds instead: a field is a ground, and a button or a word stays in front of it.
  */
-export function stage(root = document.body) {
+export function stage(root = document.body, { under = false } = {}) {
   const whole = root === document.body || root === document.documentElement;
   const host = whole ? document.body : root;
   if (!whole && getComputedStyle(host).position === 'static') host.style.position = 'relative';
   const layer = document.createElement('div');
   layer.setAttribute('aria-hidden', 'true');
-  layer.style.cssText = `position:${whole ? 'fixed' : 'absolute'};inset:0;overflow:hidden;pointer-events:none;z-index:2147483000;border-radius:inherit`;
+  layer.style.cssText = `position:${whole ? 'fixed' : 'absolute'};inset:0;overflow:hidden;pointer-events:none;z-index:${under ? -1 : 2147483000};border-radius:inherit`;
+  // under its content but over its own ground: the element keeps the layer from sinking behind it
+  if (under && !whole && getComputedStyle(host).isolation !== 'isolate') host.style.isolation = 'isolate';
   host.append(layer);
   const undo = [];
   let frame = 0;
