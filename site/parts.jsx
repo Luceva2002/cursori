@@ -11,6 +11,10 @@ export const PKG = 'opensuite';
 export const Site = createContext(null);
 export const useSite = () => useContext(Site);
 
+/** The antique rose of the site, as a colour a canvas can take: the detail of every spinner is drawn in it. Lighter on black, deeper on white. */
+export const ROSE = { light: '#b9777b', dark: '#d9a19c' };
+export const useRose = () => ROSE[useSite().theme] ?? ROSE.dark;
+
 const PICTURES = import.meta.glob('../packs/*/*@2x.png', { eager: true, query: '?url', import: 'default' });
 /** The drawing of one state of one pack. */
 export const picture = (state, pack) => PICTURES[`../packs/${pack}/${state}@2x.png`];
@@ -350,6 +354,7 @@ const GLYPHS = {
 
 /** The small picture of a component: the arrow of a cursor, the kind of an effect, the orb itself, the spinner as it turns. */
 export function Thumb({ family, id, group }) {
+  const rose = useRose();
   return (
     <span className="thumb" data-family={family} data-id={id}>
       {family === 'cursors' && <img src={picture('arrow', id)} alt="" loading="lazy" />}
@@ -359,7 +364,7 @@ export function Thumb({ family, id, group }) {
         </svg>
       )}
       {family === 'orbs' && <img src={orbPicture(id)} alt="" loading="lazy" />}
-      {family === 'spinners' && <Spinner design={id} size={24} aria-hidden="true" />}
+      {family === 'spinners' && <Spinner design={id} size={24} accent={rose} aria-hidden="true" />}
     </span>
   );
 }
