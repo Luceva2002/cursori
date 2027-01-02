@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import SPOTS from '../dist/packs.js';
 import { Spinner } from '../src/spinners/index.js';
+import { registryUrl } from '../agents/where.js';
 import { PACKS } from './catalog.js';
 
 /** The name the snippets import from. One place to change it when the library gets its name. */
@@ -27,7 +28,8 @@ export const TOUCH = matchMedia('(hover: none)').matches;
 
 /* ---- code ---- */
 
-export function Code({ text }) {
+/** `wrap` is for words instead of code: the lines fold instead of running off the side. */
+export function Code({ text, wrap = false }) {
   const [said, setSaid] = useState('Copy');
   const copy = async () => {
     try {
@@ -39,7 +41,7 @@ export function Code({ text }) {
     setTimeout(() => setSaid('Copy'), 1600);
   };
   return (
-    <div className="code">
+    <div className={wrap ? 'code code-wrap' : 'code'}>
       <button className="copy" type="button" onClick={copy}>
         {said}
       </button>
@@ -55,6 +57,8 @@ const MANAGERS = [
   ['pnpm', 'pnpm add'],
   ['yarn', 'yarn add'],
   ['bun', 'bun add'],
+  // no package at all: the shadcn CLI copies the source into the project
+  ['shadcn', 'npx shadcn@latest add'],
 ];
 const MANAGER_KEY = 'opensuite-manager';
 
@@ -84,12 +88,13 @@ const pick = (name) => {
 /**
  * The one command that puts the library in a project, ready to copy, in the words of the package manager in use.
  * `needs` is what else a family wants beside the package. `plain` leaves the choice of manager out, where there is room for the command alone.
+ * `item` is what the shadcn CLI copies for this page: a family, one cursor, an example. It brings what it needs by itself.
  */
-export function Install({ needs = '', plain = false }) {
+export function Install({ needs = '', plain = false, item = 'opensuite' }) {
   const using = useSyncExternalStore(watch, () => manager);
   const [copied, setCopied] = useState(false);
   const verb = MANAGERS.find(([name]) => name === using)[1];
-  const what = needs ? `${PKG} ${needs}` : PKG;
+  const what = using === 'shadcn' ? registryUrl(item) : needs ? `${PKG} ${needs}` : PKG;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(`${verb} ${what}`);
@@ -243,7 +248,7 @@ export function Crumbs({ family, name }) {
 }
 
 /** The top of a page. Under its words goes the command that installs what the page is about: `needs` is what that wants beside the package. */
-export function Head({ family, name, title, lede, aside, needs, children }) {
+export function Head({ family, name, title, lede, aside, needs, item, children }) {
   return (
     <div className="head">
       <Crumbs family={family} name={name} />
@@ -252,7 +257,7 @@ export function Head({ family, name, title, lede, aside, needs, children }) {
         {aside}
       </div>
       <p className="lede">{lede}</p>
-      <Install needs={needs} />
+      <Install needs={needs} item={item} />
       {children}
     </div>
   );

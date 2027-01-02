@@ -15,11 +15,13 @@ import { Spinner } from '../src/spinners/index.js';
 
 // the examples bring three.js with them, for the orb of the assistant: they load when their page is opened
 const ExamplesPage = lazy(() => import('./examples.jsx'));
+const AiPage = lazy(() => import('./ai.jsx'));
 
 /** Where an address leads. `#cursors/clay`, `#effects/ring`, `#orbs/glass`, `#spinners/eyes`; a family alone is its gallery. `#examples/voice` is the page of the examples, at that one. */
 const read = (hash) => {
   const path = decodeURIComponent(hash.replace(/^#\/?/, ''));
   const [family, id] = path.split('/');
+  if (family === 'ai') return { family };
   if (family === 'examples') return { family, example: EXAMPLES.find((example) => example.id === id)?.id };
   if (LISTS[family]) {
     const spec = LISTS[family].find((item) => item.id === id);
@@ -156,6 +158,15 @@ function Home() {
           {CURSORS.length} custom cursors, {EFFECTS.length} cursor effects, {ORBS.length} voice orbs and {SPINNERS.length} loading spinners, with more families on the way. Every piece runs live on its page, has controls to tune it and the code to copy.
         </p>
         <Install plain />
+        {/* who it works with: each name leads to how */}
+        <p className="works">
+          Works with
+          {['shadcn', 'Claude Code', 'Codex', 'Grok Build'].map((name) => (
+            <a key={name} href="#ai">
+              {name}
+            </a>
+          ))}
+        </p>
         <Find big />
         <div className="chips">
           Try
@@ -222,7 +233,7 @@ function Home() {
   );
 }
 
-const PAGES = { cursors: CursorsPage, effects: EffectsPage, orbs: OrbsPage, spinners: SpinnersPage, examples: ExamplesPage };
+const PAGES = { cursors: CursorsPage, effects: EffectsPage, orbs: OrbsPage, spinners: SpinnersPage, examples: ExamplesPage, ai: AiPage };
 const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail, spinners: SpinnerDetail };
 
 export function App() {
@@ -266,7 +277,7 @@ export function App() {
 
   useEffect(() => {
     const family = FAMILIES.find((item) => item.id === route.family);
-    document.title = route.spec ? `${route.spec.name} · ${family.name} · opensuite` : family ? `${family.name} · opensuite` : route.family === 'examples' ? 'Examples · opensuite' : 'opensuite · open React components';
+    document.title = route.spec ? `${route.spec.name} · ${family.name} · opensuite` : family ? `${family.name} · opensuite` : route.family === 'examples' ? 'Examples · opensuite' : route.family === 'ai' ? 'Use with AI · opensuite' : 'opensuite · open React components';
   }, [route]);
 
   // the search is one key away from anywhere: ⌘K or Ctrl K, or a slash when nothing is being typed

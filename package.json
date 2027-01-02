@@ -49,7 +49,8 @@
     "lib": "node tools/build-lib.mjs",
     "thumbs": "node tools/thumbs.mjs",
     "dev": "vite",
-    "build": "node build.mjs && vite build",
+    "agents": "node tools/build-agents.mjs",
+    "build": "node build.mjs && node tools/build-agents.mjs && vite build",
     "preview": "vite preview",
     "prepack": "npm run packs && npm run lib"
   },
@@ -78,6 +79,7 @@
     "three": ">=0.160"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
     "class-variance-authority": "^0.7.1",
@@ -90,7 +92,8 @@
     "tailwindcss": "^4.3.5",
     "three": "^0.188.0",
     "tw-animate-css": "^1.5.0",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "zod": "^4.6.7"
   },
   "bugs": {
     "url": "https://github.com/Luceva2002/opensuite/issues"

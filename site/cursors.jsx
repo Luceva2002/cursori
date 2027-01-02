@@ -151,6 +151,7 @@ export function CursorsPage() {
     <>
       <Head
         family={CURSORS_FAMILY}
+        item="cursors-chrome"
         title={
           <>
             {CURSORS.length} cursors, <em>seven states each</em>.
@@ -187,6 +188,7 @@ export function EffectsPage() {
     <>
       <Head
         family={EFFECTS_FAMILY}
+        item="effects"
         title={
           <>
             {EFFECTS.length} cursor effects, <em>any cursor</em>.
@@ -253,7 +255,7 @@ export function CursorDetail({ spec }) {
   const worn = wornPack === pack;
   return (
     <>
-      <Head family={CURSORS_FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} aside={<Pager family="cursors" list={CURSORS} spec={spec} />} />
+      <Head family={CURSORS_FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} item={`cursors-${spec.id}`} aside={<Pager family="cursors" list={CURSORS} spec={spec} />} />
       <Tabs
         preview={
           <>
@@ -355,7 +357,7 @@ export function EffectDetail({ spec }) {
   useOwnStage(stage, Boolean(effect));
   return (
     <>
-      <Head family={EFFECTS_FAMILY} name={`${spec.group} · ${spec.name}`} title={spec.name} lede={spec.blurb} aside={<Pager family="effects" list={EFFECTS} spec={spec} />} />
+      <Head family={EFFECTS_FAMILY} name={`${spec.group} · ${spec.name}`} title={spec.name} lede={spec.blurb} item="effects" aside={<Pager family="effects" list={EFFECTS} spec={spec} />} />
       <Tabs
         preview={
           <>

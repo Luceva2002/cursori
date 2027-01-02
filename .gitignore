@@ -4,3 +4,8 @@ __pycache__
 build
 lib
 *.tgz
+# written by tools/build-agents.mjs at every build
+public/r
+public/llms
+public/llms.txt
+public/llms-full.txt

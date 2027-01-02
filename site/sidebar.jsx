@@ -1,4 +1,4 @@
-import { AudioLines, LayoutGrid, LoaderCircle, MousePointer2, PanelsTopLeft, Sparkles } from 'lucide-react';
+import { AudioLines, Bot, LayoutGrid, LoaderCircle, MousePointer2, PanelsTopLeft, Sparkles } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -104,6 +104,14 @@ export function AppSidebar({ route, pack = 'rose' }) {
                   </a>
                 </SidebarMenuButton>
                 <SidebarMenuBadge>{EXAMPLES.length}</SidebarMenuBadge>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton tooltip="Use with AI" isActive={route.family === 'ai'} asChild>
+                  <a href="#ai" aria-current={route.family === 'ai' ? 'page' : undefined} onClick={go}>
+                    <Bot />
+                    <span>Use with AI</span>
+                  </a>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>

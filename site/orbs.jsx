@@ -119,6 +119,7 @@ export function OrbsPage() {
     <>
       <Head
         family={FAMILY}
+        item="orbs"
         needs="three"
         title={
           <>
@@ -196,7 +197,7 @@ export function OrbDetail({ spec }) {
 
   return (
     <>
-      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} needs="three" aside={<Pager family="orbs" list={ORBS} spec={spec} />} />
+      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} item="orbs" needs="three" aside={<Pager family="orbs" list={ORBS} spec={spec} />} />
       <Tabs
         preview={
           <>

@@ -63,6 +63,7 @@ export function SpinnersPage() {
     <>
       <Head
         family={FAMILY}
+        item="spinners"
         title={
           <>
             {SPINNERS.length} loading spinners, <em>each with an idea</em>.
@@ -116,7 +117,7 @@ export function SpinnerDetail({ spec }) {
   const second = accent ? ACCENT : '';
   return (
     <>
-      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} aside={<Pager family="spinners" list={SPINNERS} spec={spec} />} />
+      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} item="spinners" aside={<Pager family="spinners" list={SPINNERS} spec={spec} />} />
       <Tabs
         preview={
           <>

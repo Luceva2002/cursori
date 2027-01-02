@@ -1,5 +1,11 @@
 {
   "framework": "vite",
   "buildCommand": "npm run build",
-  "outputDirectory": "build"
+  "outputDirectory": "build",
+  "functions": {
+    "api/mcp.js": {
+      "includeFiles": "{src,dist,site/examples}/**",
+      "maxDuration": 15
+    }
+  }
 }

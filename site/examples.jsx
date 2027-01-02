@@ -9,6 +9,7 @@ import loadingStyle from './examples/loading-states.css?raw';
 import landingCode from './examples/Landing.jsx?raw';
 import landingStyle from './examples/landing.css?raw';
 import { CURSORS, ORBS, SPINNERS } from './catalog.js';
+import { exampleParts, shadcnAdd } from '../agents/docs.js';
 import { EXAMPLES } from './examples.js';
 import { Code, Crumbs, Install, QUIET, Tabs, Thumb, useAutoplay } from './parts.jsx';
 
@@ -167,7 +168,13 @@ function Example({ example }) {
             </div>
           </>
         }
-        code={<Files files={files} />}
+        code={
+          <>
+            <p className="note">Copy the two files below, or let the shadcn CLI bring them with what they need:</p>
+            <Code text={shadcnAdd(exampleParts(example.id).item)} />
+            <Files files={files} />
+          </>
+        }
       />
     </section>
   );

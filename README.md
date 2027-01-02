@@ -52,6 +52,22 @@ Each family has a door of its own (`opensuite/cursors`, `opensuite/effects`, `op
 
 Three screens a real product has, built with the pieces and [live in the gallery](https://openswite.vercel.app/#examples): a voice assistant whose orb listens, thinks and answers; a list that loads, with a spinner in each of the three places one goes; the top of a landing page with its own cursor, a light that follows it, buttons that lean and clicks that spark. Each is a component and a stylesheet in [`site/examples`](site/examples): install the package, copy the two files, and it runs.
 
+## Use with AI
+
+![The Use with AI page of the gallery: the command that adds the opensuite MCP server to Claude Code, and the four tools an assistant gets](docs/ai.jpg)
+
+An assistant can look the library up instead of guessing, so it writes the right import the first time. All of it is [on one page of the gallery](https://openswite.vercel.app/#ai).
+
+- **An MCP server** at `https://openswite.vercel.app/api/mcp`, with no key and no sign-in. Four tools: `list_components`, `search_components`, `get_component` (what a piece does, how to install and use it, its props) and `get_source`. In Claude Code: `claude mcp add --transport http opensuite https://openswite.vercel.app/api/mcp`. In Codex: `codex mcp add opensuite --url https://openswite.vercel.app/api/mcp`. In Grok Build, the editor that was Cursor: the same address under `mcpServers` in `.cursor/mcp.json`.
+- **The library as plain text**: [`llms.txt`](https://openswite.vercel.app/llms.txt) is the map, [`llms-full.txt`](https://openswite.vercel.app/llms-full.txt) is everything in one file.
+- **The source in your project**, with the [shadcn](https://ui.shadcn.com) CLI and no package at all. It asks for no Tailwind and no `components.json`, copies the files into `components/opensuite` and installs what they need:
+
+```bash
+npx shadcn@latest add https://openswite.vercel.app/r/opensuite.json
+```
+
+In place of `opensuite`, one family (`orbs`, `spinners`, `effects`, `cursors`), one cursor (`cursors-gem`) or a whole example (`voice-assistant`, `loading-states`, `landing`). The list is in [`registry.json`](https://openswite.vercel.app/r/registry.json).
+
 ## Cursors
 
 [![The cursors and their effects in 15 seconds: every cursor and effect, one after the other](docs/cursors.gif)](docs/cursors.mp4)
@@ -155,6 +171,7 @@ A spinner takes the colour of the text around it and follows it when the theme c
 
 - `npm run dev` runs the gallery, `npm run build` writes it to `build/`.
 - `npm run packs` writes the stylesheets in `dist/` from `packs/`.
+- `npm run agents` writes what assistants and the shadcn CLI read, from the catalog and the source: the registry in `public/r`, `llms.txt`, `llms-full.txt`. It runs inside `npm run build`. The words come from `agents/docs.js`, which the MCP server in `api/mcp.js` reads too.
 - `npm run lib` writes `lib/`, what the package on npm holds: `src/` with its JSX turned into plain JavaScript. It runs by itself before `npm publish`.
 - `python3 tools/make_packs.py <folder with the chrome drawings>` builds the other metals from the chrome one.
 - `python3 tools/make_pixel.py` draws the pixel cursors from the maps of squares written in the file.
