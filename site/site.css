@@ -631,6 +631,79 @@ h3 {
   height: 84px;
 }
 
+/* ---- install: the one command that puts the library in a project, ready to copy ---- */
+
+.install {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: var(--pill);
+  background: var(--panel);
+}
+
+.install .seg {
+  flex: none;
+  padding: 0;
+  background: none;
+}
+
+.install .seg button {
+  padding: 9px 12px;
+  text-transform: none;
+}
+
+.install code {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 10px 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font: 400 14px/1.6 var(--mono);
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.install code i {
+  font-style: normal;
+  color: var(--muted);
+  user-select: none;
+}
+
+.install code b {
+  font-weight: 500;
+}
+
+.install .copy {
+  flex: none;
+  appearance: none;
+  border: 0;
+  border-radius: var(--pill);
+  padding: 9px 14px;
+  min-width: 64px;
+  background: var(--raised);
+  color: var(--text);
+  font: 500 12px/1 var(--body);
+  transition: background 0.25s;
+}
+
+.install .copy:hover {
+  background: color-mix(in srgb, var(--raised) 86%, var(--text));
+}
+
+.install-plain code {
+  padding-left: 16px;
+}
+
+.hero .install {
+  align-self: center;
+}
+
 /* ---- tabs: two keys on a track ---- */
 
 .tabs {
@@ -1430,6 +1503,85 @@ td:nth-child(2) {
   color: var(--text);
 }
 
+/* ---- examples: three screens made with the pieces ---- */
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* an address that opens the page at an example leaves it clear of the bar */
+  scroll-margin-top: calc(var(--bar) + 8px);
+}
+
+.stage.example-stage {
+  min-height: 560px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  justify-items: center;
+  gap: 40px;
+  user-select: auto;
+}
+
+.example-stage .stage-copy {
+  justify-self: start;
+}
+
+/* the landing page is a page: it takes the whole tile, with the tile as its frame */
+.stage.example-landing {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 544px;
+  padding: 12px;
+}
+
+.example-landing .ld {
+  min-height: 520px;
+  border-radius: calc(var(--radius) - 12px);
+}
+
+/* under an example: what can be swapped on it, and the way to the rest of that family */
+.example-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/1 var(--body);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.example-foot > span {
+  margin-right: 4px;
+}
+
+.example-foot .go {
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.grid-examples {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-example .stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 230px;
+  padding: 24px;
+}
+
+.card-example .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* the hand of the cursor, with its finger on the button */
+.card-example .stage img {
+  width: 44px;
+  height: 44px;
+  margin: 34px 0 0 -30px;
+}
+
 /* ---- search ---- */
 
 .search-veil {
@@ -1700,6 +1852,11 @@ td:nth-child(2) {
   animation-delay: 0.28s;
 }
 
+.hero > :nth-child(6),
+.head > :nth-child(6) {
+  animation-delay: 0.35s;
+}
+
 /* what is further down the page comes up as it is reached, where the browser can tie an animation to the scroll */
 @supports (animation-timeline: view()) {
   .door,
@@ -1743,6 +1900,52 @@ td:nth-child(2) {
 }
 
 @media (max-width: 860px) {
+  /* the command on a line of its own, the choice of manager over it */
+  .install:not(.install-plain) {
+    flex-wrap: wrap;
+    border-radius: var(--radius-m);
+  }
+
+  .install:not(.install-plain) .seg {
+    flex: 1 0 100%;
+  }
+
+  .install:not(.install-plain) code {
+    flex: 1;
+  }
+
+  .stage.example-stage {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 28px;
+    padding: 36px 20px;
+  }
+
+  .example-stage .stage-copy {
+    justify-self: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .stage.example-landing {
+    min-height: 476px;
+    padding: 8px;
+  }
+
+  .example-landing .ld {
+    min-height: 460px;
+    border-radius: calc(var(--radius) - 8px);
+  }
+
+  .example-foot .go {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+
+  .grid-examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .bar {
     padding: 0 16px 0 10px;
     gap: 8px;

@@ -31,7 +31,10 @@ export function cursors(pack = 'chrome', { root = document.documentElement, pres
   warm.append(
     ...STATES_TO_WARM.map((state) => {
       const worn = document.createElement('i');
-      worn.style.cssText = `position:absolute;width:0;height:0;cursor:var(--cur-${state})`;
+      worn.style.cssText = 'position:absolute;width:0;height:0';
+      // the stylesheet gives it its cursor, not a style written here: a picture named in a stylesheet is found from where that file is,
+      // and a bundler may keep the pictures beside it, where the page itself would not look
+      worn.dataset.cursorsWarm = state;
       return worn;
     }),
   );

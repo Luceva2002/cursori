@@ -1,4 +1,4 @@
-import { AudioLines, LayoutGrid, LoaderCircle, MousePointer2, Sparkles } from 'lucide-react';
+import { AudioLines, LayoutGrid, LoaderCircle, MousePointer2, PanelsTopLeft, Sparkles } from 'lucide-react';
 import {
   Sidebar,
   SidebarContent,
@@ -15,6 +15,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { FAMILIES } from './catalog.js';
+import { EXAMPLES } from './examples.js';
 import { picture } from './parts.jsx';
 
 const ICONS = { cursors: MousePointer2, effects: Sparkles, orbs: AudioLines, spinners: LoaderCircle };
@@ -87,6 +88,23 @@ export function AppSidebar({ route, pack = 'rose' }) {
                   </SidebarMenuItem>
                 );
               })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        {/* what the pieces are for: the screens built with them */}
+        <SidebarGroup>
+          <SidebarGroupLabel>Use it</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton tooltip="Examples" isActive={route.family === 'examples'} asChild>
+                  <a href="#examples" aria-current={route.family === 'examples' ? 'page' : undefined} onClick={go}>
+                    <PanelsTopLeft />
+                    <span>Examples</span>
+                  </a>
+                </SidebarMenuButton>
+                <SidebarMenuBadge>{EXAMPLES.length}</SidebarMenuBadge>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

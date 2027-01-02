@@ -3,31 +3,41 @@
   "version": "0.3.0",
   "description": "A React component library, one family at a time: 25 custom cursors, 22 cursor effects, 24 voice orbs and 24 loading spinners. Every piece also runs as a plain script.",
   "type": "module",
-  "main": "src/index.js",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "module": "lib/index.js",
+  "types": "lib/index.d.ts",
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
     "./cursors": {
-      "types": "./src/cursors/index.d.ts",
-      "default": "./src/cursors/index.js"
+      "types": "./lib/cursors/index.d.ts",
+      "default": "./lib/cursors/index.js"
     },
     "./effects": {
-      "types": "./src/effects/index.d.ts",
-      "default": "./src/effects/index.js"
+      "types": "./lib/effects/index.d.ts",
+      "default": "./lib/effects/index.js"
     },
-    "./effects/*": "./src/effects/*.js",
+    "./effects/*": {
+      "types": "./lib/effects/*.d.ts",
+      "default": "./lib/effects/*.js"
+    },
     "./orbs": {
-      "types": "./src/orbs/index.d.ts",
-      "default": "./src/orbs/index.js"
+      "types": "./lib/orbs/index.d.ts",
+      "default": "./lib/orbs/index.js"
     },
     "./spinners": {
-      "types": "./src/spinners/index.d.ts",
-      "default": "./src/spinners/index.js"
+      "types": "./lib/spinners/index.d.ts",
+      "default": "./lib/spinners/index.js"
     },
     "./cursors.css": "./dist/cursors.css",
-    "./*.css": "./dist/*.css"
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json"
   },
   "files": [
-    "src",
+    "lib",
     "dist",
     "packs"
   ],
@@ -36,10 +46,12 @@
   ],
   "scripts": {
     "packs": "node build.mjs",
+    "lib": "node tools/build-lib.mjs",
     "thumbs": "node tools/thumbs.mjs",
     "dev": "vite",
     "build": "node build.mjs && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepack": "npm run packs && npm run lib"
   },
   "keywords": [
     "react",
@@ -65,11 +77,6 @@
     "react-dom": ">=18",
     "three": ">=0.160"
   },
-  "peerDependenciesMeta": {
-    "three": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
@@ -84,5 +91,8 @@
     "three": "^0.188.0",
     "tw-animate-css": "^1.5.0",
     "vite": "^8.4.6"
+  },
+  "bugs": {
+    "url": "https://github.com/Luceva2002/opensuite/issues"
   }
 }

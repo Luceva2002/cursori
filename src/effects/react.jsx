@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useRef } from 'react';
 import { trail } from './trail.js';
 import { pixels } from './pixels.js';

@@ -36,6 +36,23 @@
     cursor: var(--cur-grabbing, grabbing) !important;
   }
 
+  /* never seen: they wear the cursors a click needs, so that those are fetched before the first click */
+  [data-cursors-warm='press-1'] {
+    cursor: var(--cur-press-1);
+  }
+
+  [data-cursors-warm='press-2'] {
+    cursor: var(--cur-press-2);
+  }
+
+  [data-cursors-warm='grabbing'] {
+    cursor: var(--cur-grabbing);
+  }
+
+  [data-cursors-warm='rude'] {
+    cursor: var(--cur-rude);
+  }
+
   /* a click that lands on nothing gets an answer */
   [data-cursors][data-cursors-hold='rude'],
   [data-cursors][data-cursors-hold='rude'] * {

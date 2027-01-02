@@ -44,6 +44,9 @@ const base = `/* opensuite: what wears which cursor. Only where there is a mouse
     cursor: var(--cur-grabbing, grabbing) !important;
   }
 
+  /* never seen: they wear the cursors a click needs, so that those are fetched before the first click */
+${['press-1', 'press-2', 'grabbing', 'rude'].map((state) => `  [data-cursors-warm='${state}'] {\n    cursor: var(--cur-${state});\n  }`).join('\n\n')}
+
   /* a click that lands on nothing gets an answer */
   [data-cursors][data-cursors-hold='rude'],
   [data-cursors][data-cursors-hold='rude'] * {

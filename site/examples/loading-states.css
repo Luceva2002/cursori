@@ -1,0 +1,131 @@
+/* The colours are its own, dark first. Under an element with data-theme="light" it turns light. */
+.ls {
+  --ls-bg: #1c1c1e;
+  --ls-ink: #f5f5f7;
+  --ls-muted: #8d8d93;
+  --ls-line: rgba(255, 255, 255, 0.08);
+  --ls-key: #2c2c2f;
+  width: min(100%, 420px);
+  border-radius: 22px;
+  background: var(--ls-bg);
+  color: var(--ls-ink);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+[data-theme='light'] .ls {
+  --ls-bg: #f5f5f7;
+  --ls-ink: #1d1d1f;
+  --ls-muted: #6e6e73;
+  --ls-line: rgba(0, 0, 0, 0.08);
+  --ls-key: #e3e3e8;
+}
+
+.ls header,
+.ls li,
+.ls footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.ls header {
+  height: 60px;
+}
+
+.ls h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ls ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* the list and what stands in for it are as tall as each other: nothing jumps when the projects arrive */
+.ls li,
+.ls-wait {
+  border-top: 1px solid var(--ls-line);
+}
+
+.ls li {
+  height: 64px;
+}
+
+.ls-wait {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: 256px;
+  color: var(--ls-muted);
+}
+
+/* the spinner takes the colour of the text around it: here it is told to be the ink, not the grey of the line under it */
+.ls-wait canvas {
+  color: var(--ls-ink);
+}
+
+.ls p {
+  margin: 0;
+}
+
+.ls li div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ls li b {
+  font-weight: 500;
+}
+
+.ls li span,
+.ls footer {
+  font-size: 13px;
+  color: var(--ls-muted);
+}
+
+.ls button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 15px;
+  background: var(--ls-key);
+  color: var(--ls-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ls li button {
+  min-width: 108px;
+}
+
+.ls button:disabled {
+  color: var(--ls-muted);
+}
+
+.ls button[data-live] {
+  background: none;
+  color: var(--ls-ink);
+}
+
+.ls footer {
+  justify-content: flex-start;
+  gap: 8px;
+  height: 48px;
+  border-top: 1px solid var(--ls-line);
+}

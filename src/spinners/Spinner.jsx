@@ -1,3 +1,4 @@
+'use client';
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { spinner } from './spinners.js';
 

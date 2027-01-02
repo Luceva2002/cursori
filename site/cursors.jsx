@@ -310,7 +310,7 @@ export function CursorDetail({ spec }) {
         code={
           <Sources
             files={['src/cursors/Cursors.jsx', 'src/cursors/cursors.js']}
-            note="The package is not on npm yet. Until it is, copy these two files into your project, with the stylesheet and the drawings of the pack you want."
+            note="With the package installed you need none of this. To own the code instead, copy these two files into your project, with the stylesheet and the drawings of the pack you want."
           />
         }
       />
@@ -391,7 +391,7 @@ export function EffectDetail({ spec }) {
         code={
           <Sources
             files={[`src/effects/${spec.id}.js`, 'src/effects/shared.js', 'src/effects/react.jsx']}
-            note={`The package is not on npm yet. Until it is, copy ${spec.id}.js into your project together with shared.js, the small helper it imports. The component ${spec.component} is a few lines in react.jsx.`}
+            note={`With the package installed you need none of this. To own the code instead, copy ${spec.id}.js into your project together with shared.js, the small helper it imports. The component ${spec.component} is a few lines in react.jsx.`}
           />
         }
       />

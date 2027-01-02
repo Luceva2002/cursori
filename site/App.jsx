@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { Cursors } from '../src/cursors/index.js';
 import { blob, useCursorEffect } from '../src/effects/index.js';
 import { CURSORS, EFFECTS, FAMILIES, ITEMS, LISTS, ORBS, SPINNERS } from './catalog.js';
-import { Code, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
+import { EXAMPLES } from './examples.js';
+import { Code, Install, Lens, PKG, Shelf, Site, Thumb, isMetal, picture, useAutoplay, useSite } from './parts.jsx';
 import { CursorDetail, CursorsPage, CursorsShelf, EffectDetail, EffectsPage, EffectsShelf, SiteEffect } from './cursors.jsx';
 import { Orb, OrbDetail, OrbsPage, OrbsShelf } from './orbs.jsx';
 import { Search } from './search.jsx';
@@ -12,10 +13,14 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/s
 import { SpinnerDetail, SpinnersPage, SpinnersShelf } from './spinners.jsx';
 import { Spinner } from '../src/spinners/index.js';
 
-/** Where an address leads. `#cursors/clay`, `#effects/ring`, `#orbs/glass`, `#spinners/eyes`; a family alone is its gallery. */
+// the examples bring three.js with them, for the orb of the assistant: they load when their page is opened
+const ExamplesPage = lazy(() => import('./examples.jsx'));
+
+/** Where an address leads. `#cursors/clay`, `#effects/ring`, `#orbs/glass`, `#spinners/eyes`; a family alone is its gallery. `#examples/voice` is the page of the examples, at that one. */
 const read = (hash) => {
   const path = decodeURIComponent(hash.replace(/^#\/?/, ''));
   const [family, id] = path.split('/');
+  if (family === 'examples') return { family, example: EXAMPLES.find((example) => example.id === id)?.id };
   if (LISTS[family]) {
     const spec = LISTS[family].find((item) => item.id === id);
     return spec ? { family, spec } : { family };
@@ -150,6 +155,7 @@ function Home() {
         <p className="lede">
           {CURSORS.length} custom cursors, {EFFECTS.length} cursor effects, {ORBS.length} voice orbs and {SPINNERS.length} loading spinners, with more families on the way. Every piece runs live on its page, has controls to tune it and the code to copy.
         </p>
+        <Install plain />
         <Find big />
         <div className="chips">
           Try
@@ -179,9 +185,35 @@ function Home() {
           </a>
         ))}
       </div>
-      <Shelf title="Start" note="one import per family" />
+      <Shelf title="Start" note="one command, then one import per family" />
+      <Install />
       <Code text={START} />
-      <p className="note">The package is not on npm yet. Until it is, the Code tab of every component shows the files to copy into your project. Under each component there is also a plain script, for the sites that have no React.</p>
+      <p className="note">Each family has a door of its own, so a page loads only what it shows: three.js comes along for the voice orbs and stays out of every page without one. Under each component there is also a plain script, for the sites that have no React.</p>
+      <Shelf title="Examples" note="three real screens, ready to copy" href="#examples" more="All the examples" />
+      <div className="grid grid-examples">
+        {EXAMPLES.map((example) => (
+          <article key={example.id} className="card card-example">
+            <div className="stage case" data-example={example.id}>
+              {example.id === 'voice' && <Orb design="glass" state="speaking" size={124} />}
+              {example.id === 'loading' && (
+                <span className="btn btn-ink">
+                  <Spinner design="orbit" size={18} /> Deploying
+                </span>
+              )}
+              {example.id === 'landing' && (
+                <>
+                  <span className="btn btn-ink">Start free</span>
+                  <img src={picture('pointer', 'gem')} alt="" />
+                </>
+              )}
+            </div>
+            <div className="card-foot">
+              <a href={`#examples/${example.id}`}>{example.name}</a>
+              <p>{example.card}</p>
+            </div>
+          </article>
+        ))}
+      </div>
       <CursorsShelf count={8} />
       <EffectsShelf ids={EFFECTS.slice(0, 8).map((spec) => spec.id)} />
       <OrbsShelf ids={['voxel', 'cloud', 'urchin', 'holo', 'buddy', 'beads', 'fur', 'glass']} />
@@ -190,7 +222,7 @@ function Home() {
   );
 }
 
-const PAGES = { cursors: CursorsPage, effects: EffectsPage, orbs: OrbsPage, spinners: SpinnersPage };
+const PAGES = { cursors: CursorsPage, effects: EffectsPage, orbs: OrbsPage, spinners: SpinnersPage, examples: ExamplesPage };
 const DETAILS = { cursors: CursorDetail, effects: EffectDetail, orbs: OrbDetail, spinners: SpinnerDetail };
 
 export function App() {
@@ -234,7 +266,7 @@ export function App() {
 
   useEffect(() => {
     const family = FAMILIES.find((item) => item.id === route.family);
-    document.title = route.spec ? `${route.spec.name} · ${family.name} · opensuite` : family ? `${family.name} · opensuite` : 'opensuite · open React components';
+    document.title = route.spec ? `${route.spec.name} · ${family.name} · opensuite` : family ? `${family.name} · opensuite` : route.family === 'examples' ? 'Examples · opensuite' : 'opensuite · open React components';
   }, [route]);
 
   // the search is one key away from anywhere: ⌘K or Ctrl K, or a slash when nothing is being typed
@@ -295,7 +327,9 @@ export function App() {
           </header>
           <div className="page">
             {(route.family === 'cursors' || route.family === 'effects') && <p className="touch-note">The cursors need a mouse: open this page on a computer to try them. Here a cursor moves by itself to show them, and taps still fire the click effects.</p>}
-            <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} />
+            <Suspense fallback={null}>
+              <Page key={route.spec ? `${route.family}/${route.spec.id}` : route.family ?? 'home'} spec={route.spec} at={route.example} />
+            </Suspense>
             <footer className="foot">
               <span>
                 open<b>suite</b>

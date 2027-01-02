@@ -119,6 +119,7 @@ export function OrbsPage() {
     <>
       <Head
         family={FAMILY}
+        needs="three"
         title={
           <>
             {ORBS.length} voice orbs, <em>made of real stuff</em>.
@@ -195,7 +196,7 @@ export function OrbDetail({ spec }) {
 
   return (
     <>
-      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} aside={<Pager family="orbs" list={ORBS} spec={spec} />} />
+      <Head family={FAMILY} name={spec.name} title={spec.name} lede={spec.blurb} needs="three" aside={<Pager family="orbs" list={ORBS} spec={spec} />} />
       <Tabs
         preview={
           <>
@@ -268,7 +269,7 @@ export function OrbDetail({ spec }) {
         code={
           <Sources
             files={['src/orbs/VoiceOrb.jsx', 'src/orbs/orbs.js']}
-            note="The package is not on npm yet. Until it is, copy these two files into your project and install three, the only thing they need. All the designs live in orbs.js."
+            note="With the package installed you need none of this. To own the code instead, copy these two files into your project and install three, the only thing they need. All the designs live in orbs.js."
           />
         }
       />

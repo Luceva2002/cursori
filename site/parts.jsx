@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import SPOTS from '../dist/packs.js';
 import { Spinner } from '../src/spinners/index.js';
 import { PACKS } from './catalog.js';
@@ -44,6 +44,81 @@ export function Code({ text }) {
         {said}
       </button>
       <pre>{text}</pre>
+    </div>
+  );
+}
+
+/* ---- install ---- */
+
+const MANAGERS = [
+  ['npm', 'npm i'],
+  ['pnpm', 'pnpm add'],
+  ['yarn', 'yarn add'],
+  ['bun', 'bun add'],
+];
+const MANAGER_KEY = 'opensuite-manager';
+
+// the package manager picked on one page is the one every page shows, on this visit and the next
+let manager = 'npm';
+try {
+  const kept = localStorage.getItem(MANAGER_KEY);
+  if (MANAGERS.some(([name]) => name === kept)) manager = kept;
+} catch {
+  // a browser that keeps nothing: the choice lasts for the visit
+}
+const watchers = new Set();
+const watch = (tell) => {
+  watchers.add(tell);
+  return () => watchers.delete(tell);
+};
+const pick = (name) => {
+  manager = name;
+  try {
+    localStorage.setItem(MANAGER_KEY, name);
+  } catch {
+    // nothing to keep it in
+  }
+  watchers.forEach((tell) => tell());
+};
+
+/**
+ * The one command that puts the library in a project, ready to copy, in the words of the package manager in use.
+ * `needs` is what else a family wants beside the package. `plain` leaves the choice of manager out, where there is room for the command alone.
+ */
+export function Install({ needs = '', plain = false }) {
+  const using = useSyncExternalStore(watch, () => manager);
+  const [copied, setCopied] = useState(false);
+  const verb = MANAGERS.find(([name]) => name === using)[1];
+  const what = needs ? `${PKG} ${needs}` : PKG;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(`${verb} ${what}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // no clipboard here: the command can still be selected
+    }
+  };
+  return (
+    <div className={plain ? 'install install-plain' : 'install'}>
+      {!plain && (
+        <div className="seg" role="group" aria-label="Package manager">
+          {MANAGERS.map(([name]) => (
+            <button key={name} type="button" aria-pressed={name === using} onClick={() => pick(name)}>
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+      <code>
+        <i aria-hidden="true">$</i>
+        <span>
+          {verb} <b>{what}</b>
+        </span>
+      </code>
+      <button className="copy" type="button" aria-label={`Copy the command: ${verb} ${what}`} onClick={copy}>
+        {copied ? 'Copied' : 'Copy'}
+      </button>
     </div>
   );
 }
@@ -167,7 +242,8 @@ export function Crumbs({ family, name }) {
   );
 }
 
-export function Head({ family, name, title, lede, aside, children }) {
+/** The top of a page. Under its words goes the command that installs what the page is about: `needs` is what that wants beside the package. */
+export function Head({ family, name, title, lede, aside, needs, children }) {
   return (
     <div className="head">
       <Crumbs family={family} name={name} />
@@ -176,6 +252,7 @@ export function Head({ family, name, title, lede, aside, children }) {
         {aside}
       </div>
       <p className="lede">{lede}</p>
+      <Install needs={needs} />
       {children}
     </div>
   );

@@ -186,7 +186,7 @@ export function SpinnerDetail({ spec }) {
         code={
           <Sources
             files={['src/spinners/Spinner.jsx', 'src/spinners/spinners.js']}
-            note="The package is not on npm yet. Until it is, copy these two files into your project: they need nothing else. All the designs live in spinners.js."
+            note="With the package installed you need none of this. To own the code instead, copy these two files into your project: they need nothing else. All the designs live in spinners.js."
           />
         }
       />
