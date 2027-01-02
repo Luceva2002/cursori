@@ -8,7 +8,7 @@ const preview = () => ({
   name: 'link-preview',
   transformIndexHtml(page) {
     const home = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-    return home ? page.replaceAll('content="/og.jpg"', `content="https://${home}/og.jpg"`) : page;
+    return home ? page.replaceAll('content="/cover.jpg"', `content="https://${home}/cover.jpg"`) : page;
   },
 });
 
