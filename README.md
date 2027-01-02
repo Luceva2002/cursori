@@ -10,6 +10,14 @@ The gallery is made to find things fast: a search over every component (`⌘K`, 
 
 ![The gallery: the index on the left, the search, and a tile for each of the four families with the thing itself on it](docs/site.jpg)
 
+## Install
+
+```sh
+npm i opensuite
+```
+
+That is all: `pnpm add`, `yarn add` and `bun add` work the same. React 18 or later is the only thing it asks for. three.js comes along for the voice orbs and stays out of every page that shows none.
+
 ```jsx
 import 'opensuite/chrome.css';
 import { Cursors } from 'opensuite/cursors';
@@ -29,7 +37,7 @@ export default function App() {
 }
 ```
 
-`npm run dev` opens the gallery. The package is not on npm yet: until it is, each page of the gallery lists the files to copy.
+Each family has a door of its own (`opensuite/cursors`, `opensuite/effects`, `opensuite/orbs`, `opensuite/spinners`), so a page loads only what it uses; `opensuite` alone holds them all. It works with Vite, with Next.js (server components included: the pieces mark themselves as client components) and with TypeScript, whose types come in the package. To own the code instead of installing it, the Code tab of every component in the gallery lists the files to copy.
 
 | Family | What it holds | Import from | Needs |
 | --- | --- | --- | --- |
@@ -37,6 +45,12 @@ export default function App() {
 | Cursor effects | 22 effects | `opensuite/effects` | React |
 | Voice orbs | 24 designs, four states each | `opensuite/orbs` | React, three |
 | Loading spinners | 24 drawings, any size, any colour | `opensuite/spinners` | React |
+
+## Examples
+
+![Three examples made with the library: a voice assistant with its orb, a list of projects that loads with its spinners, and the top of a landing page with a cursor of its own](docs/examples.jpg)
+
+Three screens a real product has, built with the pieces and [live in the gallery](https://openswite.vercel.app/#examples): a voice assistant whose orb listens, thinks and answers; a list that loads, with a spinner in each of the three places one goes; the top of a landing page with its own cursor, a light that follows it, buttons that lean and clicks that spark. Each is a component and a stylesheet in [`site/examples`](site/examples): install the package, copy the two files, and it runs.
 
 ## Cursors
 
@@ -134,12 +148,14 @@ A spinner takes the colour of the text around it and follows it when the theme c
 
 - `src/cursors`, `src/effects`, `src/orbs`, `src/spinners`: one folder per family, each with its React components, the plain scripts under them and an `index.js`. A new family is one more folder.
 - `packs/` holds the drawings of the cursors, `dist/` their stylesheets.
+- `site/examples` holds the three examples: they import the library by its name, the way a project that installed it does.
 - `site/` is the gallery, in React: `catalog.js` lists what the library holds and the pages are drawn from it. Its sidebar is the [shadcn/ui](https://ui.shadcn.com) Sidebar (`site/components/ui`, styled by Tailwind in `site/shadcn.css`); the library itself needs neither.
 
 ## Working on it
 
 - `npm run dev` runs the gallery, `npm run build` writes it to `build/`.
 - `npm run packs` writes the stylesheets in `dist/` from `packs/`.
+- `npm run lib` writes `lib/`, what the package on npm holds: `src/` with its JSX turned into plain JavaScript. It runs by itself before `npm publish`.
 - `python3 tools/make_packs.py <folder with the chrome drawings>` builds the other metals from the chrome one.
 - `python3 tools/make_pixel.py` draws the pixel cursors from the maps of squares written in the file.
 - `python3 tools/make_skins.py <name> <sheet.png>` cuts a sheet of six cursors (arrow, pointer, pressed / open hand, closed hand, rude) into a new cursor, and measures where each one points.
@@ -147,3 +163,7 @@ A spinner takes the colour of the text around it and follows it when the theme c
 - `node tools/film.mjs <frames folder>` films the built site frame by frame; `ffmpeg -framerate 30 -i %04d.jpg -c:v libx264 -crf 14 -pix_fmt yuv420p out.mp4` puts the frames together.
 
 The code of the library is written from scratch: the effects are common ideas of the web, rebuilt, and no code or drawing comes from another library. The cursors after chrome were drawn with an image generator, from the poses of the chrome set, except the pixel ones, which are drawn square by square in code. The voice orbs and the loading spinners are code alone.
+
+## Licence
+
+MIT: use it in anything, your clients' work included. See [LICENSE](LICENSE).

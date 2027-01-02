@@ -17,7 +17,7 @@ const MADE = {
   voice: {
     Piece: VoiceAssistant,
     prop: 'design',
-    picks: ['glass', 'fur', 'buddy', 'holo', 'cloud', 'voxel'].map((id) => ORBS.find((spec) => spec.id === id)),
+    picks: ['glass', 'fur', 'buddy', 'holo', 'beads', 'voxel'].map((id) => ORBS.find((spec) => spec.id === id)),
     family: 'orbs',
     files: [
       ['VoiceAssistant.jsx', voiceCode],
@@ -37,7 +37,7 @@ const MADE = {
   landing: {
     Piece: Landing,
     prop: 'pack',
-    picks: ['gem', 'fur', 'gold', 'holo', 'glass', 'origami'].map((id) => CURSORS.find((spec) => spec.id === id) ?? { id, name: id[0].toUpperCase() + id.slice(1) }),
+    picks: ['gem', 'fur', 'gold', 'holo', 'slime', 'lava'].map((id) => CURSORS.find((spec) => spec.id === id) ?? { id, name: id[0].toUpperCase() + id.slice(1) }),
     family: 'cursors',
     files: [
       ['Landing.jsx', landingCode],
