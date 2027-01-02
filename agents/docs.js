@@ -240,7 +240,7 @@ const install = (family, item) => {
     '',
     code(shadcnAdd(item), 'bash'),
     '',
-    `With the second way, import from the folder instead of the package: '@/${HOME}/${family}' or the relative path to it.`,
+    `With the second way, import from the folder instead of the package: '@/${HOME}/${family}' or the relative path to it. In a shadcn project set to plain JavaScript (tsx false in components.json) the CLI renames the type file to index.d.js: delete it, nothing imports it.`,
   ].join('\n');
 };
 
